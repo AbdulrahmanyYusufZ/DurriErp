@@ -501,7 +501,7 @@ string invoiceString, short CountOfInvoiceRows, string processName, string suppl
         }
 
 
-        public static bool CancleOrder(int OrderID, bool ReturnTheGoods)
+        public static bool CancleOrder(int OrderID, bool ReturnTheGoods, short UserID)
         {
 
             using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString)) 
@@ -513,7 +513,7 @@ string invoiceString, short CountOfInvoiceRows, string processName, string suppl
 
                     command.Parameters.AddWithValue("@OrderID", OrderID);
                     command.Parameters.AddWithValue("@ReturnTheGoods", ReturnTheGoods);
-
+                    command.Parameters.AddWithValue("@UserID", UserID);
                     try
                     {
                         connection.Open();
@@ -532,11 +532,9 @@ string invoiceString, short CountOfInvoiceRows, string processName, string suppl
             }
         }
 
-        public static bool OrderReceivedDone(int OrderID, string InvoiceAsString, short UserID, short RowsCount)
-        {
-
-
-
+        public static bool OrderReceivedDone(int OrderID,  short UserID)
+        { 
+             
             using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
                 using (SqlCommand command = new SqlCommand("SP_OrderReceivedDone", connection))
@@ -544,10 +542,8 @@ string invoiceString, short CountOfInvoiceRows, string processName, string suppl
                     command.CommandType = CommandType.StoredProcedure;
 
 
-                    command.Parameters.AddWithValue("@OrderID", OrderID);
-                    command.Parameters.AddWithValue("@InvoiceString", InvoiceAsString);
-                    command.Parameters.AddWithValue("@UserID", UserID);
-                    command.Parameters.AddWithValue("@RowsCount", RowsCount);
+                    command.Parameters.AddWithValue("@OrderID", OrderID); 
+                    command.Parameters.AddWithValue("@UserID", UserID); 
 
                     try
                     {

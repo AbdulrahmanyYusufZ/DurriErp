@@ -461,6 +461,17 @@ namespace BDMM_Buisness
             return clsSaleDataLayer.CancleSales(OrderID, UserID);
         }
 
+        public static byte GetTheNumberOfInvoiceModifications(int SaleID,ref DateTime DateOfLastModification)
+        {
+            return clsSaleDataLayer.GetTheNumberOfInvoiceModifications(SaleID, ref DateOfLastModification);
+        }
+
+        public static DataTable GetAllInvoiceSaleByIDAndNumberInvoiceSales(int SaleID,byte NumberInvoiceSales)
+        {
+            return clsSaleDataLayer.GetAllInvoiceSaleByIDAndNumberInvoiceSales(SaleID, NumberInvoiceSales);
+        }
+
+
         public bool Save()
         {
 

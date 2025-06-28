@@ -144,12 +144,17 @@ namespace BDMM_Buisness
             return clsClientDataLayer.GetDeservedAmountForClientByID(ClientID);
         }
         
-        public static DataTable GetAllHistorySalesByClientIDWithDetailsButMainInvoiceOnly(int ClientID)
+        public static DataTable SP_GetAllClientAccountStatement(int ClientID)
         {
-           return  clsClientDataLayer.GetAllHistorySalesByClientIDWithDetailsButMainInvoiceOnly(ClientID);
- 
+           return  clsClientDataLayer.SP_GetAllClientAccountStatement(ClientID);
+
 
         }
+        public static DataTable GetAllClientAccountStatementByDate(int ClientID,DateTime startDate, DateTime EndDate)
+        {
+            return clsClientDataLayer.GetAllClientAccountStatementByDate(ClientID, startDate, EndDate);
+        }
+        
 
 
         public bool Save()

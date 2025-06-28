@@ -1446,6 +1446,83 @@ namespace BDMM_DataAccess
         }
 
 
+        public static byte GetTheNumberOfInvoiceModifications(int SaleID, ref DateTime DateOfLastModification)
+        {
+            byte Count = 1; // Default value
+
+            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand("SP_GetTheNumberOfInvoiceModifications", Connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@SaleID", SaleID);
+
+                    // Define output parameter for @Count
+                    SqlParameter countParam = new SqlParameter("@Count", SqlDbType.TinyInt)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+                    command.Parameters.Add(countParam);
+
+                    // Define output parameter for @DateOfLastModification
+                    SqlParameter dateParam = new SqlParameter("@DateOfLastModification", SqlDbType.Date)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+                    command.Parameters.Add(dateParam);
+
+                    try
+                    {
+                        Connection.Open();
+                        command.ExecuteNonQuery();
+
+                        // Retrieve the output values
+                        Count = (command.Parameters["@Count"].Value != DBNull.Value)
+                                ? (byte)command.Parameters["@Count"].Value
+                                : (byte)1; // Default to 1 if NULL
+
+                        DateOfLastModification = (command.Parameters["@DateOfLastModification"].Value != DBNull.Value)
+                                ? Convert.ToDateTime(command.Parameters["@DateOfLastModification"].Value)
+                                : DateTime.Now; // Default to current date if NULL
+                    }
+                    catch (Exception ex)
+                    {
+                        // Handle exception (log it if needed)
+                    }
+                }
+            }
+
+            return Count;
+        }
+
+        public static DataTable GetAllInvoiceSaleByIDAndNumberInvoiceSales(int SaleID, byte NumberInvoiceSales)
+        {
+            DataTable dataTable = new DataTable();
+
+            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand("SP_GetAllInvoiceSaleByIDAndNumberInvoiceSales", Connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@SaleID", SaleID);
+                    command.Parameters.AddWithValue("@NumberInvoiceSales", NumberInvoiceSales);
+                    try
+                    {
+                        Connection.Open();
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                        {
+                            adapter.Fill(dataTable);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                    }
+                }
+            }
+            return dataTable;
+        }
+
 
     }
 }

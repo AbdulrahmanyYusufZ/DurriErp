@@ -129,15 +129,20 @@ namespace BDMM_Buisness
         {
             return clsSupplierDataLayer.GetSupplierIDByName(SupplierName);
         }
-
-        public static DataTable GetAllHistoryOrdersBySupplierWithDetailsButMainInvoiceOnly(short SupplierID)
-        {
-            return clsSupplierDataLayer.GetAllHistoryOrdersBySupplierWithDetailsButMainInvoiceOnly(SupplierID);
-        }
         public static decimal GetDeptAmountForSupllierByID(short SupplierID)
         {
             return clsSupplierDataLayer.GetDeptAmountForSupllierByID(SupplierID);
         }
+        public static DataTable GetAllSupplierAccountStatementByDate(short Supplier, DateTime startDate, DateTime EndDate)
+        {
+            return clsSupplierDataLayer.GetAllSupplierAccountStatementByDate(Supplier, startDate, EndDate);
+        }
+        public static DataTable GetAllSupplierAccountStatement(short Supplier)
+        {
+            return clsSupplierDataLayer.GetAllSupplierAccountStatement(Supplier);
+        }
+
+
         public bool Save()
         {
 

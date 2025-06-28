@@ -198,7 +198,7 @@ namespace BDMM_DataAccess
             return isFound;
         }
 
-        public static DataTable AllWareHous()
+        public static DataTable GetAllWareHouses()
         {
 
             DataTable dataTable = new DataTable();
@@ -206,6 +206,37 @@ namespace BDMM_DataAccess
             using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
                 using (SqlCommand command = new SqlCommand("SP_GetAllWareHouse", Connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    try
+                    {
+                        Connection.Open();
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                        {
+                            adapter.Fill(dataTable);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                    }
+                }
+            }
+
+            return dataTable;
+        }
+
+
+
+        public static DataTable GetAllWareHousesWithinventoryCost()
+        {
+
+            DataTable dataTable = new DataTable();
+
+            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand("SP_GetAllWareHouseWithinventoryCost", Connection))
                 {
                     command.CommandType = CommandType.StoredProcedure;
 

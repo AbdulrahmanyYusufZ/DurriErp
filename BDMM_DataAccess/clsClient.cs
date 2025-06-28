@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Net;
 using System.Xml.Linq;
+using System.Runtime.InteropServices.ComTypes;
 
 namespace BDMM_DataAccess
 {
@@ -532,14 +533,14 @@ namespace BDMM_DataAccess
         }
 
 
-        public static DataTable GetAllHistorySalesByClientIDWithDetailsButMainInvoiceOnly(int ClientID)
+        public static DataTable SP_GetAllClientAccountStatement(int ClientID)
         {
 
             DataTable dataTable = new DataTable();
 
             using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                using (SqlCommand command = new SqlCommand("SP_GetAllHistorySalesByClientIDWithDetailsButMainInvoiceOnly", Connection))
+                using (SqlCommand command = new SqlCommand("SP_GetAllClientAccountStatement", Connection))
                 {
                     command.CommandType = CommandType.StoredProcedure;
                     command.Parameters.AddWithValue("@ClientID", ClientID);
@@ -561,5 +562,34 @@ namespace BDMM_DataAccess
             return dataTable;
         }
 
+        public static DataTable GetAllClientAccountStatementByDate(int ClientID, DateTime StartDate, DateTime EndDate)
+        {
+
+            DataTable dataTable = new DataTable();
+
+            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand("SP_GetAllClientAccountStatementByDate", Connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@ClientID", ClientID);
+                    command.Parameters.AddWithValue("@StartDate", StartDate);
+                    command.Parameters.AddWithValue("@EndDate", EndDate);
+                    try
+                    {
+                        Connection.Open();
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                        {
+                            adapter.Fill(dataTable);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                    }
+                }
+            }
+            return dataTable;
+        }
     }
 }

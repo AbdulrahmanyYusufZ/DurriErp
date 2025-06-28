@@ -486,35 +486,6 @@ namespace BDMM_DataAccess
             return SupplierID;
         }
 
-        public static DataTable GetAllHistoryOrdersBySupplierWithDetailsButMainInvoiceOnly(short SupplierID)
-        {
-
-            DataTable dataTable = new DataTable();
-
-            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
-            {
-                using (SqlCommand command = new SqlCommand("SP_GetAllHistoryOrderBySupplierIDWithDetailsButMainInvoiceOnly", Connection))
-                {
-                    command.CommandType = CommandType.StoredProcedure;
-                    command.Parameters.AddWithValue("@SupplierID", SupplierID);
-
-                    try
-                    {
-                        Connection.Open();
-
-                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
-                        {
-                            adapter.Fill(dataTable);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                    }
-                }
-            }
-            return dataTable;
-        }
-
         public static decimal GetDeptAmountForSupllierByID(short SupplierID)
         {
             decimal Amount = 0;
@@ -548,6 +519,63 @@ namespace BDMM_DataAccess
             return Amount;
         }
 
+        public static DataTable GetAllSupplierAccountStatementByDate(short SupplierID, DateTime StartDate, DateTime EndDate)
+        {
+
+            DataTable dataTable = new DataTable();
+
+            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand("SP_GetAllSupplierAccountStatementByDate", Connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@SupplierID", SupplierID);
+                    command.Parameters.AddWithValue("@StartDate", StartDate);
+                    command.Parameters.AddWithValue("@EndDate", EndDate);
+                    try
+                    {
+                        Connection.Open();
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                        {
+                            adapter.Fill(dataTable);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                    }
+                }
+            }
+            return dataTable;
+        }
+        public static DataTable GetAllSupplierAccountStatement(short SupplierID)
+        {
+
+            DataTable dataTable = new DataTable();
+
+            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand("SP_GetAllSupplierAccountStatement", Connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@SupplierID", SupplierID);
+ 
+                    try
+                    {
+                        Connection.Open();
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                        {
+                            adapter.Fill(dataTable);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                    }
+                }
+            }
+            return dataTable;
+        }
 
     }
 }

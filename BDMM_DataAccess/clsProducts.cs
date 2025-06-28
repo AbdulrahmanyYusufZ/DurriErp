@@ -1274,7 +1274,8 @@ namespace BDMM_DataAccess
 
             return price;
         }
-        public static decimal GetRemainingQuantity(string ProductName, string ToMeasuringUnit, string WareHouse, string MeasuringUnit1, decimal? AmountForMeasuringUnit1, string MeasuringUnit2, decimal? AmountForMeasuringUnit2, string MeasuringUnit3, decimal? AmountForMeasuringUnit3, string MeasuringUnit4, decimal? AmountForMeasuringUnit4)
+        public static decimal GetRemainingQuantity(string ProductName, string ToMeasuringUnit, string WareHouse, string MeasuringUnit1, decimal? AmountForMeasuringUnit1,
+            string MeasuringUnit2, decimal? AmountForMeasuringUnit2, string MeasuringUnit3, decimal? AmountForMeasuringUnit3, string MeasuringUnit4, decimal? AmountForMeasuringUnit4)
         {
             decimal Amount = 0m;
 

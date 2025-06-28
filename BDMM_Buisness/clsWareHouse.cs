@@ -83,7 +83,11 @@ namespace BDMM_Buisness
         }
         public static DataTable GetAllWareHouses()
         {
-            return clsWareHousDataLayer.AllWareHous();
+            return clsWareHousDataLayer.GetAllWareHouses();
+        }
+        public static DataTable GetAllWareHousesWithinventoryCost()
+        {
+            return clsWareHousDataLayer.GetAllWareHousesWithinventoryCost();
         }
 
 

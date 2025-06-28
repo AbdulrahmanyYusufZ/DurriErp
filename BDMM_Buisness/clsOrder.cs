@@ -339,13 +339,13 @@ namespace BDMM_Buisness
         {
             return clsOrderDataLayer.GetAllPurchaseInvoiceByOrderID(OrderID, AllQuantityOrRemainingQuantity);
         }
-        public static bool CancleOrder(int OrderID,bool ReturnTheGoods)
+        public static bool CancleOrder(int OrderID,bool ReturnTheGoods, short UserID)
         {
-            return clsOrderDataLayer.CancleOrder(OrderID, ReturnTheGoods);
+            return clsOrderDataLayer.CancleOrder(OrderID, ReturnTheGoods,UserID);
         }
-        public static bool OrderReceivedDone(int OrderID,string InvoiceAsString,short UserID, short RowsCount)
+        public static bool OrderReceivedDone(int OrderID,short UserID)
         {
-            return clsOrderDataLayer.OrderReceivedDone(OrderID, InvoiceAsString, UserID, RowsCount);
+            return clsOrderDataLayer.OrderReceivedDone(OrderID,UserID);
         }
 
         //
@@ -421,7 +421,6 @@ namespace BDMM_Buisness
                     {
                         return false;
                     }
-
                 case enMode.UpDate:
                   return _UpDateOrder();
             }
