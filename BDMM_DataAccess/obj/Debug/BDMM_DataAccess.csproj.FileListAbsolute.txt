@@ -16,3 +16,16 @@ D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\obj\Debug\BDMM_DataAccess
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\obj\Debug\BDMM_Dat.BA893195.Up2Date
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\obj\Debug\BDMM_DataAccess.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\obj\Debug\BDMM_DataAccess.pdb
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\x86\SqlServerSpatial160.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\x64\SqlServerSpatial160.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\Microsoft.SqlServer.Types.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\de\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\es\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\fr\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\it\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\ja\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\ko\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\pt\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\ru\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\zh-Hans\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\zh-Hant\Microsoft.SqlServer.Types.resources.dll
