@@ -1,3 +1,7 @@
+CREATE DATABASE BDMM;
+GO
+USE BDMM;
+GO
 USE [BDMM]
 GO
 /****** Object:  UserDefinedFunction [dbo].[ConvertToDecimal12_2]    Script Date: 6/29/2025 6:10:34 AM ******/
@@ -2885,14 +2889,15 @@ INSERT [dbo].[Users] ([UserID], [EmployeeID], [UserName], [Password], [IsActive]
 GO
 INSERT [dbo].[Banks] ([BankID], [Name]) VALUES (1, N'البنك الاهلي')
 GO
-INSERT [dbo].[BanksAccounts] ([AccountID], [BankID], [AccountNumber], [IBAN], [Balance], [PersonID], [IsPersonalAccount], [IsActive]) VALUES (1, 1, N'60402200112111', N'EG1233424214524524525244', CAST(24840.00 AS Decimal(13, 2)), 1, 1, 1)
+INSERT [dbo].[BanksAccounts] ([AccountID], [BankID], [AccountNumber], [IBAN], [Balance], [PersonID], [IsPersonalAccount], [IsActive]) VALUES (1, 1, N'60402200112111', N'EG1233424214524524525244', 0, 1, 1, 1)
 GO
 INSERT [dbo].[ClientClassification] ([ClientsClassificationID], [Type]) VALUES (1, N'عادي')
 GO
 INSERT [dbo].[ClientClassification] ([ClientsClassificationID], [Type]) VALUES (2, N'ضريبي')
  GO
 INSERT [dbo].[ClientTypes] ([ClientTypeID], [Name]) VALUES (1, N'متجر')
-
+ GO
+INSERT [dbo].[Sections] ([SectionID], [Name]) VALUES (1, N'القسم الافتراضي')
 
 -- وحدات الوزن
 GO
@@ -18609,12 +18614,12 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_GetMainMeasuringUnit]
    @ProductID int,
-    @MeasuringUnit NVARCHAR(100) OUTPUT
+    @MeasuringUnit int OUTPUT
 
 AS
 BEGIN
 
-	SELECT     @MeasuringUnit =  Units.MeasuringUnit
+	SELECT     @MeasuringUnit =  Units.MeasuringUnitID
 FROM            Units INNER JOIN
                          PriceOfProducts ON Units.UnitID = PriceOfProducts.UnitID
 Where PriceOfProducts.ProductID = @ProductID and DefaultUnit = 1 
