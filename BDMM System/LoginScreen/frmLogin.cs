@@ -50,19 +50,19 @@ namespace BDMM_System
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
+            bool isValid = false;
             string ActivationCode = clsTrialManager.GetActivationCode();
-            if (ActivationCode != null || ActivationCode != "")
+ 
+            if (ActivationCode != null)
             {
-
-                bool isValid = ActivationValidator.ValidateActivationCode(clsTrialManager.GetMacAddress(), ActivationCode);
-
-                if (!isValid)
-                {
-                    if (!CheckActivation())
-                        return;
-                }
+                isValid = ActivationValidator.ValidateActivationCode(clsTrialManager.GetMacAddress(), ActivationCode);
             }
-
+            if (!isValid)
+            {
+                if (!CheckActivation())
+                    return;
+            }
+             
             if (!_Valadition())
                 return;
 

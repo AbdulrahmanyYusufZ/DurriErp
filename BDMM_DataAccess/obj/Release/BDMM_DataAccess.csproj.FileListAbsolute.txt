@@ -11,9 +11,13 @@ D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\x86\SqlServer
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\x64\SqlServerSpatial160.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\BDMM_DataAccess.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\BDMM_DataAccess.pdb
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\DeviceId.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\DeviceId.Windows.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\FontAwesome.Sharp.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\Microsoft.SqlServer.Types.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\PDFClown.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\DeviceId.xml
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\DeviceId.Windows.xml
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\de\Microsoft.SqlServer.Types.resources.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\es\Microsoft.SqlServer.Types.resources.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Release\fr\Microsoft.SqlServer.Types.resources.dll
