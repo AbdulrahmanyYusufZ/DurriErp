@@ -29,3 +29,7 @@ D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\pt\Microsoft.Sq
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\ru\Microsoft.SqlServer.Types.resources.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\zh-Hans\Microsoft.SqlServer.Types.resources.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\zh-Hant\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\DeviceId.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\DeviceId.Windows.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\DeviceId.xml
+D:\Visual Studio\Durri erp\BDMM System\BDMM_DataAccess\bin\Debug\DeviceId.Windows.xml

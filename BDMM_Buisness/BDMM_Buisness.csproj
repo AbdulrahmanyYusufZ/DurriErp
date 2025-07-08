@@ -73,6 +73,7 @@
     <Compile Include="clsMainSettings.cs" />
     <Compile Include="clsSales.cs" />
     <Compile Include="clsTreasurys.cs" />
+    <Compile Include="clsTrialManager.cs" />
     <Compile Include="TransportationExpenses.cs" />
     <Compile Include="clsClient.cs" />
     <Compile Include="clsClientType.cs" />

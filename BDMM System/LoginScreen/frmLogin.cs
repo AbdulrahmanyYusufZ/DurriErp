@@ -10,6 +10,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DeviceId;
+using System.IO;
+using System.Security.Cryptography;
+using DocumentFormat.OpenXml.Spreadsheet;
+
+
 
 namespace BDMM_System
 {
@@ -18,11 +24,7 @@ namespace BDMM_System
         public frmLogin()
         {
             InitializeComponent();
-
-        }
-
-        
-
+        } 
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -48,6 +50,19 @@ namespace BDMM_System
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
+            string ActivationCode = clsTrialManager.GetActivationCode();
+            if (ActivationCode != null || ActivationCode != "")
+            {
+
+                bool isValid = ActivationValidator.ValidateActivationCode(clsTrialManager.GetMacAddress(), ActivationCode);
+
+                if (!isValid)
+                {
+                    if (!CheckActivation())
+                        return;
+                }
+            }
+
             if (!_Valadition())
                 return;
 
@@ -115,6 +130,24 @@ namespace BDMM_System
             
             }
             }
-        
+
+        private bool CheckActivation()
+        {
+           string Message = "";
+            if (!clsTrialManager.IsTodayValid(ref Message))
+            {
+                MessageBox.Show($"  {Message} ", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Hide();
+                ActivationForm frm = new ActivationForm();
+                frm.ShowDialog();
+                this.Close();
+                return false;
+            }
+             if(Message.Trim() != "")
+            MessageBox.Show($"  {Message} ", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+
+            return true;
+        }
     }
 }

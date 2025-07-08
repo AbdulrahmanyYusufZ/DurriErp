@@ -36,36 +36,38 @@ namespace BDMM_System
         {
             Task Task1 = _RefreshOrderRequestedList();
 
-          
-                dgvOrderRequested.Columns[0].HeaderText = "ID";
-                dgvOrderRequested.Columns[0].Width = 80;
 
-                dgvOrderRequested.Columns[1].HeaderText = "بيان";
-                dgvOrderRequested.Columns[1].Width = 260;
 
-                dgvOrderRequested.Columns[2].HeaderText = "اجمالي السعر";
-                dgvOrderRequested.Columns[2].Width = 180;
+            dgvOrderRequested.Columns[0].HeaderText = "ID";
+            dgvOrderRequested.Columns[0].Width = 80;
 
-                dgvOrderRequested.Columns[3].HeaderText = "تاريخ الطلب";
-                dgvOrderRequested.Columns[3].Width = 185;
+            dgvOrderRequested.Columns[1].HeaderText = "بيان";
+            dgvOrderRequested.Columns[1].Width = 300;
 
-                dgvOrderRequested.Columns[4].HeaderText = "تاريخ الوصول المتوقع";
-                dgvOrderRequested.Columns[4].Width = 185;
+            dgvOrderRequested.Columns[2].HeaderText = "اجمالي السعر";
+            dgvOrderRequested.Columns[2].Width = 210;
 
-                dgvOrderRequested.Columns[5].HeaderText = "المورد";
-                dgvOrderRequested.Columns[5].Width = 185; 
-                
-                dgvOrderRequested.Columns[6].HeaderText = "المخزن";
-                dgvOrderRequested.Columns[6].Width = 185;
-            
-                dgvOrderRequested.Columns[7].HeaderText = "الدفع";
-                dgvOrderRequested.Columns[7].Width = 100;
-            
-            
-                dgvOrderRequested.Columns[8].HeaderText = "تم بواسطة";
-                dgvOrderRequested.Columns[8].Width = 120; 
-            
+            dgvOrderRequested.Columns[3].HeaderText = "تاريخ الطلب";
+            dgvOrderRequested.Columns[3].Width = 210;
+
+            dgvOrderRequested.Columns[4].HeaderText = "تاريخ الوصول المتوقع";
+            dgvOrderRequested.Columns[4].Width = 210;
+
+            dgvOrderRequested.Columns[5].HeaderText = "المورد";
+            dgvOrderRequested.Columns[5].Width = 180;
+
+            dgvOrderRequested.Columns[6].HeaderText = "المخزن";
+            dgvOrderRequested.Columns[6].Width = 180;
+
+            dgvOrderRequested.Columns[7].HeaderText = "حالة الدفع";
+            dgvOrderRequested.Columns[7].Width = 0;
+
+            dgvOrderRequested.Columns[8].HeaderText = "تم بواسطة";
+            dgvOrderRequested.Columns[8].Width = 140;
+
+            dgvOrderRequested.Columns[7].Visible = false;
             cbFilterBy.Visible = true;
+             
 
         }
 
