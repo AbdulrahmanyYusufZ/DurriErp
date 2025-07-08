@@ -35,3 +35,5 @@ D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Debug\pt\Microsoft.SqlS
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Debug\ru\Microsoft.SqlServer.Types.resources.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Debug\zh-Hans\Microsoft.SqlServer.Types.resources.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Debug\zh-Hant\Microsoft.SqlServer.Types.resources.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Debug\DeviceId.dll
+D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Debug\DeviceId.xml

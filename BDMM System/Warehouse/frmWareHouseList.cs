@@ -41,7 +41,7 @@ namespace BDMM_System
                 dgvWareHouse.Columns[2].Width = 200;
 
                 dgvWareHouse.Columns[3].HeaderText = "رقم التليفون";
-                dgvWareHouse.Columns[3].Width = 120;
+                dgvWareHouse.Columns[3].Width = 180;
 
                 dgvWareHouse.Columns[4].HeaderText = "العنوان";
                 dgvWareHouse.Columns[4].Width = 200;

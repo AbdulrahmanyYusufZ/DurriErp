@@ -130,8 +130,7 @@ namespace BDMM_System
             {
                 Task Task1 = _RefreshOutgoingCheckByPage();
 
-                if (dgvActivedChecks.Rows.Count > 0)
-                {
+                 
                     dgvActivedChecks.Columns[0].HeaderText = "ID";
                     dgvActivedChecks.Columns[0].Width = 80;
 
@@ -155,14 +154,13 @@ namespace BDMM_System
 
                     dgvActivedChecks.Columns[7].HeaderText = "الموظف";
                     dgvActivedChecks.Columns[7].Width = 180;
-                }
+                 
             }
             else
             {
                 Task Task1 = _RefreshIncomingCheckByPage();
 
-                if (dgvActivedChecks.Rows.Count > 0)
-                {
+               
                     dgvActivedChecks.Columns[0].HeaderText = "ID";
                     dgvActivedChecks.Columns[0].Width = 80;
 
@@ -186,7 +184,7 @@ namespace BDMM_System
 
                     dgvActivedChecks.Columns[7].HeaderText = "الموظف";
                     dgvActivedChecks.Columns[7].Width = 180;
-                }
+                 
             }
             cbPageOrAll.SelectedIndex = 0;
 

@@ -11,8 +11,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE FUNCTION [dbo].[ConvertToDecimal12_2] (@Input DECIMAL(12, 2))
 RETURNS VARCHAR(15)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @FormattedValue VARCHAR(15);
     
     -- Convert the decimal to a string, keeping two decimal places
@@ -34,8 +33,7 @@ CREATE FUNCTION [dbo].[fn_GetAmountOfGoodsDamagedForProduct]
 	@InThisYear bit
 )
 RETURNS DECIMAL(11, 3)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @AmountOfGoods DECIMAL(11, 3);
 
 
@@ -77,8 +75,7 @@ CREATE FUNCTION [dbo].[fn_GetAmountOfProduct]
     @Quantity DECIMAL(11, 3)
 )
 RETURNS DECIMAL(11, 3)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 3);
     DECLARE @Size SMALLINT;
     DECLARE @RankSize TINYINT;
@@ -188,8 +185,7 @@ CREATE FUNCTION [dbo].[fn_GetAmountOfProductForChangeMeasuringUnit]
     @ToMeasuringUnitName NVARCHAR(70)
 )
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 2);
     DECLARE @Size SMALLINT;
     DECLARE @RankSize TINYINT;
@@ -296,8 +292,7 @@ CREATE FUNCTION [dbo].[fn_GetAmountOfProductForChangeTwoMeasuringUnitWithQuantit
     @Quantity DECIMAL(11, 2)
 )
 RETURNS DECIMAL(11, 3)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 3) = @Quantity;
     DECLARE @Size SMALLINT;
     DECLARE @VFromRankSize TINYINT;
@@ -387,8 +382,7 @@ CREATE FUNCTION [dbo].[fn_GetDamagedCostOfProduct]
 	@InThisYear bit
 )
 RETURNS DECIMAL(11, 3)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @PriceCost DECIMAL(11, 3);
   
 
@@ -441,8 +435,7 @@ GO
 
 CREATE FUNCTION [dbo].[fn_GetDefaultUnitOfMeasure] (@ProductID int)
 RETURNS NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @MeasuringUnit NVARCHAR(50);
 
  
@@ -465,8 +458,7 @@ CREATE FUNCTION [dbo].[fn_GetInventoryValueOfTheItem]
     @ItemID smallint
 )
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 2);
 
    SELECT      @Amount = sum(PurchaseInvoice.RemainingQuantity * PurchaseInvoice.UnitPriceInSmallerUnit)
@@ -488,8 +480,7 @@ CREATE FUNCTION [dbo].[fn_GetInventoryValueOfTheProduct]
     @ProductID INT
 )
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 2);
 
    SELECT     @Amount =  Sum(   PurchaseInvoice.RemainingQuantity * PurchaseInvoice.UnitPriceInSmallerUnit)
@@ -510,8 +501,7 @@ CREATE FUNCTION [dbo].[fn_GetInventoryValueOfTheSection]
     @SectionID tinyint
 )
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 2);
 SELECT   @Amount = SUM(PurchaseInvoice.RemainingQuantity * PurchaseInvoice.UnitPriceInSmallerUnit) 
 FROM            PurchaseInvoice INNER JOIN
@@ -534,8 +524,7 @@ CREATE FUNCTION [dbo].[fn_GetInventoryValueOfTheWareHouse]
     @WareHouseID tinyint
 )
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 2);
 	
 	SELECT      @Amount =  SUM(PurchaseInvoice.RemainingQuantity * PurchaseInvoice.UnitPriceInSmallerUnit) 
@@ -559,8 +548,7 @@ create FUNCTION [dbo].[fn_GetItemSales]
     @InThisYear BIT
 )
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 2);
 SELECT     @Amount =   SUM(SalesInvoice.TotalPrice) 
 FROM            SalesInvoice INNER JOIN
@@ -590,8 +578,7 @@ CREATE FUNCTION [dbo].[fn_GetPriceCostByIemID]
     @InThisYear BIT
 )
 RETURNS DECIMAL(12, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(12, 2);
 
     -- Calculate the total sales amount for the specified product
@@ -620,8 +607,7 @@ CREATE FUNCTION [dbo].[fn_GetPriceCostByItemID]
     @InThisYear BIT
 )
 RETURNS DECIMAL(12, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(12, 2);
 	 
 SELECT @Amount =
@@ -662,8 +648,7 @@ CREATE FUNCTION [dbo].[fn_GetPriceCostByProductID]
     @InThisYear BIT
 )
 RETURNS DECIMAL(12, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(12, 2);
 	 
 SELECT @Amount =
@@ -709,8 +694,7 @@ CREATE FUNCTION [dbo].[fn_GetPriceCostBySectionID]
     @InThisYear BIT
 )
 RETURNS DECIMAL(12, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(12, 2);
 	 
 SELECT @Amount =
@@ -753,8 +737,7 @@ CREATE FUNCTION [dbo].[fn_GetPriceCostForAllDepartment]
     @EndDate DATE
 )
 RETURNS DECIMAL(12, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(12, 2);
 
     SELECT @Amount =
@@ -793,8 +776,7 @@ CREATE FUNCTION [dbo].[fn_GetProductPurchaseCosts]
     @InThisYear BIT
 )
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 2);
 
 SELECT     @Amount=   SUM(PurchaseInvoice.TotalPrice) 
@@ -820,8 +802,7 @@ CREATE FUNCTION [dbo].[fn_GetProductSales]
     @InThisYear BIT
 )
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 2);
 
 SELECT   @Amount =  sum(   SalesInvoice.TotalPrice )
@@ -852,8 +833,7 @@ CREATE FUNCTION [dbo].[fn_GetPurchasePriceForProduct]
     @Quantity DECIMAL(7, 3) -- QuantitySales
 ) 
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 
  
@@ -932,8 +912,7 @@ CREATE FUNCTION [dbo].[fn_GetSalesAmountForProduct]
     @InThisYear BIT
 )
 RETURNS DECIMAL(11, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(11, 2);
 
     -- Calculate the total sales amount for the specified product
@@ -971,8 +950,7 @@ create FUNCTION [dbo].[fn_GetSmallestUnitForProduct]
     @ProductID  INT 
 )
 RETURNS nvarchar(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Unit nvarchar(70)
 
 	set @Unit =
@@ -998,8 +976,7 @@ CREATE FUNCTION [dbo].[fn_GetTheCostOfTheDamagedInAllDepartments]
     @EndDate DATE
 )
 RETURNS DECIMAL(11, 3)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @PriceCost DECIMAL(11, 3);
   
     SELECT @PriceCost =
@@ -1042,8 +1019,7 @@ CREATE FUNCTION [dbo].[fn_GetTheCostOfTheDamagedInTheItem]
 	@InThisYear bit
 )
 RETURNS DECIMAL(11, 3)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
      DECLARE @PriceCost DECIMAL(11, 3);
   
 SELECT    @PriceCost =
@@ -1081,8 +1057,7 @@ CREATE FUNCTION [dbo].[fn_GetTheCostOfTheDamagedInTheSection]
 	@InThisYear bit
 )
 RETURNS DECIMAL(11, 3)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @PriceCost DECIMAL(11, 3);
   
 SELECT    @PriceCost =
@@ -1122,8 +1097,7 @@ CREATE FUNCTION [dbo].[fn_GetTotalProductImports]
     @InThisYear BIT
 )
 RETURNS DECIMAL(8, 2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @Amount DECIMAL(8, 2);
 
     SELECT @Amount = SUM(
@@ -1155,8 +1129,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE FUNCTION [dbo].[FormatNumberWithCommas] (@Number DECIMAL(14, 3)) 
 RETURNS NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @FormattedNumber NVARCHAR(50);
 
     -- Format the number with commas and include decimals
@@ -1187,8 +1160,7 @@ GO
 
 CREATE FUNCTION [dbo].[FormatNumberWithCommasChar] (@Number NVARCHAR(40)) 
 RETURNS NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  
      DECLARE @DecimalNumber DECIMAL(14,3) = TRY_CAST(REPLACE(@Number, ',', '') AS DECIMAL(12,3));
@@ -1221,8 +1193,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE FUNCTION [dbo].[FormatTime12Hour] (@Time TIME)
 RETURNS VARCHAR(8)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @FormattedTime VARCHAR(8);
 
     SET @FormattedTime = 
@@ -1250,8 +1221,7 @@ GO
 
 CREATE FUNCTION [dbo].[GetArabicDate] (@Date DATETIME)
 RETURNS NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @FormattedDate NVARCHAR(50);
 
     -- Format the date to 'dd - yyyy - MMMM' in English
@@ -1283,8 +1253,7 @@ GO
 
 CREATE FUNCTION [dbo].[GetArabicDateWithHour] (@Date DATETIME)
 RETURNS NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @FormattedDate NVARCHAR(50);
 
     -- Format the date to 'dd - yyyy - MMMM HH:mm' (with hour and minutes)
@@ -1320,8 +1289,7 @@ GO
     @EndDate DATE
 )
 RETURNS NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @DifferenceInDays INT;
     DECLARE @Result NVARCHAR(50);
 
@@ -1354,8 +1322,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create FUNCTION [dbo].[GetPriceOfProductID](@ProductID int, @MeasuringUnit nvarchar(70))
 RETURNS INT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @PriceOfProductID INT;
 
     SET @PriceOfProductID = (SELECT      PriceOfProducts.PriceID
@@ -1374,8 +1341,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create FUNCTION [dbo].[GetPriceOfProductIDByUnitID](@UnitID int)
 RETURNS INT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @PriceOfProductID INT;
 
     SET @PriceOfProductID = ( SELECT Top 1  PriceOfProducts.PriceID
@@ -1395,8 +1361,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE FUNCTION [dbo].[GetUnitIDByRankSizeAndProductID](@ProductID int, @RankSize tinyint)
 RETURNS INT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     DECLARE @UnitID INT;
 
     SET @UnitID = (
@@ -1421,8 +1386,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE FUNCTION [dbo].[RemoveTrailingZeros] (@InputNumber DECIMAL(12, 3))
 RETURNS VARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     RETURN RTRIM(CAST(@InputNumber AS FLOAT))
 END
 GO
@@ -3873,8 +3837,7 @@ CREATE PROCEDURE [dbo].[SP_AddAnExistingProductInSpecifiedWareHouse]
 	@ExipryDate smallint,
 	@ShelfLifeUnit tinyint,
     @NewProductID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -3950,8 +3913,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_AddNewBank]
     @BankName NVARCHAR(150),
     @NewBankID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     BEGIN TRY
@@ -3991,8 +3953,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewBankAccount]
 	@Balance money,
 	@IsAccountPersonal bit,
     @NewAccountID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	BEGIN TRY
 
@@ -4028,8 +3989,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewBankBranches]
     @BankName nvarchar(150),
 	@BankLocation nvarchar(300),
     @NewBankBranchesID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	BEGIN TRY
 
@@ -4071,8 +4031,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewBankCheck]
 	@UserID smallint,
 	@CheckCashingDate datetime,
 	@NewCheckID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 		BEGIN TRY
 
@@ -4115,8 +4074,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewBankCheckFromClient]
 	@SaleID int,
 	@Note nvarchar(150),
 	@NewCheckFromClientID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
 
 
@@ -4161,8 +4119,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewBankCheckSpecified]
 	@FromBankAccountIDForCheck int,
 	@NoteCheck nvarchar(150),
 	@NewCheckID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
    
 BEGIN TRANSACTION;
@@ -4247,8 +4204,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewBankCheckSpecifiedIncoming]
     @TreasuryID smallint,
 	@AmountTransferCash decimal(12, 2),
 	@NewCheckID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
    
 BEGIN TRANSACTION;
@@ -4421,8 +4377,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewBankCheckToSupplier]
 	@OrderID int,
 	@Note nvarchar(150),
 	@NewCheckToSupplierID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 	BEGIN TRY
 
@@ -4464,8 +4419,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewBankTransfer]
 	@ToAccountID smallint,
 	@Status bit,
 	@NewBankTransferID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -4511,8 +4465,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewBankTransferFromClient]
 	@SaleID int,
 	@Note nvarchar(150),
 	@NewTransferID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 		BEGIN TRY
  INSERT INTO BankTransferFromClient(TransferID,	ClientID,	BankTransferID,SaleID, Note) 
 VALUES 
@@ -4556,8 +4509,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewBankTransferToSpecified]
 	@FromBankAccountID smallint,
 	@Note nvarchar(200),
     @NewTransferID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	    BEGIN TRANSACTION;
     
@@ -4675,8 +4627,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewBankTransferToSupplier]
 	@OrderID int,
 	@Note nvarchar(150),
 	@NewTransferID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 		BEGIN TRY
  INSERT INTO BankTransferToSupplier(TransferID,	SupplierID,	BankTransferID,OrderID, Note) 
@@ -4717,8 +4668,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewCar]
 	@ReleaseDate NVARCHAR(4),
     @Note NVARCHAR(200),
     @NewCarID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
    
@@ -4761,8 +4711,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewCashing]
 	@TreasuryIDAcc smallint,
 	@Status bit,
 	@NewCashingID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 	BEGIN TRY
  INSERT INTO Cashing(CashingID, Amount,PaymentDate,TreasuryID,Status) 
 VALUES 
@@ -4803,8 +4752,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewCashingFromClient]
 	@UserID smallint,
 	@SupplierID smallint,
     @CashingSaleID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 			BEGIN TRY
     INSERT INTO CashingFromClient(CashFromClientID, SaleID,CashingID,ClientID,UserID,SupplierID) 
@@ -4849,8 +4797,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewCashingToSpecified]
 	@ExpensesID Smallint,    -- probability is null
 	@EmployeeIDForCustodyID Smallint,    -- probability is null
     @NewCashingID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	    BEGIN TRANSACTION;
     
@@ -4965,8 +4912,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewCashingToSupplier]
 	@CashingID int,
 	@SupplierID smallint,
     @CashingOrderID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 			BEGIN TRY
 
@@ -5011,9 +4957,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewClient]
 	@ClientClassification nvarchar(100),
 	@OutstandingDebtsAddNew decimal(12,2),	
 	@NewClientID Int OUTPUT
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -5070,8 +5014,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_AddNewClientType]
     @Name nvarchar(100),
 	@NewClientTypeID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 		BEGIN TRY
  INSERT INTO ClientTypes(ClientTypeID, Name) 
 VALUES 
@@ -5114,8 +5057,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewDamagedGoods]
 	@WareHouse  nvarchar(150),
     @UserID SMALLINT,
     @NewDamagedID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -5379,8 +5321,7 @@ GO
 CREATE  PROCEDURE [dbo].[SP_AddNewDamagedType]
     @DamagedTypeName nvarchar(100),
     @NewDamagedTypeID tinyint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 			BEGIN TRY
@@ -5422,8 +5363,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewEmployee]
 	@WorkEndTime time(0),
 	@NumberOfWorkingHours decimal(4,2),
 	@NewEmployeeID SmallINT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -5477,8 +5417,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewExpense]
     @ExpenseName nvarchar(100),
 	@Section nvarchar(50),
 	@NewExpenseID smallInt OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 	BEGIN TRY
 
@@ -5527,9 +5466,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewExpensesCustody]
 	@ToBankAccountID smallint, -- probability is null
 	@FromBankID tinyint, -- probability is null
 	@NewID tinyint output
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -5700,8 +5637,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewGoodsTransferBetweenWareHouse]
 	@ToWarehouseName  nvarchar(150),
     @UserID SMALLINT,
     @NewpurchasesInvoiceID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -6028,8 +5964,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewItem]
 	   @SectionID tinyint,
 	      @Note nvarchar(200),
 	@NewItemID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 	BEGIN TRY
  INSERT INTO Items(ItemID, Name,SectionID,Note) 
 VALUES 
@@ -6066,8 +6001,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_AddNewMeasuringUnit]
     @MeasuringUnit nvarchar(70),
 	@NewMeasuringUnitID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 	BEGIN TRY
 
  INSERT INTO MeasuringUnit(MeasuringUnitID, MeasuringUnit) 
@@ -6112,9 +6046,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewMergeCustody]
 	@MainCustodyID int,
 	@UserID smallint,
 	@NewID tinyint output
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -6246,8 +6178,7 @@ GO
 	 --
 
      @NewOrderID INT OUTPUT
-    AS
-    BEGIN
+WITH ENCRYPTION AS BEGIN 
     
     BEGIN TRANSACTION;
     
@@ -6579,8 +6510,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewPaymentReminders]
     @UserID SMALLINT,
     @Note NVARCHAR(200),
     @NewReminderID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     BEGIN TRANSACTION;
 
@@ -6647,8 +6577,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewPerson]
     @PhoneNumber NVARCHAR(20),
     @Address NVARCHAR(100),
     @NewPersonID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     IF EXISTS (SELECT 1 FROM Persons WHERE Name = @Name)
@@ -6691,9 +6620,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewPosition]
     @NumberOfVacationsDays tinyint,
 	@NumberOfWorkingHours tinyint,
 	@NewPositionID Int OUTPUT
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRY
  INSERT INTO Positions(PositionID, Name,SectionsID,Salary,NumberOfWorkingDays,NumberOfVacationsDays,NumberOfWorkingHours) 
@@ -6732,8 +6659,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewPostpaid]
     @Amount decimal(12, 2),
 	@Status bit,
 	@NewPostpaidID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
  INSERT INTO Postpaid(PostpaidID,	Amount,	PaymentDate,Status) 
 VALUES 
@@ -6773,8 +6699,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewPostpaidFromClient]
 	@Note nvarchar(150),
 	@NextPaymentDate Date,
 	@NewPostPaidID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRY
 
@@ -6815,8 +6740,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewPostpaidToSupplier]
 	@Note nvarchar(150),
 	@NextPaymentDate Datetime,
 	@NewPostPaidID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
 	 INSERT INTO PostpaidToSupplier (PostpaidToSupplierID,SupplierID,PostpaidID,OrderID,Note,NextPaymentDate) 
 VALUES 
@@ -6860,8 +6784,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewPriceOfProducts]
 	@Price money,
 	@UserID smallint,
 	@LowestPrice  money
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
 
  INSERT INTO PriceOfProducts(PriceID, ProductID, UnitID,Price,IsActive,FromDate,EndDate,UserID,LowestPrice) 
@@ -6921,8 +6844,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewProduct]
 	@ExipryDate smallint,
 	@ShelfLifeUnit tinyint,
     @NewProductID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -7021,8 +6943,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewPurchaseInvoice]
     @RowsCount SMALLINT,
 	@WareHouse  nvarchar(150),
 	@ReceivingStatus bit
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -7219,8 +7140,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewReceivingBankTransfers]
 	@Note nvarchar(200),
 	@SupplierID smallint,
     @NewTransferID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	    BEGIN TRANSACTION;
     
@@ -7314,8 +7234,7 @@ CREATE  PROCEDURE [dbo].[SP_AddNewReceivingCashingSpecified]
 	@ClientID int,  -- probability is null
 	@SupplierID smallint, -- probability is null
     @NewCashingID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	    BEGIN TRANSACTION;
     
@@ -7448,8 +7367,7 @@ GO
 	 --
 
      @NewSaleID INT OUTPUT
-    AS
-    BEGIN
+WITH ENCRYPTION AS BEGIN 
     
     BEGIN TRANSACTION;
     
@@ -7796,8 +7714,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewSalesInvoice]
     @RowsCount SMALLINT,
     @RowsCountOfSourceOfTheGoods smallint,
 	@WareHouse  nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -8061,8 +7978,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_AddNewSection]
     @Name nvarchar(50),
 	@NewSectionID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 		BEGIN TRY
  INSERT INTO Sections(SectionID, Name) 
 VALUES 
@@ -8106,8 +8022,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewSupplier]
 	@Note nvarchar(300),
 	@Payable decimal(12,2),
 	@NewSupplierID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -8164,8 +8079,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_AddNewSupplierType]
     @Name nvarchar(100),
 	@NewSupplierTypeID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 		BEGIN TRY
  INSERT INTO SupplierType(SuppliersTypeID, Name)
 VALUES
@@ -8207,8 +8121,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewTransportationExpenses]
 	@SupplierID  smallint,
 	@ItWasReceived bit,
 	@NewTransportationExpensesID Int OUTPUT
- AS
-    BEGIN
+WITH ENCRYPTION AS BEGIN 
     
     BEGIN TRANSACTION;
     
@@ -8259,8 +8172,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewTransportationExpensesForSales]
 	@VehicleID smallint,
 	@TransportationPrice  decimal(11,2),
 	@NewTransportationExpensesID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 	BEGIN TRY
  INSERT INTO TransportationExpensesForSales(TransportationExpensesForSales, SaleID,CarID,Price,DeliveryDate) 
 VALUES 
@@ -8300,8 +8212,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewTreasury]
     @Name nvarchar(150),
 	@Balance decimal(18, 2),
 	@NewTreasuryID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 	BEGIN TRY
  INSERT INTO Treasurys(TreasuryID, Name,Balance,IsActive) 
 VALUES 
@@ -8343,8 +8254,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewUnits]
 	@DefaultUnit nvarchar(70),
 	@ProductID int,
 	@NewUnitID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -8393,8 +8303,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewUser]
 	@IsActive bit,
 	@Permission bigint,
 	@NewUserID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 		BEGIN TRY
  INSERT INTO Users(UserID, EmployeeID ,UserName , Password ,IsActive,Permission) 
 VALUES 
@@ -8433,8 +8342,7 @@ GO
 	@StartDate Date,
 	@EndDate Date,
 	@VacationsRecordID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
    	BEGIN TRY
 
  INSERT INTO VacationsRecords(VacationsRecordID, EmployeeID, StartDate,EndDate,ActualReturnDate) 
@@ -8482,8 +8390,7 @@ CREATE PROCEDURE [dbo].[SP_AddNewWareHouse]
 	@PhoneNumber nvarchar(20),
 	@Address nvarchar(200),
 	@NewWareHouseID Int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
  INSERT INTO WareHouse(WareHouseID, Name,EmployeeID,PhoneNumber,Address) 
 VALUES 
@@ -8520,8 +8427,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_BackupDatabase] 
     @BackupPath NVARCHAR(MAX)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 	BEGIN TRY
 
@@ -8560,8 +8466,7 @@ CREATE PROCEDURE [dbo].[SP_CancelOrderByID]
     @OrderID INT,
 	@ReturnTheGoods bit,
 	@UserID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -8803,9 +8708,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_CancelSaleByID]
     @SaleID INT,
 	@UserID smallint
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -9092,8 +8995,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_CancleVacationByID]
     @VacationRecordID INT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -9136,8 +9038,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_DeleteBank]
     @BankID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRY
     IF EXISTS(SELECT  1  FROM Banks WHERE BankID = @BankID)
@@ -9177,8 +9078,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_DeleteBankAccount]
     @AccountID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRY
     IF EXISTS(SELECT AccountID FROM BanksAccounts WHERE AccountID = @AccountID)
@@ -9217,8 +9117,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_DeleteBankBranchesByID]
     @BankBranchesID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
 
     IF EXISTS(SELECT  1  FROM BankBranches WHERE BankBranchesID = @BankBranchesID)
@@ -9261,8 +9160,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_DeleteCar]
     @CarID smallint
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 
 BEGIN TRY
 
@@ -9302,8 +9200,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_DeleteClient]
     @ClientID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRY
     IF EXISTS(SELECT ClientID FROM Clients WHERE ClientID = @ClientID)
@@ -9343,8 +9240,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_DeleteClientType]
     @ClientTypeID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRY
     IF EXISTS(SELECT  1  FROM ClientTypes WHERE ClientTypeID = @ClientTypeID)
@@ -9384,8 +9280,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_DeleteEmployee]
     @EmployeeID int
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 
 BEGIN TRY
     IF EXISTS(SELECT EmployeeID FROM Employees WHERE EmployeeID = @EmployeeID)
@@ -9431,8 +9326,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_DeleteItem]
     @ItemID int
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 
 BEGIN TRY
     IF EXISTS(SELECT  1  FROM Items WHERE ItemID = @ItemID)
@@ -9470,8 +9364,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_DeleteMeasuringUnit]
     @MeasuringUnit nvarchar(70)
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 
 BEGIN TRY
     IF EXISTS(SELECT  1  FROM MeasuringUnit WHERE MeasuringUnit = @MeasuringUnit)
@@ -9512,8 +9405,7 @@ GO
 
 create PROCEDURE [dbo].[SP_DeletePaymentReminder]
     @PaymentReminderID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
     IF EXISTS(SELECT PaymentReminders.ReminderID FROM PaymentReminders WHERE PaymentReminders.ReminderID = @PaymentReminderID)
        BEGIN
@@ -9551,8 +9443,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_DeletePosition]
     @PositionID int
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 
 BEGIN TRY
     IF EXISTS(SELECT  1  FROM Positions WHERE PositionID = @PositionID)
@@ -9591,8 +9482,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_DeleteProductID]
     @ProductID int
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 BEGIN TRY
     IF EXISTS(SELECT ProductID FROM Products WHERE ProductID = @ProductID)
        BEGIN
@@ -9630,8 +9520,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_DeleteSection]
     @SectionID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
     IF EXISTS(SELECT  1  FROM Sections WHERE SectionID = @SectionID)
        BEGIN
@@ -9669,8 +9558,7 @@ SET QUOTED_IDENTIFIER ON
 GO
  CREATE PROCEDURE [dbo].[SP_DeleteSupplier]
     @SupplierID int
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 BEGIN TRY
     IF EXISTS(SELECT  1  FROM Suppliers WHERE SupplierID = @SupplierID)
        BEGIN
@@ -9709,8 +9597,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_DeleteSupplierType]
     @SupplierTypeID int
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 
 BEGIN TRY
     IF EXISTS(SELECT  1  FROM SupplierType WHERE SuppliersTypeID = @SupplierTypeID)
@@ -9752,8 +9639,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_DeleteTreasury]
     @TreasuryID tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
     IF EXISTS(SELECT TreasuryID FROM Treasurys WHERE TreasuryID = @TreasuryID)
        BEGIN
@@ -9791,8 +9677,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_DeleteWareHouse]
     @WareHouseID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 BEGIN TRY
     IF EXISTS(SELECT  1  FROM WareHouse WHERE WareHouseID = @WareHouseID)
        BEGIN
@@ -9830,8 +9715,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_ExecutePaymentOfTheCheckFromTheClient]
     @CheckFromClientID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -9889,8 +9773,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_ExecutePaymentOfTheCheckToTheSupplier]
     @CheckToSupplierID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -9950,8 +9833,7 @@ CREATE PROCEDURE [dbo].[SP_ExecuteRecordingEmployeeAttendance]
  @RowsCount SMALLINT,
  @UserID SMALLINT,
  @EmployeeID SMALLINT output
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -10036,8 +9918,7 @@ CREATE PROCEDURE [dbo].[SP_ExecuteRegisteringEmployeesDeparture]
  @RowsCount SMALLINT,
  @UserID SMALLINT,
  @EmployeeID SMALLINT output
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -10108,9 +9989,7 @@ CREATE  PROCEDURE [dbo].[SP_FindBankAccountByAccountID]
     @IBAN NVARCHAR(34) OUTPUT,
 	@Balance money OUTPUT,
 	@IsAccountPersonal bit OUTPUT
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 		BEGIN TRY
     Select  @BankName = (SELECT        Banks.Name
 FROM            Banks INNER JOIN
@@ -10154,8 +10033,7 @@ CREATE PROCEDURE [dbo].[SP_FindByCarID]
     @Brand NVARCHAR(100) OUTPUT,
 	@ReleaseDate NVARCHAR(4) OUTPUT,
     @Note NVARCHAR(200) OUTPUT
-AS
-BEGIN 	
+WITH ENCRYPTION AS BEGIN  	
 
 BEGIN TRY
         SELECT @EmployeeID = [EmployeeID] , @Brand = [Brand],@ReleaseDate = [ReleaseDate],@Note = [Note]
@@ -10194,8 +10072,7 @@ CREATE PROCEDURE [dbo].[SP_FindByClientID]
     @Note NVARCHAR(200) OUTPUT,
     @IsActive BIT OUTPUT,
 	@ClientClassification nvarchar(100) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRY
         DECLARE @FoundPersonID INT;
         DECLARE @FoundLimit MONEY;
@@ -10257,8 +10134,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_FindByClientTypeID]
     @ClientTypeID smallint,
     @Name NVARCHAR(100) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRY
         DECLARE @FoundName NVARCHAR(100);
 
@@ -10300,8 +10176,7 @@ CREATE PROCEDURE [dbo].[SP_FindByEmployeeID]
     @WorkStartTime time(0) OUTPUT, 
 	@WorkEndTime time(0) OUTPUT,
 	@NumberOfWorkingHours decimal(4,2) OUTPUT
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 
 BEGIN TRY
     SELECT @PersonID = [PersonID],
@@ -10344,8 +10219,7 @@ CREATE PROCEDURE [dbo].[SP_FindByExpenseID]
 	@ExpenseID smallint, 
     @ExpenseName NVARCHAR(100) OUTPUT,
 	@Section NVARCHAR(50) OUTPUT
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 
 		BEGIN TRY
 SELECT     @ExpenseName =   Expenses.Name, @Section = Sections.Name 
@@ -10381,9 +10255,7 @@ CREATE PROCEDURE [dbo].[SP_FindByItemID]
     @Name NVARCHAR(100) OUTPUT,
 	@SectionID tinyint OUTPUT,
 	@Note NVARCHAR(200) OUTPUT
-
-AS
-BEGIN 		
+WITH ENCRYPTION AS BEGIN  		
 BEGIN TRY
     SELECT 
         @Name = [Name],
@@ -10424,8 +10296,7 @@ CREATE PROCEDURE [dbo].[SP_FindByItemName]
     @ItemID smallint OUTPUT,
 	@SectionID tinyint OUTPUT,
 	@Note NVARCHAR(200) OUTPUT
-AS
-BEGIN 	
+WITH ENCRYPTION AS BEGIN  	
 BEGIN TRY
     SELECT 
         @ItemID = [ItemID],
@@ -10495,8 +10366,7 @@ CREATE PROCEDURE [dbo].[SP_FindByOrderID]
     @NoteCheck nvarchar(150) OUTPUT,
 	@ItWasReceived bit OUTPUT,
     @TotalPriceAll decimal(12, 2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	
 		BEGIN TRY
@@ -10609,9 +10479,7 @@ CREATE PROCEDURE [dbo].[SP_FindByPersonID]
     @PhoneNumber NVARCHAR(20) OUTPUT,
 	@DateAdded Date OUTPUT,
     @Address NVARCHAR(200) OUTPUT
-
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 BEGIN TRY
     SELECT 
         @Name = [Name],
@@ -10655,8 +10523,7 @@ CREATE PROCEDURE [dbo].[SP_FindByPositionID]
 	@NumberOfWorkingDays TINYINT OUTPUT,
 	@NumberOfVacationsDays TINYINT OUTPUT,
 	@NumberOfWorkingHours TINYINT OUTPUT
-AS
-BEGIN 	
+WITH ENCRYPTION AS BEGIN  	
 
 BEGIN TRY
 
@@ -10723,8 +10590,7 @@ CREATE PROCEDURE [dbo].[SP_FindByProductID]
 	@UserID smallint OUTPUT,
 	@ExipryDate smallint OUTPUT,
 	@ShelfLifeUnit tinyint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 			BEGIN TRY
     SELECT  
@@ -10930,9 +10796,7 @@ GO
 	 @CheckCashingDate date OUTPUT,
 	 @CheckStatus bit OUTPUT
 	 --
-
-    AS
-    BEGIN
+WITH ENCRYPTION AS BEGIN 
     
     BEGIN TRANSACTION;
     
@@ -11017,8 +10881,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_FindBySectionID]
     @SectionID TINYINT,
     @Name NVARCHAR(50) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 			BEGIN TRY
     SELECT @Name = Name
@@ -11059,8 +10922,7 @@ CREATE PROCEDURE [dbo].[SP_FindBySupplierID]
     @SupplierTypeID smallint OUTPUT,
     @Note NVARCHAR(300) OUTPUT,
     @IsActive BIT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRY
         DECLARE @FoundPersonID INT,
                 @FoundTotalDebt MONEY,
@@ -11110,8 +10972,7 @@ GO
  CREATE PROCEDURE [dbo].[SP_FindBySupplierTypeID]
     @SuppliersTypeID smallint,
     @Name NVARCHAR(100) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRY
         DECLARE @FoundName NVARCHAR(100);
 
@@ -11146,9 +11007,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_FindByTreasuryID]
     @TreasuryID tinyint,
     @Name NVARCHAR(150) OUTPUT
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 		BEGIN TRY
 
     SELECT 
@@ -11186,8 +11045,7 @@ CREATE PROCEDURE [dbo].[SP_FindByUserName]
     @Password NVARCHAR(40) OUTPUT,
 	@IsActive bit OUTPUT,
 	@Permission bigint OUTPUT
-AS
-BEGIN 		
+WITH ENCRYPTION AS BEGIN  		
 BEGIN TRY
     SELECT 
         @UserID = [UserID],
@@ -11229,8 +11087,7 @@ CREATE PROCEDURE [dbo].[SP_FindByVacationRecordID]
     @StartDate Date OUTPUT,
 	 @EndDate Date OUTPUT,
     @ActualReturnDate Date OUTPUT
-AS
-BEGIN 	
+WITH ENCRYPTION AS BEGIN  	
 BEGIN TRY
     SELECT @EmployeeID = [EmployeeID],
            @StartDate = [StartDate],
@@ -11271,8 +11128,7 @@ CREATE  PROCEDURE [dbo].[SP_FindByWareHouseID]
 	@EmployeeID smallint OUTPUT,
 	@PhoneNumber nvarchar(20)OUTPUT,
 	@Address nvarchar(200) OUTPUT
-AS
-BEGIN 
+WITH ENCRYPTION AS BEGIN  
 		BEGIN TRY
     SELECT 
         @Name = [Name],
@@ -11323,8 +11179,7 @@ CREATE PROCEDURE [dbo].[SP_FindCheckByID]
     @NameUser  nvarchar(200) OUTPUT,
     @SupplierName  nvarchar(200) OUTPUT,
 	@OrderID int OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
    
    		BEGIN TRY
 
@@ -11388,8 +11243,7 @@ CREATE PROCEDURE [dbo].[SP_FindCheckIncomingByID]
 	@AmountTransferCash decimal(12, 2) OUTPUT,  -- probability is null
 
 	@SaleID int OUTPUT  -- probability is null
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 
 		BEGIN TRY
@@ -11451,8 +11305,7 @@ CREATE PROCEDURE [dbo].[SP_FindComprehensiveFinancialStatistics]
 	@TransportationRevenuesForSales NVARCHAR(14) OUTPUT ,
 	@TransportationRevenuesForOrders  NVARCHAR(14) OUTPUT,
 	@CostOfSales  NVARCHAR(14) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 			BEGIN TRY
 
@@ -11625,8 +11478,7 @@ CREATE PROCEDURE [dbo].[SP_FindHomeScreenData]
     @TotalIncomingActiveCheckNow NVARCHAR(5) OUTPUT,
     @TotalActiveChecksSent NVARCHAR(5) OUTPUT,
     @TotalActivechecksSentNow NVARCHAR(5) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     BEGIN TRY
@@ -11727,8 +11579,7 @@ CREATE PROCEDURE [dbo].[SP_FindMainSettings]
 	@LogoImagePath NVARCHAR(150) OUTPUT,
 	@backupPath NVARCHAR(150) OUTPUT ,
 	@LogoTextPath NVARCHAR(150) OUTPUT
-AS
-BEGIN 	
+WITH ENCRYPTION AS BEGIN  	
 
 BEGIN TRY
 
@@ -11770,9 +11621,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAddressByName]
    @Name NVARCHAR(200) ,
     @Address NVARCHAR(200) OUTPUT
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 		BEGIN TRY
 
     SELECT 
@@ -11808,8 +11657,7 @@ GO
 
 
 CREATE PROCEDURE [dbo].[SP_GetAllActiveChecksForSuppliers]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 			BEGIN TRY
 SELECT        Checks.CheckID, Checks.CheckNumber,  dbo.FormatNumberWithCommas(Checks.Amount) as Amount, dbo.GetArabicDate(Checks.CheckDate) AS CheckDate, dbo.GetArabicDate(Checks.CheckCashingDate) AS CheckCashingDate, 
@@ -11856,8 +11704,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllActiveChecksForSuppliersByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     		BEGIN TRY
 
@@ -11912,8 +11759,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllActiveChecksFromClient]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 	
 		BEGIN TRY
@@ -11959,8 +11805,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllActiveChecksFromClientByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 			BEGIN TRY
@@ -12020,8 +11865,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllBankBranches]
    @BankName NVARCHAR(150)
-AS
-BEGIN 		
+WITH ENCRYPTION AS BEGIN  		
 
 BEGIN TRY
     SET NOCOUNT ON;
@@ -12056,8 +11900,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllBanks]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;	
 	BEGIN TRY
 SELECT        Banks.BankID, Banks.Name, COUNT(DISTINCT BanksAccounts.AccountID) AS BankAccountCount, COUNT(DISTINCT BankBranches.BankBranchesID) AS TotalBankBranches, 'Later' AS 'Transaction volume this month'
@@ -12091,8 +11934,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllCancledChecksForSuppliers]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 	
 		BEGIN TRY
@@ -12139,8 +11981,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllCancledChecksForSuppliersByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     		BEGIN TRY
     DECLARE @RowsPerPage AS tinyint;
@@ -12189,8 +12030,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllCancledChecksFromClient]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 			BEGIN TRY
@@ -12236,8 +12076,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllCancledChecksFromClientByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     	BEGIN TRY
 
@@ -12290,8 +12129,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 	CREATE PROCEDURE [dbo].[SP_GetAllCars]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 	
 	BEGIN TRY
@@ -12327,8 +12165,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllClientAccountStatement]
  @ClientID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 SET NOCOUNT ON;
 
 SELECT  
@@ -12373,8 +12210,7 @@ CREATE PROCEDURE [dbo].[SP_GetAllClientAccountStatementByDate]
  @ClientID  int,
  @StartDate date,
  @EndDate date
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 SET NOCOUNT ON;
  SELECT  
     Settings.DefaultValueAsString, 
@@ -12415,8 +12251,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllClientBankAccounts]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     	BEGIN TRY
 SELECT        BanksAccounts.AccountID, Persons.Name,  BanksAccounts.AccountNumber, Banks.Name AS BankName
 FROM            Banks INNER JOIN
@@ -12450,8 +12285,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllClientBankAccountsDeleted]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     	BEGIN TRY
 SELECT        BanksAccounts.AccountID, Persons.Name,  BanksAccounts.AccountNumber, Banks.Name AS BankName
 FROM            Banks INNER JOIN
@@ -12486,8 +12320,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllClients]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     	BEGIN TRY
 SELECT        dbo.Clients.ClientID, dbo.Persons.Name, dbo.FormatNumberWithCommas( Clients.DeservedAmount) as DeservedAmount , dbo.ClientTypes.Name AS Type, dbo.Persons.PhoneNumber,dbo.FormatNumberWithCommas( dbo.Clients.Limit) as Limit, dbo.ClientClassification.Type AS ClientClassification
@@ -12523,8 +12356,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllClientsByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     	BEGIN TRY
     DECLARE @RowsPerPage AS tinyint;
@@ -12568,8 +12400,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllClientsPurchasesProducts]
 @ClientID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	
 	BEGIN TRY
@@ -12658,8 +12489,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllClientsPurchasesProductsinThisYear]
 @ClientID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;  -- To prevent the "n rows affected" message	
 	
 	BEGIN TRY
@@ -12749,8 +12579,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllClientTypes]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 	
 	BEGIN TRY
@@ -12794,8 +12623,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllComoletedChecksForSuppliers]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT        Checks.CheckID, Checks.CheckNumber,  dbo.FormatNumberWithCommas( Checks.Amount ) as Amount, dbo.GetArabicDate(Checks.CheckDate) AS CheckDate, dbo.GetArabicDate(Checks.CheckCashingDate) AS CheckCashingDate, Banks.Name AS BankName, Persons.Name , Persons_1.Name AS EmployeeName
@@ -12821,8 +12649,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllComoletedChecksForSuppliersByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 
@@ -12861,8 +12688,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllComoletedChecksFromClients]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 
@@ -12895,8 +12721,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllComoletedChecksFromClientssByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 
@@ -12935,8 +12760,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllCurrentEmployeesInVacations]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT      Employees.EmployeeID ,  Persons.Name, dbo.GetArabicDate( VacationsRecords.StartDate)as StartDate ,dbo.GetArabicDate(  VacationsRecords.EndDate) as EndDate, dbo.GetArabicDate( VacationsRecords.ActualReturnDate ) as ActualReturnDate,
@@ -12964,8 +12788,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllCurrentEmployeesInVacationsByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 
@@ -13007,8 +12830,7 @@ GO
 
 CREATE	PROCEDURE [dbo].[SP_GetAllCustodyFromEmployyee]
    @EmployeeID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 
@@ -13023,8 +12845,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllDailyAttendanceScheduleForEmployees]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT * 
@@ -13079,8 +12900,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllDailyAttendanceScheduleOfAbsentEmployees]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 Select EmployeeID,Name,Position,Section,WorkStartTime,WorkEndTime
@@ -13123,8 +12943,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 	create	PROCEDURE [dbo].[SP_GetAllDamagedType]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
 
@@ -13141,8 +12960,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllDeletedClientByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -13169,8 +12987,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllDeletedClients]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     
 SELECT        Clients.ClientID, Persons.Name, ClientTypes.Name AS ClientType , CAST(0 AS bit) AS 'Select'
@@ -13187,8 +13004,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllDeletedEmployees]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     
 SELECT        Employees.EmployeeID, Persons.Name, Positions.Name AS Position , CAST(0 AS bit) AS 'Select'
@@ -13207,8 +13023,7 @@ GO
 
 
 	CREATE PROCEDURE [dbo].[SP_GetAllDeletedProducts]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 SELECT        Products.ProductID, Products.Name, Items.Name  AS Item, WareHouse.Name AS WareHous ,   CAST(0 AS bit) AS 'Select'
@@ -13231,8 +13046,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllDeletedProductsByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -13261,8 +13075,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllDeletedSupplierByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -13290,8 +13103,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllDeletedSuppliers]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT        Suppliers.SupplierID, Persons.Name, SupplierType.Name AS SupplierType ,  CAST(0 AS bit) AS 'Select'
@@ -13311,8 +13123,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllDetailsOldMovementsOfGoods]
 @SaleID int,
 @ProductName nvarchar(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 SELECT        MovementsOfGoodsSold.PurchaseInvoiceID, MeasuringUnit.MeasuringUnit, MovementsOfGoodsSold.Quantity
@@ -13334,8 +13145,7 @@ CREATE PROCEDURE [dbo].[SP_GetAllEmployeeAttendanceRecord]
 @EmployeeID smallint,
 @Mounth TINYINT,
 @Year smallINT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 	
 	BEGIN TRY
@@ -13386,8 +13196,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllEmployeeAttendanceScheduleNow]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 Select EmployeeID,Name,Position,Section,WorkStartTime,TimeIn ,WorkEndTime ,  CAST( 0 AS BIT) AS StatusE
@@ -13433,8 +13242,7 @@ GO
 
 
 Create PROCEDURE [dbo].[SP_GetAllEmployeeBankAccounts]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 SELECT        BanksAccounts.AccountID, Persons.Name, BanksAccounts.AccountNumber, Banks.Name AS BankName
 FROM            Banks INNER JOIN
                          BanksAccounts ON Banks.BankID = BanksAccounts.BankID INNER JOIN
@@ -13450,8 +13258,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 Create PROCEDURE [dbo].[SP_GetAllEmployeeBankAccountsDeleted]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 SELECT        BanksAccounts.AccountID, Persons.Name, BanksAccounts.AccountNumber, Banks.Name AS BankName
 FROM            Banks INNER JOIN
                          BanksAccounts ON Banks.BankID = BanksAccounts.BankID INNER JOIN
@@ -13467,8 +13274,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllEmployees]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
     
@@ -13487,8 +13293,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllEmployeesByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -13515,8 +13320,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllEmployeesByPosition]
    @PositionName NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     
     
@@ -13535,8 +13339,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllEmployeesBySection]
    @SectionName NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     
     
@@ -13555,8 +13358,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_GetAllEmployeesInPosition]
    @PositionName NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
    
 
@@ -13575,8 +13377,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllEmployeesInWorkByPosition]
    @PositionName NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
    
   Select Distinct Name From (
@@ -13615,8 +13416,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllExpense]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 SELECT        Expenses.ExpenseID, Expenses.Name, dbo.FormatNumberWithCommas(SUM(ExpensesCustody.Amount)) AS Amount, Sections.Name AS Section, CAST(0 AS bit) AS 'Select'
 FROM            Sections RIGHT OUTER JOIN
@@ -13634,8 +13434,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllExpenseInThisYear]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 SELECT        Expenses.ExpenseID, Expenses.Name, dbo.FormatNumberWithCommas(SUM(ExpensesCustody.Amount)) AS Amount, Sections.Name AS Section, CAST(0 AS bit) AS 'Select'
 FROM            Sections RIGHT OUTER JOIN
@@ -13654,8 +13453,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllExpensesCustodyBySection]
   @SectionID tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -13677,8 +13475,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_GetAllExpensesCustodyBySectionInThisYear]
   @SectionID tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -13700,8 +13497,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllExpiredGoods]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT        Products.ProductID, Products.Name AS ProductName, MeasuringUnit.MeasuringUnit, PurchaseInvoice.RemainingQuantity,
@@ -13729,8 +13525,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllFinancialCustody]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT        FinancialCustody.CustodyID, FinancialCustody.Amount, FinancialCustody.RemainingAmount, Persons.Name,  Positions.Name AS Position , dbo.GetArabicDate(FinancialCustody.CustodyDate) AS Expr2, Persons_1.Name AS Expr1, FinancialCustody.Notes
@@ -13752,8 +13547,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllGoodsAreAvailableForReturn]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 
@@ -13793,8 +13587,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllGoodsAreAvailableForReturnForSuupplier]
 @SupplierID  smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT        PurchaseInvoice.OrderID, Persons.Name AS SupplierName, Products.Name AS ProductName, dbo.FormatNumberWithCommas(PurchaseInvoice.Amount) AS Amount, MeasuringUnit.MeasuringUnit,
@@ -13832,8 +13625,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllHistoryDamagedGoodsForProducts]
 @ProductID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 SELECT        DamagedGoods.Quantity,  MeasuringUnit.MeasuringUnit,  DamagedType.Name ,dbo.GetArabicDate(DamagedGoods.DateOfDamage) AS DateOfDamage, Persons.Name AS UserName, DamagedGoods.Note
 FROM            DamagedGoods INNER JOIN
@@ -13854,8 +13646,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_GetAllHistoryDamagedGoodsForProductsInThisYear]
 @ProductID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 SELECT        DamagedGoods.Quantity,  MeasuringUnit.MeasuringUnit,  DamagedType.Name ,dbo.GetArabicDate(DamagedGoods.DateOfDamage) AS DateOfDamage, Persons.Name AS UserName, DamagedGoods.Note
 FROM            DamagedGoods INNER JOIN
@@ -13877,8 +13668,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllHistoryExpenseByID]
 @ExpenseID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT        ExpensesCustody.ExpensesCustodyID, Expenses.Name, dbo.FormatNumberWithCommas(ExpensesCustody.Amount) as Amount , dbo.GetArabicDate(ExpensesCustody.DateOfOperation) as DateOfOperation , Persons.Name AS EmployyeeName ,ExpensesCustody.Notes
@@ -13900,8 +13690,7 @@ GO
 
 create PROCEDURE [dbo].[SP_GetAllHistoryExpenseByIDInThisYear]
 @ExpenseID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT        ExpensesCustody.ExpensesCustodyID, Expenses.Name, dbo.FormatNumberWithCommas(ExpensesCustody.Amount) as Amount , dbo.GetArabicDate(ExpensesCustody.DateOfOperation) as DateOfOperation , Persons.Name AS EmployyeeName ,ExpensesCustody.Notes
@@ -13921,8 +13710,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllHistoryGoodsTransferBetweenWareHouses]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
  SELECT   GoodsTransferBetweenWareHouses.GoodsTransferID, WareHouse_1.Name as SourceWarehouse, 
@@ -13945,8 +13733,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllHistoryGoodsTransferBetweenWareHousesByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -13978,8 +13765,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllHistoryOrdersBySupplierID]
  @SupplierID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
 SELECT        Orders.OrderID, Orders.ProcessName, Orders.TotalPrice, dbo.GetArabicDate(Orders.ActualReceiptDate) AS Expr2, WareHouse.Name as WareHouse, Persons.Name AS Expr1, Persons_1.Name AS UserName
@@ -14002,8 +13788,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllHistoryOrdersBySupplierIDInThisYear]
  @SupplierID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
 
@@ -14030,8 +13815,7 @@ CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesBetwwenDate]
     @SaleType tinyint,
 	@FromDate Date,
 	@ToDate Date
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -14060,8 +13844,7 @@ CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesBetwwenDateForReturnGoods]
     @SaleType tinyint,
 	@FromDate Date,
 	@ToDate Date
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -14090,8 +13873,7 @@ CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesBetwwenDateForReturnSales]
     @SaleType tinyint,
 	@FromDate Date,
 	@ToDate Date
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -14121,8 +13903,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesByClientID]
  @ClientID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
 SELECT        Sales.SaleID, Sales.ProcessName, Sales.TotalPrice, dbo.GetArabicDate(Sales.SaleDate) AS SaleDate, FORMAT(Sales.SaleDate, 'HH:mm') AS SaleTime, WareHouse.Name AS WareHouse, Persons_1.Name AS ClientName, 
@@ -14145,8 +13926,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesByClientIDInThisYear]
  @ClientID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
 SELECT        Sales.SaleID, Sales.ProcessName, Sales.TotalPrice, dbo.GetArabicDate(Sales.SaleDate) AS SaleDate, FORMAT(Sales.SaleDate, 'HH:mm') AS SaleTime, WareHouse.Name AS WareHouse, Persons_1.Name AS ClientName, 
@@ -14169,8 +13949,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesForBookSale]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 SELECT        Sales.SaleID, Sales.ProcessName, Sales.TotalPrice, dbo.GetArabicDate(Sales.SaleDate) AS SaleDate, FORMAT(Sales.SaleDate, 'HH:mm') AS SaleTime, WareHouse.Name AS WareHouse, Persons_1.Name AS ClientName, 
                          Persons.Name
@@ -14195,8 +13974,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesForBookSaleByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -14227,8 +14005,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesForClients]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
 SELECT        Sales.SaleID, Sales.ProcessName, Sales.TotalPrice, dbo.GetArabicDate(Sales.SaleDate) AS SaleDate, FORMAT(Sales.SaleDate, 'HH:mm') AS SaleTime, WareHouse.Name AS WareHouse, Persons_1.Name AS ClientName, 
@@ -14254,8 +14031,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesForClientsByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -14287,8 +14063,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesForQuickSale]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 SELECT        Sales.SaleID, Sales.ProcessName, Sales.TotalPrice, dbo.GetArabicDate(Sales.SaleDate) AS SaleDate, FORMAT(Sales.SaleDate, 'HH:mm') AS SaleTime, WareHouse.Name AS WareHouse, Persons_1.Name AS ClientName, 
@@ -14315,8 +14090,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesForQuickSaleByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -14348,8 +14122,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesWithForReturnGoods]
  @SaleType tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT        Sales.SaleID, Sales.ProcessName, Sales.TotalPrice, dbo.GetArabicDate(Sales.SaleDate) AS SaleDate, FORMAT(Sales.SaleDate, 'HH:mm') AS SaleTime, WareHouse.Name AS WareHouse, Persons_1.Name AS ClientName, 
@@ -14376,8 +14149,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesWithForReturnGoodsByPage]
     @SaleType tinyint,
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -14409,8 +14181,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesWithForReturnSales]
  @SaleType tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 	
 SELECT        Sales.SaleID, Sales.ProcessName, Sales.TotalPrice, dbo.GetArabicDate(Sales.SaleDate) AS SaleDate,  dbo.GetArabicDate(Sales.CancleDate) AS SaleTime, WareHouse.Name AS WareHouse, Persons_1.Name AS ClientName, Persons_2.Name, 
@@ -14440,8 +14211,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllHistorySalesWithForReturnSalesByPage]
     @SaleType tinyint,
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -14475,8 +14245,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllInsufficientProducts]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 SELECT        Products.ProductID, Products.Name, Products.Amount, Products.MinimumAmount, Insufficient = Products.MinimumAmount - Products.Amount , MeasuringUnit.MeasuringUnit, Items.Name AS Item, WareHouse.Name AS WareHouse
@@ -14498,8 +14267,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllInvoiceSaleByID]
     @SaleID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -14522,8 +14290,7 @@ GO
 create PROCEDURE [dbo].[SP_GetAllInvoiceSaleByIDAndNumberInvoiceSales]
 @SaleID int,
 @NumberInvoiceSales tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -14543,8 +14310,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllInvoiceTransferBetweenWareHousesByTransferID]
 
       @GoodsTransferID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 SELECT        Products.Name, GoodsTransferBetweenWareHousesInvoice.Quantity, MeasuringUnit.MeasuringUnit,dbo.GetArabicDate(PurchaseInvoice.ProductionDate) as ProductionDate ,dbo.GetArabicDate( PurchaseInvoice.EndDate) as EndDate, GoodsTransferBetweenWareHousesInvoice.Note
 FROM            GoodsTransferBetweenWareHousesInvoice INNER JOIN
@@ -14564,8 +14330,7 @@ GO
 Create  PROCEDURE [dbo].[SP_GetAllItemNameBySections]
 
    @SectionName NVARCHAR(50) 
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     SELECT        Items.Name
 FROM            Items INNER JOIN
@@ -14584,8 +14349,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllItemOrders]
   @ItemID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 SELECT        Orders.OrderID, Orders.ProcessName, Persons_1.Name AS SupplierName, dbo.FormatNumberWithCommas(Orders.TotalPrice) AS TotalPrice, dbo.GetArabicDate(Orders.ActualReceiptDate) AS ActualReceiptDate, 
@@ -14613,8 +14377,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_GetAllItemOrdersInThisYear]
   @ItemID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 SELECT        Orders.OrderID, Orders.ProcessName, Persons_1.Name AS SupplierName, dbo.FormatNumberWithCommas(Orders.TotalPrice) AS TotalPrice, dbo.GetArabicDate(Orders.ActualReceiptDate) AS ActualReceiptDate, 
@@ -14641,8 +14404,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 	CREATE	PROCEDURE [dbo].[SP_GetAllItems]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
 
@@ -14663,8 +14425,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllItemSales]
   @ItemID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	select * from (
 SELECT DISTINCT 
@@ -14695,8 +14456,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllItemSalesInThisYear]
   @ItemID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	select * from (
 SELECT DISTINCT 
@@ -14728,8 +14488,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllItemsByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -14756,8 +14515,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllItemsStatistics]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 	SELECT 
@@ -14819,8 +14577,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllItemsStatisticsInThisYear]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 	SELECT 
@@ -14887,8 +14644,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllListOfProductDetailsExpiryDate]
      @ProductName nvarchar(150), 
      @WareHouse  nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT        PurchaseInvoice.purchasesInvoiceID, Products.Name,
@@ -14922,8 +14678,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllMeasuringUnit]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	
 Select  MeasuringUnit From MeasuringUnit
@@ -14937,8 +14692,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_GetAllMeasuringUnitForProductbyProductName]
    @ProductName NVARCHAR(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     
 	select MeasuringUnit From(SELECT DISTINCT MeasuringUnit.MeasuringUnit, Units.RankSize
@@ -14962,8 +14716,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllMeasuringUnitForProductByProductNameANDWareHouse]
    @ProductName NVARCHAR(150),
    	@WareHouse  nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     
 	select MeasuringUnit From(SELECT DISTINCT MeasuringUnit.MeasuringUnit, Units.RankSize
@@ -14987,8 +14740,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllMovementsOfGoodsSoldBySaleID]
 @SaleID int ,
 @ProductName nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 SELECT        PurchaseInvoice.purchasesInvoiceID, Products.Name,
 dbo.FormatNumberWithCommas(
@@ -15024,8 +14776,7 @@ GO
 
 
 CREATE PROCEDURE [dbo].[SP_GetAllMyPersonalBankAccounts]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 SELECT        BanksAccounts.AccountID, Persons.Name, dbo.FormatNumberWithCommas	( BanksAccounts.Balance) as Balance, BanksAccounts.AccountNumber,Banks.Name AS BankName
@@ -15042,8 +14793,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllMyPersonalBankAccountsDeleted]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 SELECT        BanksAccounts.AccountID, Persons.Name,  dbo.FormatNumberWithCommas	( BanksAccounts.Balance) as Balance, BanksAccounts.AccountNumber,Banks.Name AS BankName
@@ -15059,8 +14809,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_GetAllNameBanks]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 	
 SELECT        Name
@@ -15076,8 +14825,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 create PROCEDURE [dbo].[SP_GetAllNameBanksWithID]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 	
 SELECT    Banks.BankID ,    Name
@@ -15092,8 +14840,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE	PROCEDURE [dbo].[SP_GetAllNameClients]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     SELECT        Clients.ClientID, Persons.Name
 FROM            Persons INNER JOIN
@@ -15109,8 +14856,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 Create	PROCEDURE [dbo].[SP_GetAllNameEmpployees]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
 
@@ -15128,8 +14874,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 Create	PROCEDURE [dbo].[SP_GetAllNameSuppliers]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	
 	SELECT        Suppliers.SupplierID, Persons.Name
@@ -15147,8 +14892,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllOrderCancledByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 DECLARE @RowsPerPage AS tinyint;
@@ -15182,8 +14926,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllOrderExecutedByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 DECLARE @RowsPerPage AS tinyint;
@@ -15216,8 +14959,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllOrderRequested]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 SELECT        Orders.OrderID, Orders.ProcessName, dbo.FormatNumberWithCommas(Orders.TotalPrice) AS TotalPrice, dbo.GetArabicDate(Orders.DateOfOrder) AS DateOfOrder, dbo.GetArabicDate(Orders.ExpectedDeliveryDate) 
                          AS ExpectedDeliveryDate, Persons.Name, WareHouse.Name AS WareHouse, CASE WHEN Orders.PaymentMethodID IS NOT NULL THEN 'تم التسوية' ELSE 'قيد الانتظار' END AS PaymentMethodNullCheck, 
@@ -15241,8 +14983,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllOrdersByUserIDInThisYear]
 @UserID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	
 
@@ -15263,8 +15004,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllPaymentReminders]
    @PaymentsOrRevenues bit
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
     
 SELECT 
@@ -15334,8 +15074,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllPositionBySectionName]
     @SectionName NVARCHAR(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT         Positions.Name
@@ -15351,8 +15090,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPositions]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 	Select *, (select Count(Employees.EmployeeID) From Employees Where Employees.PositionID = R1.PositionID) AS Total From(
@@ -15372,8 +15110,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 create PROCEDURE [dbo].[SP_GetAllPrecoiceCashingWithSupplier]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT        Cashing.CashingID, Cashing.Amount, dbo.GetArabicDateWithHour(Cashing.PaymentDate) AS PaymentDate , Treasurys.Name, Persons.Name AS SupplierName
@@ -15392,8 +15129,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousBankTransferFromMe]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 		SELECT 
     BankTransferID, 
@@ -15436,8 +15172,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousBankTransferFromMeByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 DECLARE @RowsPerPage AS tinyint;
@@ -15491,8 +15226,7 @@ GO
 
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousBankTransferIncoming]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 		
 
@@ -15559,8 +15293,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousBankTransferIncomingByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 DECLARE @RowsPerPage AS tinyint;
@@ -15632,8 +15365,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousCashingFromMe]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 	SELECT 
@@ -15673,8 +15405,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousCashingFromMeByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 DECLARE @RowsPerPage AS tinyint;
@@ -15721,8 +15452,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousCashingIncoming]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 	SELECT 
@@ -15757,8 +15487,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousCashingIncomingByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 DECLARE @RowsPerPage AS tinyint;
@@ -15801,9 +15530,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousEmployeesInVacations]
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 	SELECT        Employees.EmployeeID, Persons.Name, dbo.GetArabicDate( VacationsRecords.StartDate) as StartDate, dbo.GetArabicDate(VacationsRecords.EndDate) as EndDate, dbo.GetArabicDate(VacationsRecords.ActualReturnDate) as ActualReturnDate, TotalDays = DATEDIFF(day, VacationsRecords.StartDate, VacationsRecords.EndDate) +1,
@@ -15826,8 +15553,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousEmployeesInVacationsByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 DECLARE @RowsPerPage AS tinyint;
@@ -15859,8 +15585,7 @@ GO
 
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousTransportationsForOrder]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT        TransportationsExpenses.TransportationExpensesID, dbo.FormatNumberWithCommas(TransportationsExpenses.Price) as Price, dbo.GetArabicDate(TransportationsExpenses.DeliveryDate) as DeliveryDate, Persons.Name as PersonName , Cars.Brand, Persons_1.Name AS Driver, Orders.OrderID as ID
@@ -15884,8 +15609,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousTransportationsForOrderByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 
@@ -15923,8 +15647,7 @@ GO
 
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousTransportationsForSales]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	
 	SELECT        TransportationExpensesForSales.TransportationExpensesForSales as TransportationExpensesID, dbo.FormatNumberWithCommas(TransportationExpensesForSales.Price) AS Price, dbo.GetArabicDate(TransportationExpensesForSales.DeliveryDate) 
@@ -15948,8 +15671,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllPreviousTransportationsForSalesByPage]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 
@@ -15987,8 +15709,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllProductPrices]
 @ProductID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     SELECT        Products.Name, MeasuringUnit.MeasuringUnit, DBO.FormatNumberWithCommas	( PriceOfProducts.Price)as Price, Persons.Name AS PersonName
 FROM            Employees INNER JOIN
@@ -16011,8 +15732,7 @@ GO
 
 
 	CREATE PROCEDURE [dbo].[SP_GetAllProducts]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 SELECT        Products.ProductID, Products.Name, 
@@ -16044,8 +15764,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllProductsByItem]
 @ItemID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 SELECT        Products.ProductID, Products.Name,
@@ -16076,8 +15795,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllProductsByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -16118,8 +15836,7 @@ GO
 
 
 	CREATE PROCEDURE [dbo].[SP_GetAllProductsName]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 SELECT DISTINCT Products.Name, Items.Name AS item, CAST(0 AS bit) AS 'Select'
 FROM            Products INNER JOIN
@@ -16139,8 +15856,7 @@ GO
 	CREATE PROCEDURE [dbo].[SP_GetAllProductsNameInWareHouse]
 
     @WareHouse nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 SELECT DISTINCT Products.Name, Items.Name AS item, CAST(0 AS bit) AS 'Select'
 FROM            Products INNER JOIN
@@ -16160,8 +15876,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllProductStatistics]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 	Select 
@@ -16245,8 +15960,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllProductStatisticsInThisYear]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	SELECT  
     MainProductID as ProductID,
@@ -16332,8 +16046,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllPurchaseInvoiceByOrderID]
     @OrderID INT,
     @AllQuantityOrRemainingQuantity BIT -- if All = 1 else = 0
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     SELECT 
@@ -16363,8 +16076,7 @@ GO
 
 	CREATE PROCEDURE [dbo].[SP_GetAllRecordReturnsOfGoodsByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     	BEGIN TRY
     DECLARE @RowsPerPage AS tinyint;
@@ -16413,8 +16125,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllSalaryHistoryBankTransferForEmployeeByID]
 @EmployeeID smallint,
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 DECLARE @RowsPerPage AS tinyint;
@@ -16447,8 +16158,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAllSalaryHistoryCashingForEmployeeByID]
 @EmployeeID smallint,
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 DECLARE @RowsPerPage AS tinyint;
@@ -16480,8 +16190,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllSaleInvoiceBySaleID]
 @SaleID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 SELECT    distinct    Products.Name, MeasuringUnit.MeasuringUnit, SalesInvoice.Amount, SalesInvoice.UnitPrice, SalesInvoice.TotalPrice
@@ -16500,8 +16209,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllSectionOrders]
   @SectionID tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 SELECT  Orders.OrderID, Orders.ProcessName, Persons_1.Name as SupplierName, dbo.FormatNumberWithCommas(Orders.TotalPrice)as TotalPrice, dbo.GetArabicDate(Orders.ActualReceiptDate) as ActualReceiptDate
@@ -16530,8 +16238,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllSectionOrdersInThisYear]
   @SectionID tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 SELECT  Orders.OrderID, Orders.ProcessName, Persons_1.Name as SupplierName, dbo.FormatNumberWithCommas(Orders.TotalPrice)as TotalPrice, dbo.GetArabicDate(Orders.ActualReceiptDate) as ActualReceiptDate
@@ -16559,8 +16266,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllSections]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 	SELECT 
@@ -16578,8 +16284,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllSectionSales]
   @SectionID tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	select * from (
 SELECT DISTINCT 
@@ -16611,8 +16316,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllSectionSalesInThisYear]
   @SectionID tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	select * from (
 SELECT DISTINCT 
@@ -16643,8 +16347,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllSectionsWithStatisticsInThisYear]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 	SELECT 
@@ -16728,8 +16431,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllSectionWithStatistics]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 	SELECT 
@@ -16811,8 +16513,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllStatisticsPerDamagedGoods]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message 
  
  Select    MainProductID as  ProductID,   Name,  MeasuringUnit, dbo.FormatNumberWithCommas(
@@ -16847,8 +16548,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllStatisticsPerDamagedGoodsInThisYear]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	 
  Select    MainProductID as  ProductID,   Name,  MeasuringUnit, dbo.FormatNumberWithCommas(
@@ -16885,8 +16585,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_GetAllSupplierAccountStatement]
  @SupplierID  smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 SET NOCOUNT ON;
  SELECT  
     Settings.DefaultValueAsString, 
@@ -16928,8 +16627,7 @@ CREATE PROCEDURE [dbo].[SP_GetAllSupplierAccountStatementByDate]
  @SupplierID  smallint,
  @StartDate date,
  @EndDate date
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 SET NOCOUNT ON;
  SELECT  
     Settings.DefaultValueAsString, 
@@ -16969,8 +16667,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllSupplierBankAccounts]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SELECT        BanksAccounts.AccountID, Persons.Name, BanksAccounts.AccountNumber, Banks.Name AS BankName
 FROM            Banks INNER JOIN
                          BanksAccounts ON Banks.BankID = BanksAccounts.BankID INNER JOIN
@@ -16986,8 +16683,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 Create PROCEDURE [dbo].[SP_GetAllSupplierBankAccountsDeleted]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SELECT        BanksAccounts.AccountID, Persons.Name, BanksAccounts.AccountNumber, Banks.Name AS BankName
 FROM            Banks INNER JOIN
                          BanksAccounts ON Banks.BankID = BanksAccounts.BankID INNER JOIN
@@ -17003,8 +16699,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_GetAllSupplierOrdersProducts]
 @SupplierID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -17038,8 +16733,7 @@ GO
 
 create PROCEDURE [dbo].[SP_GetAllSupplierOrdersProductsInThisYear]
 @SupplierID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -17073,8 +16767,7 @@ GO
 
 
 	CREATE	PROCEDURE [dbo].[SP_GetAllSuppliers]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     SELECT        dbo.Suppliers.SupplierID, dbo.Persons.Name,  dbo.FormatNumberWithCommas( dbo.Suppliers.TotalDebt) as TotalDebt , dbo.SupplierType.Name AS SupplierType, dbo.Persons.PhoneNumber
 FROM            dbo.Persons INNER JOIN
@@ -17091,8 +16784,7 @@ GO
 ------------------------------------------------------------------------------------
 CREATE PROCEDURE [dbo].[SP_GetAllSuppliersByPage]
     @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -17120,8 +16812,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllSupplierTypes]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 SELECT        SupplierType.SuppliersTypeID, SupplierType.Name, FORMAT(SUM(Orders.TotalPrice), 'N2')   AS TotalPrice, COUNT(Orders.TotalPrice) AS CountOfOrders
 FROM            Orders INNER JOIN
@@ -17138,8 +16829,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 	CREATE	PROCEDURE [dbo].[SP_GetAllTransportationExpensesDueFromSuppliers]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     
 SELECT   Suppliers.SupplierID,     Persons.Name, SupplierType.Name AS SupplierType, Suppliers.TransportationExpenses
@@ -17159,8 +16849,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 	CREATE PROCEDURE [dbo].[SP_GetAllTreasurys]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 SELECT 
@@ -17183,8 +16872,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetAllUsers]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT        Users.UserID, Persons.Name,  Positions.Name AS Position ,Users.IsActive --case Users.IsActive = 1 when  = 'نشط'  else  = 'معلق' 
@@ -17203,8 +16891,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllVacationsRecord]
 @PageNumber smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
 
@@ -17238,8 +16925,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllValuesOfOrdersPerSuppliers]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 SELECT        Orders.SupplierID , Persons.Name , FORMAT(SUM(Orders.TotalPrice), 'N2') AS Amount, COUNT(Orders.SupplierID) AS NumberOfSales, 
@@ -17263,8 +16949,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllValuesOfOrdersPerSuppliersInThisYear]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 SELECT        Orders.SupplierID , Persons.Name , FORMAT(SUM(Orders.TotalPrice), 'N2') AS Amount, COUNT(Orders.SupplierID) AS NumberOfSales, 
@@ -17288,8 +16973,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllValuesOfPurchasesPerClients]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -17333,8 +17017,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllValuesOfPurchasesPerClientsOnThisYear]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 						 
@@ -17378,8 +17061,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllWareHouse]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT        _WareHouse.WareHouseID, _WareHouse.Name, Persons.Name AS EmployeeName, _WareHouse.PhoneNumber, _WareHouse.Address  
@@ -17400,8 +17082,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetAllWareHousesNonExistentInProductByProductID]
     @ProductName nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 	
 SELECT WareHouse.WareHouseID, WareHouse.Name ,   CAST(0 AS bit) AS 'Select'
@@ -17421,8 +17102,7 @@ GO
 
 
 create PROCEDURE [dbo].[SP_GetAllWareHouseWithinventoryCost]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT        _WareHouse.WareHouseID, _WareHouse.Name, Persons.Name AS EmployeeName, _WareHouse.PhoneNumber, _WareHouse.Address ,
@@ -17443,8 +17123,7 @@ GO
 
 
 CREATE PROCEDURE [dbo].[SP_GetAllYourFurloughedEmployeesToday]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 Select EmployeeID,Name,Position,Section,WorkStartTime,TimeIn ,WorkEndTime , TimeOut , UserNameForEntry,UserNameForExit 
@@ -17484,8 +17163,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetAmountExpensesForAllDepartments]
     @InThisyear BIT,
     @Amount DECIMAL(8,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     SELECT @Amount = SUM(ExpensesCustody.Amount)
@@ -17507,8 +17185,7 @@ CREATE PROCEDURE [dbo].[SP_GetAmountOfProduct]
     @MeasuringUnitName NVARCHAR(70),
     @Quantity DECIMAL(11,3),
     @Amount DECIMAL(11,3) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     BEGIN TRANSACTION;
 
@@ -17639,8 +17316,7 @@ GO
     @MeasuringUnitName NVARCHAR(70),
 	@WareHouseName NVARCHAR(150),
 	@Amount DECIMAL(11,3) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
      DECLARE @ProductID INT;
 
@@ -17671,8 +17347,7 @@ CREATE PROCEDURE [dbo].[SP_GetAmountOfProductForChangeMeasuringUnit]
     @ProductID INT,
     @ToMeasuringUnitName NVARCHAR(70),
     @Amount DECIMAL(11,3) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 
@@ -17799,8 +17474,7 @@ CREATE PROCEDURE [dbo].[SP_GetAmountOfProductForChangeMeasuringUnitWithQuantity]
     @ToMeasuringUnitName NVARCHAR(70),
 	@Quantity DECIMAL(11, 2),
     @Amount DECIMAL(11,3) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 
@@ -17910,8 +17584,7 @@ CREATE PROCEDURE [dbo].[SP_GetAmountOfProductForChangeTwoMeasuringUnitWithQuanti
     @ToMeasuringUnitName NVARCHAR(70),
 	@Quantity DECIMAL(11, 3),
     @Amount DECIMAL(11,3) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 
@@ -18019,8 +17692,7 @@ GO
 create PROCEDURE [dbo].[SP_GetAnyProductIDByProductNameOnly]
     @Name NVARCHAR(150),
     @ProductID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     SELECT Top 1
@@ -18043,8 +17715,7 @@ GO
 create PROCEDURE [dbo].[SP_GetBalanceInAccountByID]
     @AccountID smallint,
     @Balance decimal(13,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     SELECT @Balance = BanksAccounts.Balance
@@ -18061,8 +17732,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetBalanceInTreasuryByID]
     @TreasuryID smallint,
     @Balance decimal(14,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     SELECT @Balance = Treasurys.Balance
@@ -18080,8 +17750,7 @@ GO
 
     @BankName nvarchar(150),
 	@BankID tinyint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
    
 
@@ -18103,8 +17772,7 @@ GO
 
     @BankID tinyint,
 	@BankName nvarchar(150) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
    
 
@@ -18125,8 +17793,7 @@ GO
 create PROCEDURE [dbo].[SP_GetClientIDByName]
     @ClientName NVARCHAR(200),
     @ClientID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT    @ClientID =    Clients.ClientID
@@ -18144,8 +17811,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetClientTypeIDByName]
     @ClientTypeName NVARCHAR(100),
     @ClientTypeID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     SELECT @ClientTypeID = ClientTypeID
     FROM ClientTypes
@@ -18160,8 +17826,7 @@ GO
 
  create PROCEDURE [dbo].[SP_GetDefaultPathForBackup]
     @backupPath nvarchar(150)OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SELECT  @backupPath = [DefaultValueAsString] FROM Settings WHERE SettingID = 11;
 
 END
@@ -18174,8 +17839,7 @@ GO
 create PROCEDURE [dbo].[SP_GetDeptAmountForSupllierByID]
     @SupplierID smallint,
     @DeptAmount decimal(12,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT    @DeptAmount =    Suppliers.TotalDebt
@@ -18192,8 +17856,7 @@ GO
 create PROCEDURE [dbo].[SP_GetDeservedAmountForClientByID]
     @ClientID int,
     @DeservedAmount decimal(12,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT    @DeservedAmount =    Clients.DeservedAmount
@@ -18209,8 +17872,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_GetDurationOfDaysToReturnGoods]
    @Days smallint  OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     SELECT @Days = DefaultValue From  Settings
@@ -18226,8 +17888,7 @@ GO
 
     @Name nvarchar(200),
 	@EmployeeID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
    
 
@@ -18251,9 +17912,7 @@ CREATE PROCEDURE [dbo].[SP_GetExpiryDateByProductName]
     @ProductName nvarchar(150),
 	@ExipryDate smallint OUTPUT,
 	@ShelfLifeUnit tinyint OUTPUT
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
         (select Top 1  @ExipryDate = ExipryDate  , @ShelfLifeUnit = ShelfLifeUnit from Products Where Products.Name = @ProductName);
 
@@ -18266,8 +17925,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetHistoryPricesByProductID]
 	@ProductID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
   
@@ -18315,8 +17973,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetHistoryPricesByProductIDByPage]
     @PageNumber smallint,
 	@ProductID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
     
     DECLARE @RowsPerPage AS tinyint;
@@ -18370,8 +18027,7 @@ GO
 
     @AccountID smallint,
 	@IBAN nvarchar(34) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
         SET @IBAN = (Select IBAN From BanksAccounts Where AccountID = @AccountID);
 
@@ -18384,8 +18040,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_GetInvoiceForTheReturnOfGoods]
     @GoodsReturnedID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; 
 
 SELECT        Products.ProductID, Products.Name, Items.Name AS Item, GoodsReturnedinvoice.Quantity, MeasuringUnit.MeasuringUnit,
@@ -18409,8 +18064,7 @@ GO
 
     @Name nvarchar(100),
 	@ItemID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
    
 
@@ -18433,8 +18087,7 @@ CREATE PROCEDURE [dbo].[SP_GetLastPurchasePriceForProduct]
     @MeasuringUnitName NVARCHAR(70),
     @NewPrice DECIMAL(11,2),
     @Price DECIMAL(11,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 
@@ -18585,8 +18238,7 @@ CREATE PROCEDURE [dbo].[SP_GetLastPurchasePriceForProductByProductName]
 	@WareHouse NVARCHAR(150),
 
     @NewPrice DECIMAL(11,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 	        DECLARE @ProductID INT;
@@ -18615,9 +18267,7 @@ GO
 Create PROCEDURE [dbo].[SP_GetMainMeasuringUnit]
    @ProductID int,
     @MeasuringUnit int OUTPUT
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 	SELECT     @MeasuringUnit =  Units.MeasuringUnitID
 FROM            Units INNER JOIN
@@ -18636,8 +18286,7 @@ GO
  Create PROCEDURE [dbo].[SP_GetMeasuringUnitByProductName]
     @ProductName nvarchar(150),
 	@MeasuringUnit nvarchar(70) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
         SET @MeasuringUnit = (SELECT  top 1       MeasuringUnit.MeasuringUnit
 FROM            Products INNER JOIN
@@ -18657,8 +18306,7 @@ GO
 Create PROCEDURE [dbo].[SP_GetMeasuringUnitIDByUnitName]
     @MeasuringUnit NVARCHAR(70),
     @MeasuringUnitID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     SELECT @MeasuringUnitID = MeasuringUnitID
     FROM MeasuringUnit
@@ -18678,8 +18326,7 @@ create PROCEDURE [dbo].[SP_GetMinimumPriceForProductForSale]
     @MeasuringUnit NVARCHAR(70),
     @WareHouse  nvarchar(150),
     @Price decimal(8,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT  top 1 @Price  =     PriceOfProducts.LowestPrice
@@ -18702,9 +18349,7 @@ GO
 Create PROCEDURE [dbo].[SP_GetPhoneNumberByName]
     @Name NVARCHAR(200) ,
     @PhoneNumber NVARCHAR(20) OUTPUT
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SELECT 
         @PhoneNumber = [PhoneNumber]
     FROM [dbo].[Persons]
@@ -18720,8 +18365,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetPositionIDByName]
     @PositionName NVARCHAR(200),
     @PositionID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     SELECT @PositionID = PositionID
@@ -18739,8 +18383,7 @@ CREATE PROCEDURE [dbo].[SP_GetPriceOfProductByProductNameAndMeasuringUnit]
     @MeasuringUnit NVARCHAR(70),
 	@WareHouse NVARCHAR(150),
     @Price decimal(8,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 SELECT   Top 1 @Price =   PriceOfProducts.Price
 FROM            Products INNER JOIN
@@ -18763,8 +18406,7 @@ CREATE PROCEDURE [dbo].[SP_GetProductIDByNameAndMeasuringUnit]
     @MeasuringUnitName NVARCHAR(70),
 	@WareHouse  nvarchar(150),
     @ProductID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
        SELECT TOP 1 @ProductID = Products.ProductID
@@ -18790,8 +18432,7 @@ CREATE PROCEDURE [dbo].[SP_GetProductIDByProductNameAndWareHouuseName]
     @Name NVARCHAR(150),
     @WareHouse NVARCHAR(150),
     @ProductID INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     SELECT 
@@ -18819,8 +18460,7 @@ CREATE PROCEDURE [dbo].[SP_GetQuantityPreviouslySold]
     @ProductName NVARCHAR(150),
     @MeasuringUnit NVARCHAR(70),
     @Quantity DECIMAL(11, 3) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     DECLARE @VProductID INT;
@@ -18876,8 +18516,7 @@ GO
 	@AmountForMeasuringUnit4 DECIMAL(11,3) ,
 
 	@Amount DECIMAL(11,3) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
      DECLARE @ProductID INT;
      DECLARE @SmallestUnitOfMeasurement NVARCHAR(70); 
@@ -19007,8 +18646,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetSAllOrdersByUserID]
 @UserID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	
 
@@ -19031,8 +18669,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetSAllSalesByUserID]
 @UserID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	
 	SELECT   distinct     Sales.SaleID, Sales.ProcessName, Persons.Name AS ClientName, FORMAT(Sales.TotalPrice, 'N2') AS Amount, dbo.GetArabicDate(Sales.SaleDate) AS SaleDate, WareHouse.Name AS WareHouse, Sales.Discount
@@ -19053,8 +18690,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetSAllSalesByUserIDInThisYear]
 @UserID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 	
 	SELECT   distinct     Sales.SaleID, Sales.ProcessName, Persons.Name AS ClientName, FORMAT(Sales.TotalPrice, 'N2') AS Amount, dbo.GetArabicDate(Sales.SaleDate) AS SaleDate, WareHouse.Name AS WareHouse, Sales.Discount
@@ -19076,8 +18712,7 @@ GO
 
     @Name nvarchar(50),
 	@SectionID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
    
         SET @SectionID = (SELECT     Top 1   Sections.SectionID
@@ -19093,8 +18728,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetStatisticsForEmployeeAttendance]
 @Mounth TINYINT,
 @Year smallINT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
    SET NOCOUNT ON;
 
 DECLARE @StartDate DATE;
@@ -19177,8 +18811,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetStatisticsPerUsersForOrders]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 
@@ -19209,8 +18842,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetStatisticsPerUsersForOrdersInSpecifiedTime]
 @Date TINYINT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
     SELECT        
@@ -19262,8 +18894,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE PROCEDURE [dbo].[SP_GetStatisticsPerUsersForSales]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
 SELECT        Sales.UserID, Persons.Name, FORMAT(SUM(SalesInvoice_1.TotalPrice), 'N2') AS Total, CAST(CAST(SUM(SalesInvoice_1.TotalPrice) * 100 /
@@ -19290,8 +18921,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_GetStatisticsPerUsersForSalesInSpecifiedTime]
 @Date TINYINT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON; -- To prevent the "n rows affected" message
 
     SELECT        
@@ -19349,8 +18979,7 @@ GO
 create PROCEDURE [dbo].[SP_GetSupplierIDByName]
     @SupplierName NVARCHAR(200),
     @SupplierID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT      @SupplierID =  Suppliers.SupplierID
@@ -19370,8 +18999,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetSupplierTypeIDByName]
     @SupplierTypeName NVARCHAR(100),
     @SuppliersTypeID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     SELECT @SuppliersTypeID = SuppliersTypeID
     FROM SupplierType
@@ -19388,8 +19016,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_GetTaxValue]
     @Tax decimal(6,3) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
     SELECT @Tax = DefaultValue From  Settings
@@ -19406,8 +19033,7 @@ CREATE PROCEDURE [dbo].[SP_GetTheNumberOfInvoiceModifications]
     @SaleID INT,
     @Count TINYINT OUTPUT,
 	@DateOfLastModification date OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
    
@@ -19429,8 +19055,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 
  CREATE PROCEDURE [dbo].[SP_GetTodaysStatusIfItIsAWorkingDay]
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
     IF EXISTS (
         SELECT 1
@@ -19456,8 +19081,7 @@ create PROCEDURE [dbo].[SP_GetTotalPriceInInvoiceWithTaxForSales]
     @SaleID int,
     @TotalPrice decimal(12,2) OUTPUT,
     @Tax  decimal(9,2)  OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 SELECT    @TotalPrice  =  TotalPrice,@Tax= Tax
 FROM            Sales
@@ -19473,8 +19097,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetTotalTransportationsExpensesForOrders]
     @SupplierID SMALLINT,
     @Amount DECIMAL(11,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 SELECT @Amount =   Sum(    TransportationsExpenses.Price )
 FROM            TransportationsExpenses INNER JOIN
@@ -19491,8 +19114,7 @@ GO
 create PROCEDURE [dbo].[SP_GetTotalTransportationsExpensesForOrdersInThisYear]
     @SupplierID SMALLINT,
     @Amount DECIMAL(11,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 SELECT @Amount =   Sum(    TransportationsExpenses.Price )
 FROM            TransportationsExpenses INNER JOIN
@@ -19511,8 +19133,7 @@ CREATE PROCEDURE [dbo].[SP_GetTransportationExpensesPriceForSales]
     @SaleID int,
     @Price decimal(9,2) OUTPUT,
     @CarID smallint  OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 
 SELECT   @Price =      TransportationExpensesForSales.Price,@CarID = TransportationExpensesForSales.CarID
@@ -19529,8 +19150,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_GetTransportationPriceForOrder]
     @OrderID int,
     @Price decimal(12,2) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
 SELECT @Price =   Sum(TransportationsExpenses.Price)
 FROM     TransportationsExpenses  
@@ -19545,8 +19165,7 @@ GO
 create PROCEDURE [dbo].[SP_GetTreasuryIDByName]
     @Name NVARCHAR(150),
     @TreasuryID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET NOCOUNT ON;
     SELECT @TreasuryID = TreasuryID
     FROM Treasurys
@@ -19562,8 +19181,7 @@ GO
  create PROCEDURE [dbo].[SP_GetUserIDByUserName]
     @UserName nvarchar(40),
 	@UserID smallint OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
         SET @UserID = (SELECT     Top 1   Users.UserID
 FROM        Users    Where UserName = @UserName);
 
@@ -19578,8 +19196,7 @@ GO
  create PROCEDURE [dbo].[SP_GetUserNameByUserID]
 	@UserID smallint,
     @UserName nvarchar(40)OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
         SET @UserName = (SELECT     Top 1   Users.UserName
 FROM        Users    Where UserID = @UserID);
 
@@ -19594,8 +19211,7 @@ GO
  create PROCEDURE [dbo].[SP_GetValueInSetingByName]
       @ProcessDefinition nvarchar(150),
     @Value nvarchar(150)OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SELECT  @Value = [DefaultValueAsString] FROM Settings WHERE ProcessDefinition = @ProcessDefinition;
 
 END
@@ -19608,8 +19224,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_InsertWithTodaysDate]
     @IsItAWorkingDay bit
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
         IF not EXISTS (SELECT 1 AS TodaysDate 
 FROM MainAttendanceAndDeparture
@@ -19639,8 +19254,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_IsAccountNumberForBanksIsExsit]
     @AccountNumber nvarchar(34),
 	@BankName nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT     BanksAccounts.AccountNumber from BanksAccounts  WHERE  AccountNumber = @AccountNumber and BankID = (select BankID From Banks Where Name = @BankName))
         RETURN 1;
     ELSE
@@ -19654,8 +19268,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_IsBankExistsByName]
     @Name nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT    Name From Banks   WHERE Name = @Name)
         RETURN 1;
     ELSE
@@ -19669,8 +19282,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_IsBarcodeExists]
     @Barcode nvarchar(25)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT    Barcode From Products   WHERE Barcode = @Barcode)
         RETURN 1;
     ELSE
@@ -19684,8 +19296,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_IsClientaTax]
     @ClientName nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
     IF EXISTS( SELECT        Clients.ClientClassificationID
 FROM            Clients INNER JOIN
@@ -19703,8 +19314,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_IsClientExists]
     @ClientID INT,
     @ReturnVal INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     
         SET @ReturnVal = 0;
 
@@ -19723,8 +19333,7 @@ GO
 
 Create PROCEDURE [dbo].[SP_IsClientExistsByName]
     @Name nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT        Persons.Name
 FROM            Clients INNER JOIN
                          Persons ON Clients.PersonID = Persons.PersonID WHERE Name = @Name)
@@ -19742,8 +19351,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_IsClientTypeExists]
     @ClientTypeID smallint,
     @ReturnVal INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRY
         SET @ReturnVal = 0;
 
@@ -19766,8 +19374,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_IsClientTypeExistsByName]
     @Name nvarchar(100),
     @ReturnVal INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET @ReturnVal = 0;
 
     IF EXISTS (SELECT 1 FROM ClientTypes WHERE Name = @Name)
@@ -19783,8 +19390,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_IsEmployeeExistsByName]
     @Name nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT        Persons.Name
 FROM            Employees INNER JOIN
                          Persons ON Employees.PersonID = Persons.PersonID WHERE Name = @Name)
@@ -19800,8 +19406,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_IsEmployeeExistsByPhone]
     @Phone nvarchar(20)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT        Persons.PhoneNumber
 FROM            Employees INNER JOIN
                          Persons ON Employees.PersonID = Persons.PersonID WHERE PhoneNumber = @Phone)
@@ -19817,8 +19422,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_IsEmployeeIsActive]
     @EmployeeID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(Select 1 EmployeeID From Employees WHERE EmployeeID = @EmployeeID And IsActive = 1  )
         RETURN 1;
     ELSE
@@ -19834,8 +19438,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_IsEmployeeIsUser]
     @EmployeeID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(Select 1 EmployeeID From Users WHERE EmployeeID = @EmployeeID)
         RETURN 1;
     ELSE
@@ -19849,8 +19452,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_IsEmployeePresentAtWorkNow]
   @EmployeeID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
     IF EXISTS( Select AttendanceAndDepartureDaily.EmployeeID from AttendanceAndDepartureDaily Where EmployeeID = @EmployeeID and AttendanceAndDepartureDaily.TimeOut is null  )
         RETURN 1;
@@ -19866,8 +19468,7 @@ GO
 create PROCEDURE [dbo].[SP_ISExistsDamagedTypeByName]
     @Name nvarchar(100),
     @ReturnVal smallINT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET @ReturnVal = 0;
 
     IF EXISTS (SELECT 1 FROM DamagedType WHERE Name = @Name)
@@ -19886,8 +19487,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_IsExpenseExists]
     @ExpenseName nvarchar(100),
 	@Section nvarchar(50)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
    if @Section is not null
    begin
     IF EXISTS(SELECT     1
@@ -19919,8 +19519,7 @@ GO
 
 Create PROCEDURE [dbo].[SP_IsIBANForBanksIsExsit]
     @IBAN nvarchar(34)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT     BanksAccounts.IBAN from BanksAccounts  WHERE  IBAN = @IBAN)
         RETURN 1;
     ELSE
@@ -19935,8 +19534,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_IsItemExists]
     @ItemID smallint,
     @ReturnVal INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     
         SET @ReturnVal = 0;
 
@@ -19955,8 +19553,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_IsItemExistsByName]
     @Name nvarchar(100)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT 1 FROM Items WHERE Name = @Name)
         RETURN 1;
     ELSE
@@ -19970,8 +19567,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_IsMeasuringUnitExists]
     @MeasuringUnit nvarchar(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT      MeasuringUnit From MeasuringUnit WHERE MeasuringUnit = @MeasuringUnit)
         RETURN 1;
     ELSE
@@ -19986,8 +19582,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_IsOrderExists]
     @OrderID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     
      
         IF EXISTS (SELECT 1 FROM Orders WHERE OrderID = @OrderID)
@@ -20004,8 +19599,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_IsPesonExistsByName]
     @Name nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT        Persons.Name
 FROM Persons WHERE Name = @Name)
         RETURN 1;
@@ -20020,8 +19614,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_IsPesonExistsByPhoneNumber]
     @PhoneNumber nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT        Persons.PhoneNumber
 FROM Persons WHERE PhoneNumber = @PhoneNumber)
         RETURN 1;
@@ -20038,8 +19631,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_IsPhoneNumberExists]
     @PhoneNumber nvarchar(20)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(Select 1 PhoneNumber From Persons WHERE PhoneNumber = @PhoneNumber)
         RETURN 1;
     ELSE
@@ -20053,8 +19645,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_IsPositionExistsByName]
     @Name nvarchar(100)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT Name From Positions WHERE Name = @Name)
         RETURN 1;
     ELSE
@@ -20071,8 +19662,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_IsProductDeletedByNameAndWareHouse]
     @Name nvarchar(150),
 	@WareHouse nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT        Products.Name
 FROM            Products INNER JOIN
                          WareHouse ON Products.WareHouseID = WareHouse.WareHouseID  WHERE Products.Name = @Name and WareHouse.Name	= @WareHouse and Products.IsActive = 0)
@@ -20088,8 +19678,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_IsProductExists]
     @ProductID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     
      
         IF EXISTS (SELECT 1 FROM Products WHERE ProductID = @ProductID)
@@ -20107,9 +19696,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_IsProductNotExistsInWareHouseByNameAndWareHouse]
     @ProductName nvarchar(150),
 	@WareHouse nvarchar(150)
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF Not EXISTS(SELECT        WareHouse.Name
 FROM            WareHouse INNER JOIN
                          Products ON WareHouse.WareHouseID = Products.WareHouseID
@@ -20126,8 +19713,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 cREATE PROCEDURE [dbo].[SP_IsProductsExistsByName]
     @Name nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT    Name From Products   WHERE Name = @Name)
         RETURN 1;
     ELSE
@@ -20142,8 +19728,7 @@ GO
 create PROCEDURE [dbo].[SP_IsProductsExistsInSaleInvoice]
     @SaleID int,
     @ProductName nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS( SELECT        Products.ProductID
 FROM            Sales INNER JOIN
                          SalesInvoice ON Sales.SaleID = SalesInvoice.SaleID INNER JOIN
@@ -20160,8 +19745,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_IsSaleExists]
     @SaleID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     
      
         IF EXISTS (SELECT 1 FROM Sales WHERE SaleID = @SaleID)
@@ -20179,8 +19763,7 @@ GO
 
 Create PROCEDURE [dbo].[SP_IsSectionExistsByName]
     @Name nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT Name From Sections WHERE Name = @Name)
         RETURN 1;
     ELSE
@@ -20195,8 +19778,7 @@ GO
   Create PROCEDURE [dbo].[SP_IsSupplierExists]
     @SupplierID INT,
     @ReturnVal INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRY
         SET @ReturnVal = 0;
 
@@ -20217,8 +19799,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_IsSupplierExistsByName]
     @Name nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT        Persons.Name
 FROM            Suppliers INNER JOIN
                          Persons ON Suppliers.PersonID = Persons.PersonID WHERE Name = @Name)
@@ -20234,8 +19815,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_IsSupplierHasBankAccount]
     @SupplierID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT        BanksAccounts.AccountID
 FROM            Suppliers INNER JOIN
                          Persons ON Suppliers.PersonID = Persons.PersonID INNER JOIN
@@ -20253,8 +19833,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_IsSupplierHasBankAccountRemoved]
     @Name nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT        BanksAccounts.AccountID
 FROM            Suppliers INNER JOIN
                          Persons ON Suppliers.PersonID = Persons.PersonID INNER JOIN
@@ -20273,8 +19852,7 @@ GO
 Create PROCEDURE [dbo].[SP_IsSupplierTypeExists]
     @SuppliersTypeID smallint,
     @ReturnVal INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRY
         SET @ReturnVal = 0;
 
@@ -20296,8 +19874,7 @@ GO
 Create PROCEDURE [dbo].[SP_IsSupplierTypeExistsByName]
     @Name nvarchar(100),
     @ReturnVal INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     SET @ReturnVal = 0;
 
     IF EXISTS (SELECT 1 FROM SupplierType WHERE Name = @Name)
@@ -20316,8 +19893,7 @@ create PROCEDURE [dbo].[SP_IsTheTwoProductsHaveTheSameUnitOfMeasurement]
     @ProductName nvarchar(150),
     @ToWareHouse  nvarchar(150),
 	@MeasuringUnit nvarchar(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 
   IF EXISTS(SELECT        MeasuringUnit.MeasuringUnit
@@ -20339,8 +19915,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_IsUserNameIsExsit]
     @UserName nvarchar(20)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
     IF EXISTS( SELECT       Users.UserName From Users WHERE UserName = @UserName   )
         RETURN 1;
@@ -20356,8 +19931,7 @@ GO
 Create PROCEDURE [dbo].[SP_IsWareHouseExists]
     @WareHouseID smallint,
     @ReturnVal INT OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     
         SET @ReturnVal = 0;
 
@@ -20376,8 +19950,7 @@ GO
 
 Create PROCEDURE [dbo].[SP_IsWareHouseExistsByName]
     @Name nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     IF EXISTS(SELECT  Name FROM  WareHouse  WHERE Name = @Name)
         RETURN 1;
     ELSE
@@ -20393,8 +19966,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_OrderReceivedDone]
        @OrderID INT,
 	   @UserID SMALLINT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -20454,8 +20026,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_RecoverBankAccountByAccountID]
    @AccountID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[BanksAccounts]
     SET [IsActive] = 1
@@ -20470,8 +20041,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_RecoverClientByID]
    @ClientID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[Clients]
     SET [IsActive] = 1
@@ -20486,8 +20056,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_RecoverEmployeeByID]
    @EmployeeID smallint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[Employees]
     SET [IsActive] = 1
@@ -20502,8 +20071,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_RecoverProductByID]
    @ProductID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[Products]
     SET [IsActive] = 1
@@ -20518,8 +20086,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 Create PROCEDURE [dbo].[SP_RecoverSupplierByID]
    @SupplierID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[Suppliers]
     SET [IsActive] = 1
@@ -20534,8 +20101,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 create PROCEDURE [dbo].[SP_RestoreDatabase] 
     @RestorePath NVARCHAR(MAX)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 	BEGIN TRY
 
@@ -20575,8 +20141,7 @@ CREATE PROCEDURE [dbo].[SP_ReturnGoodsToTheSupplier]
 	   @ReturnPrice decimal(12,2),
 	   @SupplierID SMALLINT,
 	   @UserID SMALLINT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 	    DECLARE @NewGoodsReturnedID INT;
 
@@ -20765,8 +20330,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [dbo].[SP_ReturnTheGoodsToTheirPlace]
     @SaleID INT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     -- First Update: PurchaseInvoice
     
 	
@@ -20820,8 +20384,7 @@ GO
 
  CREATE PROCEDURE [dbo].[SP_ReturnTheGoodsToTheirPlaceForOrder]
     @OrderID INT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -20883,8 +20446,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_UpdateBank]
     @NewBankName NVARCHAR(150),
 	@OldBankName NVARCHAR(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     UPDATE [dbo].[Banks]
     SET [Name] = @NewBankName
     WHERE [Name] = @OldBankName;
@@ -20904,9 +20466,7 @@ Create PROCEDURE [dbo].[SP_UpdateBankAccount]
     @IBAN NVARCHAR(34),
 	@Balance money,
 	@IsAccountPersonal bit
-
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     UPDATE [dbo].[BanksAccounts]
     SET [AccountID] = @AccountID,
         [BankID] =  (Select BankID From Banks Where Name = @BankName) ,
@@ -20927,8 +20487,7 @@ Create PROCEDURE [dbo].[SP_UpdateBankBranches]
     @BankBranchesID smallint,
     @BranchesName nvarchar(200),
 	@BankLocation nvarchar(300)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[BankBranches]
     SET [BranchName] = @BranchesName,
@@ -20950,8 +20509,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateCar]
     @Brand NVARCHAR(100),
     @ReleaseDate NVARCHAR(4),
     @Note NVARCHAR(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
     UPDATE [dbo].[Cars]
     SET 
@@ -20983,8 +20541,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateCheckIncomingSpecified]
     @TreasuryID smallint,
 	@AmountTransferCash decimal(12, 2),
 	@SaleID int   
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
    
 BEGIN TRANSACTION;
@@ -21400,8 +20957,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateCheckSpecified]
 	@FromBankAccountIDForCheck int,
 	@NoteCheck nvarchar(150),
 	@OrderID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
    
 BEGIN TRANSACTION;
@@ -21709,8 +21265,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateClient]
 	@Limit Money,
 	@Note nvarchar(300),
 	@ClientClassification nvarchar(100)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -21747,8 +21302,7 @@ GO
 Create PROCEDURE [dbo].[SP_UpdateClientType]
     @ClientTypeID SMAllint,
     @Name nvarchar(100)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[ClientTypes]
     SET [Name] = @Name
@@ -21765,8 +21319,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_UpdateDamagedType]
     @DamagedTypeID tinyint,
     @DamagedTypeName NVARCHAR(100)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     UPDATE [dbo].[DamagedType]
     SET 
         [Name] = @DamagedTypeName
@@ -21784,8 +21337,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateDoingFirstInFirstOutDefault]
     @Quantity DECIMAL(11, 2),
 	@WareHouse  nvarchar(150),
     @MeasuringUnit NVARCHAR(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -21923,8 +21475,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateDoingFirstInFirstOutDefaultForDamagedGoods]
     @Quantity DECIMAL(11, 2),
 	@WareHouse  nvarchar(150),
     @MeasuringUnit NVARCHAR(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -22066,8 +21617,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateDoingFirstInFirstOutDefaultForTransferBetweenWa
     @Quantity DECIMAL(11, 2),
 	@WareHouse  nvarchar(150),
     @MeasuringUnit NVARCHAR(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -22288,8 +21838,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateEmployee]
 	 @WorkStartTime time(0), 
 	@WorkEndTime time(0),
 	@NumberOfWorkingHours decimal(4,2)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -22330,8 +21879,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateExpense]
 	@ExpenseID smallint, 
     @ExpenseName NVARCHAR(100) ,
 	@Section NVARCHAR(50) 
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].Expenses
     SET
@@ -22353,8 +21901,7 @@ Create PROCEDURE [dbo].[SP_UpdateItem]
     @Name NVARCHAR(100) OUTPUT,
 	@SectionID tinyint OUTPUT,
 	@Note NVARCHAR(200) OUTPUT
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     UPDATE [dbo].[Items]
     SET [Name] = @Name,
         [SectionID] = @SectionID,
@@ -22381,8 +21928,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateMainSettings]
 	@LogoImagePath NVARCHAR(150),
 	@backupPath NVARCHAR(150),
     @LogoTextPath NVARCHAR(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -22419,8 +21965,7 @@ GO
 Create PROCEDURE [dbo].[SP_UpdateMeasuringUnit]
     @MeasuringUnitID SMAllint,
     @MeasuringUnit nvarchar(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[MeasuringUnit]
     SET [MeasuringUnit] = @MeasuringUnit
@@ -22481,9 +22026,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateOrder]
 	 @NoteCheck nvarchar(150),
 	 @CheckCashingDate date
 	 --
-
-   AS
-    BEGIN
+WITH ENCRYPTION AS BEGIN 
     
     BEGIN TRANSACTION;
     
@@ -23390,8 +22933,7 @@ CREATE PROCEDURE [dbo].[SP_UpdatePerson]
     @Name NVARCHAR(200),
     @PhoneNumber NVARCHAR(20),
     @Address NVARCHAR(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     UPDATE [dbo].[Persons]
     SET [PersonID] = @PersonID,
         [Name] = @Name,
@@ -23415,8 +22957,7 @@ CREATE PROCEDURE [dbo].[SP_UpdatePosition]
 	@NumberOfWorkingDays tinyint,
     @NumberOfVacationsDays tinyint,
 	@NumberOfWorkingHours tinyint
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].Positions
     SET [PositionID] = @PositionID,
@@ -23444,8 +22985,7 @@ CREATE PROCEDURE [dbo].[SP_UpdatePriceOfProductOfUnit]
     @UserID smallint,
     @LowestPrice money,
     @MeasuringUnit nvarchar(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -23525,9 +23065,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateProductByID]
     @UserID smallint,
 	@ExipryDate smallint,
 	@ShelfLifeUnit tinyint
-AS
- 
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -23654,8 +23192,7 @@ GO
 
 CREATE PROCEDURE [dbo].[SP_UpdateRankSizeForUnit]
 	@ProductID int
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -23759,10 +23296,7 @@ GO
 	 @FromBankAccountIDForCheck smallint,
 	 @NoteCheck nvarchar(150),
 	 @CheckCashingDate date
-
-
-    AS
-    BEGIN
+WITH ENCRYPTION AS BEGIN 
     
     BEGIN TRANSACTION;
     
@@ -24686,8 +24220,7 @@ GO
 CREATE PROCEDURE [dbo].[SP_UpdateSection]
     @SectionID tinyint,
     @Name nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[Sections]
     SET [Name] = @Name
@@ -24710,8 +24243,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateSupplier]
 	@Address NVARCHAR(100),
 	@SupplierTypeID smallint,
 	@Note nvarchar(300)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 BEGIN TRANSACTION;
 
@@ -24746,8 +24278,7 @@ GO
 Create PROCEDURE [dbo].[SP_UpdateSupplierType]
     @SuppliersTypeID SMAllint,
     @Name nvarchar(100)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[SupplierType]
     SET [Name] = @Name
@@ -24764,8 +24295,7 @@ GO
 Create PROCEDURE [dbo].[SP_UpdateTreasurys]
     @TreasuryID tinyint,
     @Name nvarchar(150)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[Treasurys]
     SET [Name] = @Name
@@ -24789,8 +24319,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateUnitAndPrice]
     @Size int,
     @RankSize tinyint,
     @DefaultUnit nvarchar(70)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
     BEGIN TRANSACTION;
 
     BEGIN TRY
@@ -24864,8 +24393,7 @@ CREATE PROCEDURE [dbo].[SP_UpdateUser]
 	@Password nvarchar(40),
 	@IsActive bit,
 	@Permission bigint
-AS
-BEGIN 					
+WITH ENCRYPTION AS BEGIN  					
     UPDATE [dbo].[Users]
     SET [UserID] = @UserID,
         [EmployeeID] = @EmployeeID,
@@ -24888,8 +24416,7 @@ CREATE  PROCEDURE [dbo].[SP_UpdateVacationRecord]
     @StartDate Date ,
 	 @EndDate Date,
     @ActualReturnDate Date
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
 	UPDATE [dbo].[VacationsRecords]
     SET [EmployeeID] = @EmployeeID,
@@ -24916,8 +24443,7 @@ Create PROCEDURE [dbo].[SP_UpdateWareHouse]
 	@EmployeeID smallint,
 	@PhoneNumber nvarchar(20),
 	@Address nvarchar(200)
-AS
-BEGIN
+WITH ENCRYPTION AS BEGIN 
 
  UPDATE [dbo].[WareHouse]
     SET [Name] = @Name,
