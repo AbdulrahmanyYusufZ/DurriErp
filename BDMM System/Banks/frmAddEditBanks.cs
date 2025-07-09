@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -68,6 +69,8 @@ namespace BDMM_System
         private void frmAddEditBanks_Load(object sender, EventArgs e)
         {
             Task Task1 = _ResetDefualtValues();
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
 
         }
         private async Task _ResetDefualtValues()

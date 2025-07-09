@@ -72,7 +72,7 @@ namespace BDMM_DataAccess
                 DateTime today = DateTime.Today;
                 DateTime yesterday = today.AddDays(-1);
 
- 
+
                 string expectedSignature = GenerateSignature(mac, today, yesterday);
                 string dbSignature = GetSignatureForDate(today);
                 if (dbSignature == null)
@@ -91,7 +91,7 @@ namespace BDMM_DataAccess
                     return false;
                 }
 
-               // message = "✅ التوقيع صحيح";
+                // message = "✅ التوقيع صحيح";
                 message = "";
                 return true;
             }
@@ -107,11 +107,6 @@ namespace BDMM_DataAccess
         {
             byte TrialDayCount = (byte)GetTrialDayCount();
 
-            if(TrialDayCount == 0)
-            {
-                Message = "النسخة التجريبية غير صالحة, هناك خطأ ما.";
-                return false;
-            }
 
             if (TrialDayCount > 0 && TrialDayCount != 7)
             {
@@ -136,7 +131,7 @@ namespace BDMM_DataAccess
                     return false;
                 }
                 // Add new trial days
-                if ( InitializeTrial())
+                if (InitializeTrial())
                 {
                     Message = "✅ تم بدء النسخة التجريبية. لديك 7 أيام.";
                     return true;
@@ -147,11 +142,11 @@ namespace BDMM_DataAccess
                     return false;
                 }
             }
-           if (HasRealDataForClient() > 20 || HasRealDataForSales() > 50 || HasRealDataForProducts() > 25 || HasRealDataForOrders() > 50)
-           {
-               Message = "❌ تم تجاوز الحد المسموح به في النسخة التجريبية.\nيرجى ترقية البرنامج للاستمرار في الاستخدام.";
-               return false;
-           }
+            if (HasRealDataForClient() > 20 || HasRealDataForSales() > 50 || HasRealDataForProducts() > 25 || HasRealDataForOrders() > 50)
+            {
+                Message = "❌ تم تجاوز الحد المسموح به في النسخة التجريبية.\nيرجى ترقية البرنامج للاستمرار في الاستخدام.";
+                return false;
+            }
 
             else if (TrialDayCount == 7)
             {
@@ -173,7 +168,7 @@ namespace BDMM_DataAccess
                 }
             }
             catch
-            { 
+            {
                 return 0;
             }
         }
@@ -204,7 +199,7 @@ namespace BDMM_DataAccess
             try
             {
                 using (SqlConnection conn = new SqlConnection(ConnectionString))
-                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Clients", conn))  
+                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Clients", conn))
                 {
                     conn.Open();
                     return (int)cmd.ExecuteScalar();
@@ -212,7 +207,7 @@ namespace BDMM_DataAccess
             }
             catch
             {
-                return -1; 
+                return -1;
             }
         }
 
@@ -221,7 +216,7 @@ namespace BDMM_DataAccess
             try
             {
                 using (SqlConnection conn = new SqlConnection(ConnectionString))
-                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Sales", conn))  
+                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Sales", conn))
                 {
                     conn.Open();
                     return (int)cmd.ExecuteScalar();
@@ -229,10 +224,10 @@ namespace BDMM_DataAccess
             }
             catch
             {
-                return -1;  
+                return -1;
             }
         }
-    
+
         private static int HasRealDataForProducts()
         {
             try
@@ -249,7 +244,7 @@ namespace BDMM_DataAccess
                 return -1;
             }
         }
-   
+
         private static int HasRealDataForOrders()
         {
             try
@@ -346,6 +341,9 @@ namespace BDMM_DataAccess
 
             return ActivationCode;
         }
+
+
+
 
     }
 }

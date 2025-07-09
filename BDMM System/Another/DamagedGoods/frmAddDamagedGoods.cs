@@ -39,6 +39,9 @@ namespace BDMM_System
             }
             if (cmWareHouse.Items.Count > 0)
                 cmWareHouse.SelectedIndex = 0;
+
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void _ResetDefaultValue()

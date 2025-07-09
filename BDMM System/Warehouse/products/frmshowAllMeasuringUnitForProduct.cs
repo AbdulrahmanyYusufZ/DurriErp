@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -56,7 +57,8 @@ namespace BDMM_System
         private void frmshowAllMeasuringUnitForProduct_Load(object sender, EventArgs e)
         {
 
-          
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+
         }
 
         private void dgvProductList_KeyDown(object sender, KeyEventArgs e)

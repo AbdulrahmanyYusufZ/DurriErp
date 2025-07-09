@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BDMM_DataAccess;
+using static BDMM_DataAccess.clsTrialManagerDataAccess;
 
 namespace BDMM_Buisness
 {
@@ -27,5 +28,6 @@ namespace BDMM_Buisness
           return clsTrialManagerDataAccess.GetActivationCode();
         }
 
+      
     }
 }

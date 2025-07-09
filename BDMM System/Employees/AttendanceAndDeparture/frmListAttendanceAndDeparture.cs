@@ -91,8 +91,9 @@ namespace BDMM_System
 
             Task Task2 = GetTodaysStatusIfItIsAWorkingDay();
 
-            
 
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbFilterBy.Visible = true;
             lblRecordsCount.Visible = true;
             label2.Visible = true;

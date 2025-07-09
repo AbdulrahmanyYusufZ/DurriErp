@@ -97,6 +97,7 @@ namespace BDMM_System
 
         private void frmCustodySettlement_Load(object sender, EventArgs e)
         {
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             _FillTreasuryInComboBox();
             dgvExpensesList.Columns[0].Visible = false; dgvExpensesList.Columns[1].ReadOnly = true;
             _Custody = new clsFinancialCustody();

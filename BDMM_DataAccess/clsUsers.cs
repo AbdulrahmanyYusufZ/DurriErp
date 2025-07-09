@@ -627,47 +627,62 @@ namespace BDMM_DataAccess
                 }
             }
         }
-        public static bool RestoreDatabase(string RestorePath)
+        public static bool RestoreDatabase(string databaseName, string backupFilePath)
         {
-            string connectionString = clsDataAccessSettings.ConnectionString;
+            string connStringDev = $"Server=.;Database=master;User Id=sa;Password=sa123456;";
+            string connStringExpress = $"Server=.\\SQLEXPRESS;Database=master;User Id=sa;Password=sa123456;";
 
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            string[] connectionStrings = new string[] { connStringDev, connStringExpress };
+
+            foreach (var connStr in connectionStrings)
             {
-                using (SqlCommand command = new SqlCommand("SP_RestoreDatabase", connection))
+                try
                 {
-                    command.CommandType = CommandType.StoredProcedure;
-
-                    command.Parameters.AddWithValue("@RestorePath", RestorePath);
-
-                    try
+                    using (SqlConnection conn = new SqlConnection(connStr))
                     {
-                        connection.Open();
-                        command.ExecuteNonQuery();
+                        conn.Open();
 
+                        // التحقق من وجود قاعدة البيانات مسبقًا
+                        string checkDbQuery = $"SELECT COUNT(*) FROM sys.databases WHERE name = '{databaseName}'";
+                        using (SqlCommand checkDbCmd = new SqlCommand(checkDbQuery, conn))
+                        {
+                            int dbExists = (int)checkDbCmd.ExecuteScalar();
+
+                            if (dbExists > 0)
+                            {
+                      //          Console.WriteLine($"ℹ️ قاعدة البيانات '{databaseName}' موجودة بالفعل.");
+                                return true; // لا حاجة للاستعادة
+                            }
+                        }
+
+                        // تنفيذ الاستعادة
+                        string restoreSql = $@"
+                        USE master;
+                        RESTORE DATABASE [{databaseName}]
+                        FROM DISK = N'{backupFilePath}'
+                        WITH REPLACE, RECOVERY;
+                    ";
+
+                        using (SqlCommand restoreCmd = new SqlCommand(restoreSql, conn))
+                        {
+                            restoreCmd.ExecuteNonQuery();
+                        }
+
+                        Console.WriteLine($"✅ تم استعادة قاعدة البيانات '{databaseName}' بنجاح.");
                         return true;
                     }
-                    catch (SqlException sqlEx)
-                    {
-
-                    }
-                    catch (Exception ex)
-                    {
-
-                    }
-                    finally
-                    {
-
-                        if (connection.State == ConnectionState.Open)
-                        {
-                            connection.Close();
-                        }
-                    }
-
-                    return false;
+                }
+                catch (Exception ex)
+                {
+                    //     Console.WriteLine($"⚠️ فشل الاتصال أو الاستعادة باستخدام: {connStr}");
+                    //       Console.WriteLine($"الخطأ: {ex.Message}");
+                    // ننتقل للتجربة التالية
                 }
             }
+
+            //  Console.WriteLine("❌ فشل في الاتصال بأي مثيل لـ SQL Server أو تنفيذ الاستعادة.");
+            return false;
         }
-        
         public static string GetDefaultPathForBackup()
         {
             string UserName = "";

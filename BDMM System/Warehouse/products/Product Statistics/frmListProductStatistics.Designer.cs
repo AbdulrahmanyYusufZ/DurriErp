@@ -80,7 +80,8 @@
             this.dgvProducts.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvProducts.EnableHeadersVisualStyles = false;
             this.dgvProducts.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(178)))), ((int)(((byte)(55)))));
-            this.dgvProducts.Location = new System.Drawing.Point(12, 99);
+            this.dgvProducts.Location = new System.Drawing.Point(16, 122);
+            this.dgvProducts.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.ReadOnly = true;
             this.dgvProducts.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -94,6 +95,7 @@
             dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvProducts.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvProducts.RowHeadersVisible = false;
+            this.dgvProducts.RowHeadersWidth = 51;
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(230)))), ((int)(((byte)(176)))));
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft YaHei", 10.25F);
@@ -102,7 +104,7 @@
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
             this.dgvProducts.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvProducts.Size = new System.Drawing.Size(1092, 363);
+            this.dgvProducts.Size = new System.Drawing.Size(1456, 447);
             this.dgvProducts.TabIndex = 182;
             // 
             // cmProduct
@@ -113,26 +115,26 @@
             this.toolStripSeparator1,
             this.ToolHostoryOfDamage});
             this.cmProduct.Name = "cmEmployee";
-            this.cmProduct.Size = new System.Drawing.Size(181, 70);
+            this.cmProduct.Size = new System.Drawing.Size(212, 70);
             // 
             // ToolcmCustomerAccountStatement
             // 
             this.ToolcmCustomerAccountStatement.Image = global::BDMM_System.Properties.Resources.pricing;
             this.ToolcmCustomerAccountStatement.Name = "ToolcmCustomerAccountStatement";
-            this.ToolcmCustomerAccountStatement.Size = new System.Drawing.Size(180, 30);
+            this.ToolcmCustomerAccountStatement.Size = new System.Drawing.Size(211, 30);
             this.ToolcmCustomerAccountStatement.Text = "الاسعار";
             this.ToolcmCustomerAccountStatement.Click += new System.EventHandler(this.ToolcmCustomerAccountStatement_Click);
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(208, 6);
             // 
             // ToolHostoryOfDamage
             // 
             this.ToolHostoryOfDamage.Image = global::BDMM_System.Properties.Resources.clipboard;
             this.ToolHostoryOfDamage.Name = "ToolHostoryOfDamage";
-            this.ToolHostoryOfDamage.Size = new System.Drawing.Size(180, 30);
+            this.ToolHostoryOfDamage.Size = new System.Drawing.Size(211, 30);
             this.ToolHostoryOfDamage.Text = "تاريخ الاهلاك السابق";
             this.ToolHostoryOfDamage.Click += new System.EventHandler(this.ToolHostoryOfDamage_Click);
             // 
@@ -141,9 +143,10 @@
             this.lbMessageRecord.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lbMessageRecord.AutoSize = true;
             this.lbMessageRecord.Font = new System.Drawing.Font("Microsoft YaHei", 13.25F);
-            this.lbMessageRecord.Location = new System.Drawing.Point(12, 466);
+            this.lbMessageRecord.Location = new System.Drawing.Point(16, 574);
+            this.lbMessageRecord.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbMessageRecord.Name = "lbMessageRecord";
-            this.lbMessageRecord.Size = new System.Drawing.Size(99, 24);
+            this.lbMessageRecord.Size = new System.Drawing.Size(131, 30);
             this.lbMessageRecord.TabIndex = 180;
             this.lbMessageRecord.Text = "# Records:";
             this.lbMessageRecord.Visible = false;
@@ -161,10 +164,11 @@
             "ID",
             "المنتج",
             "المخزن"});
-            this.cbFilterBy.Location = new System.Drawing.Point(473, 2);
+            this.cbFilterBy.Location = new System.Drawing.Point(631, 2);
+            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.cbFilterBy.Size = new System.Drawing.Size(176, 33);
+            this.cbFilterBy.Size = new System.Drawing.Size(233, 38);
             this.cbFilterBy.TabIndex = 179;
             this.cbFilterBy.Visible = false;
             this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);
@@ -175,12 +179,12 @@
             this.txtFilterValue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(230)))), ((int)(((byte)(176)))));
             this.txtFilterValue.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtFilterValue.Font = new System.Drawing.Font("Myanmar Text", 12.25F);
-            this.txtFilterValue.Location = new System.Drawing.Point(442, 53);
-            this.txtFilterValue.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtFilterValue.Location = new System.Drawing.Point(589, 65);
+            this.txtFilterValue.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtFilterValue.Multiline = true;
             this.txtFilterValue.Name = "txtFilterValue";
             this.txtFilterValue.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.txtFilterValue.Size = new System.Drawing.Size(245, 29);
+            this.txtFilterValue.Size = new System.Drawing.Size(327, 36);
             this.txtFilterValue.TabIndex = 178;
             this.txtFilterValue.Visible = false;
             this.txtFilterValue.TextChanged += new System.EventHandler(this.txtFilterValue_TextChanged);
@@ -191,9 +195,10 @@
             this.lblRecordsCount.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblRecordsCount.AutoSize = true;
             this.lblRecordsCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRecordsCount.Location = new System.Drawing.Point(117, 471);
+            this.lblRecordsCount.Location = new System.Drawing.Point(156, 580);
+            this.lblRecordsCount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblRecordsCount.Name = "lblRecordsCount";
-            this.lblRecordsCount.Size = new System.Drawing.Size(21, 16);
+            this.lblRecordsCount.Size = new System.Drawing.Size(27, 20);
             this.lblRecordsCount.TabIndex = 181;
             this.lblRecordsCount.Text = "??";
             this.lblRecordsCount.Visible = false;
@@ -205,9 +210,10 @@
             this.chInThisYear.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chInThisYear.Font = new System.Drawing.Font("Microsoft Uighur", 17.75F, System.Drawing.FontStyle.Bold);
             this.chInThisYear.ForeColor = System.Drawing.Color.DimGray;
-            this.chInThisYear.Location = new System.Drawing.Point(979, 69);
+            this.chInThisYear.Location = new System.Drawing.Point(1305, 85);
+            this.chInThisYear.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chInThisYear.Name = "chInThisYear";
-            this.chInThisYear.Size = new System.Drawing.Size(132, 35);
+            this.chInThisYear.Size = new System.Drawing.Size(160, 41);
             this.chInThisYear.TabIndex = 350;
             this.chInThisYear.Text = "خلال هذا العام  ";
             this.chInThisYear.UseVisualStyleBackColor = true;
@@ -219,9 +225,10 @@
             this.label28.AutoSize = true;
             this.label28.Font = new System.Drawing.Font("Microsoft Uighur", 17.75F, System.Drawing.FontStyle.Bold);
             this.label28.ForeColor = System.Drawing.Color.DimGray;
-            this.label28.Location = new System.Drawing.Point(798, 471);
+            this.label28.Location = new System.Drawing.Point(1064, 580);
+            this.label28.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(302, 31);
+            this.label28.Size = new System.Drawing.Size(371, 37);
             this.label28.TabIndex = 355;
             this.label28.Text = "ملاحظة : لم يتم احتساب الضرائب و الخصومات \r\n";
             // 
@@ -238,20 +245,21 @@
             this.iconButton1.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.iconButton1.IconSize = 32;
             this.iconButton1.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.iconButton1.Location = new System.Drawing.Point(12, 59);
+            this.iconButton1.Location = new System.Drawing.Point(16, 73);
+            this.iconButton1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.iconButton1.Name = "iconButton1";
-            this.iconButton1.Size = new System.Drawing.Size(40, 34);
+            this.iconButton1.Size = new System.Drawing.Size(53, 42);
             this.iconButton1.TabIndex = 358;
             this.iconButton1.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             this.iconButton1.UseVisualStyleBackColor = false;
             // 
             // frmListProductStatistics
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1116, 508);
+            this.ClientSize = new System.Drawing.Size(1488, 625);
             this.Controls.Add(this.iconButton1);
             this.Controls.Add(this.label28);
             this.Controls.Add(this.chInThisYear);
@@ -261,6 +269,7 @@
             this.Controls.Add(this.txtFilterValue);
             this.Controls.Add(this.lblRecordsCount);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmListProductStatistics";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmListProductStatistics_Load);

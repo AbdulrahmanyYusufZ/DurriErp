@@ -76,9 +76,10 @@ namespace BDMM_System
 
             dgvProducts.Columns[7].HeaderText = "ID";
             dgvProducts.Columns[7].Width = 0;
-            
 
 
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             dgvProducts.Columns[2].Visible = false;
             dgvProducts.Columns[6].Visible = false;
             dgvProducts.Columns[7].Visible = false;

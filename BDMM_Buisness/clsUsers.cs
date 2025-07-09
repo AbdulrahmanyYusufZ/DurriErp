@@ -185,9 +185,9 @@ namespace BDMM_Buisness
         {
             return clsUserDataLayer.BackupDatabase(backupPath);
         }
-        public static bool RestoreDatabase(string RestorePath)
+        public static bool RestoreDatabase(string databaseName, string backupFilePath)
         {
-            return clsUserDataLayer.RestoreDatabase(RestorePath);
+            return clsUserDataLayer.RestoreDatabase(databaseName, backupFilePath);
         }
         public static string GetDefaultPathForBackup()
         {

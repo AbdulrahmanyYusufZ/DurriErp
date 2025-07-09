@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -172,9 +173,10 @@ namespace BDMM_System
 
                     dgvActivedChecks.Columns[6].HeaderText = "ID العملية";
                     dgvActivedChecks.Columns[6].Width = 110;
-                
+
 
             }
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbPageOrAll.SelectedIndex = 0;
         }
 

@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -73,6 +74,7 @@ namespace BDMM_System
             dgvSupplier.Columns[3].Width = 175;
 
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             dgvSupplier.Columns[0].ReadOnly = true;
             dgvSupplier.Columns[1].ReadOnly = true;
             dgvSupplier.Columns[2].ReadOnly = true;

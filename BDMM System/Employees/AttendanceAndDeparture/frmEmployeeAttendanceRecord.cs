@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -35,7 +36,7 @@ namespace BDMM_System
 
             Task Task1 = _RefreshClientList();
 
-            {
+             
                 dgvClients.Columns[0].HeaderText = "التاريخ";
                 dgvClients.Columns[0].Width = 180;
 
@@ -60,8 +61,9 @@ namespace BDMM_System
 
                
 
-            }
+             
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
 
             nupMounth.Visible = true;
             nupYear.Visible = true;

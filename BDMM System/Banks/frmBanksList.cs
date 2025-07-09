@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -58,6 +59,8 @@ namespace BDMM_System
             dgvBanks.Columns[4].HeaderText = "Transaction amounts this month";
             dgvBanks.Columns[4].Width = 300;
             dgvBanks.Columns[4].Visible = false;
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void ToolcmCustomerAccountStatement_Click(object sender, EventArgs e)

@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -51,6 +52,7 @@ namespace BDMM_System
                 dgvClients.Columns[4].Width = 230;
 
             }
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             btnPrevious.Visible = true;
             btnNext.Visible = true;
             txtPageNumber.Visible = true;

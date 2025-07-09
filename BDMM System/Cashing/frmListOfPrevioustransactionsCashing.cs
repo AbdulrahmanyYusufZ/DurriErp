@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -141,6 +142,7 @@ namespace BDMM_System
                 //     dgvSupplier.Columns[6].HeaderText = "الموظف";
                 //    dgvSupplier.Columns[6].Width = 130;
             }
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbPageOrAll.SelectedIndex = 0;
 
             cbFilterBy.Visible = true;

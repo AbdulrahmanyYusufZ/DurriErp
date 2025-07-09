@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -184,8 +185,9 @@ namespace BDMM_System
 
                     dgvActivedChecks.Columns[7].HeaderText = "الموظف";
                     dgvActivedChecks.Columns[7].Width = 180;
-                 
+
             }
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbPageOrAll.SelectedIndex = 0;
 
         }

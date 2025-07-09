@@ -364,6 +364,7 @@ namespace BDMM_System
             {
                 Task task3 = _LoadData();
             }
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         // Date

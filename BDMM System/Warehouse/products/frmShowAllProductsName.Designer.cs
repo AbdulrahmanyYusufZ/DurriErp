@@ -69,8 +69,8 @@
             this.dgvProducts.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvProducts.EnableHeadersVisualStyles = false;
             this.dgvProducts.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(178)))), ((int)(((byte)(55)))));
-            this.dgvProducts.Location = new System.Drawing.Point(7, 127);
-            this.dgvProducts.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvProducts.Location = new System.Drawing.Point(17, 120);
+            this.dgvProducts.Margin = new System.Windows.Forms.Padding(4);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.dgvProducts.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
@@ -110,7 +110,7 @@
             "المنتج",
             "الصنف"});
             this.cbFilterBy.Location = new System.Drawing.Point(199, 17);
-            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(4);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbFilterBy.Size = new System.Drawing.Size(233, 44);
@@ -143,7 +143,7 @@
             this.cbItemName.Items.AddRange(new object[] {
             "الكل"});
             this.cbItemName.Location = new System.Drawing.Point(231, 73);
-            this.cbItemName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbItemName.Margin = new System.Windows.Forms.Padding(4);
             this.cbItemName.Name = "cbItemName";
             this.cbItemName.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbItemName.Size = new System.Drawing.Size(155, 35);
@@ -164,7 +164,7 @@
             this.btnSelect.IconSize = 30;
             this.btnSelect.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnSelect.Location = new System.Drawing.Point(231, 593);
-            this.btnSelect.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSelect.Margin = new System.Windows.Forms.Padding(4);
             this.btnSelect.Name = "btnSelect";
             this.btnSelect.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.btnSelect.Size = new System.Drawing.Size(120, 47);
@@ -187,7 +187,7 @@
             this.Controls.Add(this.cbItemName);
             this.Controls.Add(this.dgvProducts);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmShowAllProductsName";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmShowAllProductsName_Load);

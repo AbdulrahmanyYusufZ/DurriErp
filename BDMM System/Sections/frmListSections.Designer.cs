@@ -62,9 +62,10 @@
             this.lblRecordsCount.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblRecordsCount.AutoSize = true;
             this.lblRecordsCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRecordsCount.Location = new System.Drawing.Point(142, 471);
+            this.lblRecordsCount.Location = new System.Drawing.Point(189, 580);
+            this.lblRecordsCount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblRecordsCount.Name = "lblRecordsCount";
-            this.lblRecordsCount.Size = new System.Drawing.Size(21, 16);
+            this.lblRecordsCount.Size = new System.Drawing.Size(27, 20);
             this.lblRecordsCount.TabIndex = 162;
             this.lblRecordsCount.Text = "??";
             // 
@@ -98,7 +99,8 @@
             this.dgvSection.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvSection.EnableHeadersVisualStyles = false;
             this.dgvSection.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(178)))), ((int)(((byte)(55)))));
-            this.dgvSection.Location = new System.Drawing.Point(18, 99);
+            this.dgvSection.Location = new System.Drawing.Point(24, 122);
+            this.dgvSection.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dgvSection.Name = "dgvSection";
             this.dgvSection.ReadOnly = true;
             this.dgvSection.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -112,6 +114,7 @@
             dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvSection.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvSection.RowHeadersVisible = false;
+            this.dgvSection.RowHeadersWidth = 51;
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(230)))), ((int)(((byte)(176)))));
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft YaHei", 10.25F);
@@ -120,7 +123,7 @@
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
             this.dgvSection.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvSection.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvSection.Size = new System.Drawing.Size(1081, 363);
+            this.dgvSection.Size = new System.Drawing.Size(1441, 447);
             this.dgvSection.TabIndex = 158;
             // 
             // cmSections
@@ -137,13 +140,13 @@
             this.toolStripSeparator1,
             this.ToolListExpensesCustodyBySection});
             this.cmSections.Name = "cmEmployee";
-            this.cmSections.Size = new System.Drawing.Size(168, 202);
+            this.cmSections.Size = new System.Drawing.Size(197, 202);
             // 
             // ToolcmAddEmployee
             // 
             this.ToolcmAddEmployee.Image = global::BDMM_System.Properties.Resources.add;
             this.ToolcmAddEmployee.Name = "ToolcmAddEmployee";
-            this.ToolcmAddEmployee.Size = new System.Drawing.Size(167, 30);
+            this.ToolcmAddEmployee.Size = new System.Drawing.Size(196, 30);
             this.ToolcmAddEmployee.Text = "اضافة قسم جديد";
             this.ToolcmAddEmployee.Click += new System.EventHandler(this.ToolcmAddEmployee_Click);
             // 
@@ -151,7 +154,7 @@
             // 
             this.ToolEditEmployee.Image = global::BDMM_System.Properties.Resources.pen;
             this.ToolEditEmployee.Name = "ToolEditEmployee";
-            this.ToolEditEmployee.Size = new System.Drawing.Size(167, 30);
+            this.ToolEditEmployee.Size = new System.Drawing.Size(196, 30);
             this.ToolEditEmployee.Text = "تعديل اسم القسم";
             this.ToolEditEmployee.Click += new System.EventHandler(this.ToolEditEmployee_Click);
             // 
@@ -159,46 +162,46 @@
             // 
             this.ToolcmDeleteEmployee.Image = global::BDMM_System.Properties.Resources.removeNew;
             this.ToolcmDeleteEmployee.Name = "ToolcmDeleteEmployee";
-            this.ToolcmDeleteEmployee.Size = new System.Drawing.Size(167, 30);
+            this.ToolcmDeleteEmployee.Size = new System.Drawing.Size(196, 30);
             this.ToolcmDeleteEmployee.Text = "حذف القسم";
             this.ToolcmDeleteEmployee.Click += new System.EventHandler(this.ToolcmDeleteEmployee_Click);
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(164, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(193, 6);
             // 
             // ToolSectionOrders
             // 
             this.ToolSectionOrders.Image = global::BDMM_System.Properties.Resources.shopping_cart;
             this.ToolSectionOrders.Name = "ToolSectionOrders";
-            this.ToolSectionOrders.Size = new System.Drawing.Size(167, 30);
+            this.ToolSectionOrders.Size = new System.Drawing.Size(196, 30);
             this.ToolSectionOrders.Text = "مشتريات القسم";
             this.ToolSectionOrders.Click += new System.EventHandler(this.ToolSectionOrders_Click);
             // 
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(164, 6);
+            this.toolStripSeparator3.Size = new System.Drawing.Size(193, 6);
             // 
             // ToolGetAllSectionSales
             // 
             this.ToolGetAllSectionSales.Image = global::BDMM_System.Properties.Resources.Sales;
             this.ToolGetAllSectionSales.Name = "ToolGetAllSectionSales";
-            this.ToolGetAllSectionSales.Size = new System.Drawing.Size(167, 30);
+            this.ToolGetAllSectionSales.Size = new System.Drawing.Size(196, 30);
             this.ToolGetAllSectionSales.Text = "مبيعات القسم";
             this.ToolGetAllSectionSales.Click += new System.EventHandler(this.ToolGetAllSectionSales_Click);
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(164, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(193, 6);
             // 
             // ToolListExpensesCustodyBySection
             // 
             this.ToolListExpensesCustodyBySection.Image = global::BDMM_System.Properties.Resources.expenses;
             this.ToolListExpensesCustodyBySection.Name = "ToolListExpensesCustodyBySection";
-            this.ToolListExpensesCustodyBySection.Size = new System.Drawing.Size(167, 30);
+            this.ToolListExpensesCustodyBySection.Size = new System.Drawing.Size(196, 30);
             this.ToolListExpensesCustodyBySection.Text = "النفقات";
             this.ToolListExpensesCustodyBySection.Click += new System.EventHandler(this.ToolListExpensesCustodyBySection_Click);
             // 
@@ -207,9 +210,10 @@
             this.label2.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft YaHei", 13.25F);
-            this.label2.Location = new System.Drawing.Point(41, 466);
+            this.label2.Location = new System.Drawing.Point(55, 574);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(99, 24);
+            this.label2.Size = new System.Drawing.Size(131, 30);
             this.label2.TabIndex = 161;
             this.label2.Text = "# Records:";
             // 
@@ -225,10 +229,11 @@
             "الكل",
             "ID",
             "القسم"});
-            this.cbFilterBy.Location = new System.Drawing.Point(462, 2);
+            this.cbFilterBy.Location = new System.Drawing.Point(616, 2);
+            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.cbFilterBy.Size = new System.Drawing.Size(176, 33);
+            this.cbFilterBy.Size = new System.Drawing.Size(233, 38);
             this.cbFilterBy.TabIndex = 164;
             this.cbFilterBy.Visible = false;
             this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);
@@ -239,12 +244,12 @@
             this.txtFilterValue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(230)))), ((int)(((byte)(176)))));
             this.txtFilterValue.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtFilterValue.Font = new System.Drawing.Font("Myanmar Text", 12.25F);
-            this.txtFilterValue.Location = new System.Drawing.Point(433, 55);
-            this.txtFilterValue.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtFilterValue.Location = new System.Drawing.Point(577, 68);
+            this.txtFilterValue.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtFilterValue.Multiline = true;
             this.txtFilterValue.Name = "txtFilterValue";
             this.txtFilterValue.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.txtFilterValue.Size = new System.Drawing.Size(245, 29);
+            this.txtFilterValue.Size = new System.Drawing.Size(327, 36);
             this.txtFilterValue.TabIndex = 163;
             this.txtFilterValue.Visible = false;
             this.txtFilterValue.TextChanged += new System.EventHandler(this.txtFilterValue_TextChanged);
@@ -256,9 +261,10 @@
             this.label28.AutoSize = true;
             this.label28.Font = new System.Drawing.Font("Microsoft Uighur", 17.75F, System.Drawing.FontStyle.Bold);
             this.label28.ForeColor = System.Drawing.Color.DimGray;
-            this.label28.Location = new System.Drawing.Point(674, 464);
+            this.label28.Location = new System.Drawing.Point(899, 576);
+            this.label28.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(415, 31);
+            this.label28.Size = new System.Drawing.Size(508, 37);
             this.label28.TabIndex = 300;
             this.label28.Text = " : ملاحظة : لم يتم احتساب المصروفات الخاصة بكل الأقسام وقدرها\r\n";
             // 
@@ -269,9 +275,10 @@
             this.chInThisYear.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chInThisYear.Font = new System.Drawing.Font("Microsoft Uighur", 17.75F, System.Drawing.FontStyle.Bold);
             this.chInThisYear.ForeColor = System.Drawing.Color.DimGray;
-            this.chInThisYear.Location = new System.Drawing.Point(977, 72);
+            this.chInThisYear.Location = new System.Drawing.Point(1303, 89);
+            this.chInThisYear.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chInThisYear.Name = "chInThisYear";
-            this.chInThisYear.Size = new System.Drawing.Size(132, 35);
+            this.chInThisYear.Size = new System.Drawing.Size(160, 41);
             this.chInThisYear.TabIndex = 344;
             this.chInThisYear.Text = "خلال هذا العام  ";
             this.chInThisYear.UseVisualStyleBackColor = true;
@@ -284,13 +291,13 @@
             this.txtAmountForAllExpenses.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtAmountForAllExpenses.Font = new System.Drawing.Font("Microsoft Uighur", 20.75F, System.Drawing.FontStyle.Bold);
             this.txtAmountForAllExpenses.ForeColor = System.Drawing.Color.Firebrick;
-            this.txtAmountForAllExpenses.Location = new System.Drawing.Point(433, 464);
-            this.txtAmountForAllExpenses.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtAmountForAllExpenses.Location = new System.Drawing.Point(577, 576);
+            this.txtAmountForAllExpenses.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtAmountForAllExpenses.Multiline = true;
             this.txtAmountForAllExpenses.Name = "txtAmountForAllExpenses";
             this.txtAmountForAllExpenses.ReadOnly = true;
             this.txtAmountForAllExpenses.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.txtAmountForAllExpenses.Size = new System.Drawing.Size(245, 29);
+            this.txtAmountForAllExpenses.Size = new System.Drawing.Size(327, 36);
             this.txtAmountForAllExpenses.TabIndex = 346;
             this.txtAmountForAllExpenses.Text = "0";
             // 
@@ -300,9 +307,10 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Uighur", 17.75F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.DimGray;
-            this.label1.Location = new System.Drawing.Point(843, 491);
+            this.label1.Location = new System.Drawing.Point(1124, 609);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(259, 31);
+            this.label1.Size = new System.Drawing.Size(315, 37);
             this.label1.TabIndex = 355;
             this.label1.Text = "و لم يتم احتساب الضرائب والخصومات   \r\n";
             // 
@@ -319,20 +327,21 @@
             this.iconButton1.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.iconButton1.IconSize = 32;
             this.iconButton1.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.iconButton1.Location = new System.Drawing.Point(18, 59);
+            this.iconButton1.Location = new System.Drawing.Point(24, 73);
+            this.iconButton1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.iconButton1.Name = "iconButton1";
-            this.iconButton1.Size = new System.Drawing.Size(40, 34);
+            this.iconButton1.Size = new System.Drawing.Size(53, 42);
             this.iconButton1.TabIndex = 358;
             this.iconButton1.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             this.iconButton1.UseVisualStyleBackColor = false;
             // 
             // frmListSections
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1116, 508);
+            this.ClientSize = new System.Drawing.Size(1488, 625);
             this.Controls.Add(this.iconButton1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtAmountForAllExpenses);
@@ -344,6 +353,7 @@
             this.Controls.Add(this.dgvSection);
             this.Controls.Add(this.label2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmListSections";
             this.Load += new System.EventHandler(this.frmListSections_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSection)).EndInit();

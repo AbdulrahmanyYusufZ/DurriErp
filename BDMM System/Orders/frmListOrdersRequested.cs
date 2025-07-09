@@ -65,6 +65,7 @@ namespace BDMM_System
             dgvOrderRequested.Columns[8].HeaderText = "تم بواسطة";
             dgvOrderRequested.Columns[8].Width = 140;
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             dgvOrderRequested.Columns[7].Visible = false;
             cbFilterBy.Visible = true;
              

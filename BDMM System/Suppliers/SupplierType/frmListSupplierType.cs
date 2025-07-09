@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -45,7 +46,8 @@ namespace BDMM_System
                 dgvSupplierType.Columns[3].HeaderText = "عدد مرات التوريد";
                 dgvSupplierType.Columns[3].Width = 180;
 
-             
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

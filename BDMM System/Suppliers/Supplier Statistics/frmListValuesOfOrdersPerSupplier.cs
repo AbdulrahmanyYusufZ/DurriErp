@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -56,6 +57,7 @@ namespace BDMM_System
             dgvProducts.Columns[5].HeaderText = "تصنيف المورد";
             dgvProducts.Columns[5].Width = 150;
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -53,6 +54,7 @@ namespace BDMM_System
                 dgvClients.Columns[5].Width = 150;
 
             }
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             lbTotalPrice.Text = _Amount;
         }
     }

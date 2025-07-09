@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -80,6 +81,7 @@ namespace BDMM_System
             dgvProducts.Columns[2].HeaderText = "اختيار";
             dgvProducts.Columns[2].Width = 90;
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             dgvProducts.Columns[0].ReadOnly = true;
             dgvProducts.Columns[1].ReadOnly = true;
         }

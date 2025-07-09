@@ -61,8 +61,9 @@ namespace BDMM_System
                 dgvMergeCustody.Columns[3].Width = 200;
 
                 dgvMergeCustody.Columns[4].HeaderText = "اختيار";
-                dgvMergeCustody.Columns[4].Width = 70;             
+                dgvMergeCustody.Columns[4].Width = 70;
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private string _GetTheEntireInvoice()

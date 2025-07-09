@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -57,6 +58,7 @@ namespace BDMM_System
             dgvProducts.Columns[5].Width = 140;
 
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
         }
 

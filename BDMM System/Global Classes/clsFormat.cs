@@ -242,7 +242,6 @@ namespace BDMMSystem
             return $"{date.Day} - {arabicMonth} - {date.Year}";
         }
 
-
         public static byte[] ImageToByteArray(string imagePath)
         {
             using (FileStream fs = new FileStream(imagePath, FileMode.Open, FileAccess.Read))
@@ -252,6 +251,53 @@ namespace BDMMSystem
                 return imageBytes;
             }
         }
+
+        public static class DataGridViewHelper
+        {
+            public static void ApplyStandardStyle(Form form)
+            {
+                ApplyStyleToControls(form);
+            }
+
+            private static void ApplyStyleToControls(Control parent)
+            {
+                foreach (Control ctrl in parent.Controls)
+                {
+                    if (ctrl is DataGridView dgv)
+                    {
+                        // تعيين خصائص الشكل العامة
+                        dgv.DefaultCellStyle.Font = new Font("Tahoma", 10);
+                        dgv.RowTemplate.Height = 28;
+
+                        // تعيين ارتفاع الـ DataGridView إلى 455
+                        dgv.Height = 455;
+
+                        // تحقق من وجود أعمدة Frozen
+                        bool hasFrozenColumns = dgv.Columns.Cast<DataGridViewColumn>().Any(c => c.Frozen);
+
+                        // لا تطبق Fill على DataGridView كامل إذا فيه أعمدة مجمدة
+                        if (!hasFrozenColumns)
+                        {
+                            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                        }
+
+                        // تعيين Fill فقط للأعمدة غير المجمدة
+                        foreach (DataGridViewColumn col in dgv.Columns)
+                        {
+                            if (!col.Frozen)
+                                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                        }
+                    }
+
+                    // معالجة العناصر الفرعية
+                    if (ctrl.HasChildren)
+                        ApplyStyleToControls(ctrl);
+                }
+            }
+
+        }
+
+
 
     }
 }

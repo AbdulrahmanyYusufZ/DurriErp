@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -88,7 +89,8 @@ namespace BDMM_System
                 dgvVacationsRecord.Columns[6].HeaderText = "الوظيفة";
                 dgvVacationsRecord.Columns[6].Width = 140;
 
-             
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
 
             cbPageOrAll.SelectedIndex = 0;
             cbPageOrAll.Visible = true;

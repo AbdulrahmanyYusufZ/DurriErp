@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -194,6 +195,7 @@ namespace BDMM_System
             {
                 FillThePreviousGoods();
             }
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void txtAmount_KeyPress(object sender, KeyPressEventArgs e)

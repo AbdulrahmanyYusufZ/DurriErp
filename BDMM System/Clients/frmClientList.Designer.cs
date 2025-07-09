@@ -101,7 +101,7 @@
             "تصنيف العميل",
             "رقم التليفون"});
             this.cbFilterBy.Location = new System.Drawing.Point(616, 2);
-            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(4);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbFilterBy.Size = new System.Drawing.Size(233, 38);
@@ -263,7 +263,7 @@
             this.dgvClients.EnableHeadersVisualStyles = false;
             this.dgvClients.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(178)))), ((int)(((byte)(55)))));
             this.dgvClients.Location = new System.Drawing.Point(67, 122);
-            this.dgvClients.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvClients.Margin = new System.Windows.Forms.Padding(4);
             this.dgvClients.Name = "dgvClients";
             this.dgvClients.ReadOnly = true;
             this.dgvClients.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -303,7 +303,7 @@
             this.cbClientType.Items.AddRange(new object[] {
             "الكل"});
             this.cbClientType.Location = new System.Drawing.Point(664, 65);
-            this.cbClientType.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbClientType.Margin = new System.Windows.Forms.Padding(4);
             this.cbClientType.Name = "cbClientType";
             this.cbClientType.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbClientType.Size = new System.Drawing.Size(155, 38);
@@ -344,7 +344,7 @@
             "افتراضي",
             "الكل"});
             this.cbPageOrAll.Location = new System.Drawing.Point(93, 66);
-            this.cbPageOrAll.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbPageOrAll.Margin = new System.Windows.Forms.Padding(4);
             this.cbPageOrAll.Name = "cbPageOrAll";
             this.cbPageOrAll.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbPageOrAll.Size = new System.Drawing.Size(103, 38);
@@ -366,7 +366,7 @@
             this.btnNext.IconSize = 25;
             this.btnNext.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnNext.Location = new System.Drawing.Point(552, 583);
-            this.btnNext.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnNext.Margin = new System.Windows.Forms.Padding(4);
             this.btnNext.Name = "btnNext";
             this.btnNext.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.btnNext.Size = new System.Drawing.Size(103, 36);
@@ -391,7 +391,7 @@
             this.btnPrevious.IconSize = 25;
             this.btnPrevious.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPrevious.Location = new System.Drawing.Point(776, 583);
-            this.btnPrevious.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnPrevious.Margin = new System.Windows.Forms.Padding(4);
             this.btnPrevious.Name = "btnPrevious";
             this.btnPrevious.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.btnPrevious.Size = new System.Drawing.Size(103, 36);
@@ -416,7 +416,7 @@
             this.iconButton1.IconSize = 32;
             this.iconButton1.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.iconButton1.Location = new System.Drawing.Point(1344, 73);
-            this.iconButton1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.iconButton1.Margin = new System.Windows.Forms.Padding(4);
             this.iconButton1.Name = "iconButton1";
             this.iconButton1.Size = new System.Drawing.Size(53, 42);
             this.iconButton1.TabIndex = 357;
@@ -442,7 +442,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.cbFilterBy);
             this.Controls.Add(this.txtFilterValue);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmClientList";
             this.Text = "Client List";
             this.Load += new System.EventHandler(this.frmClientList_Load);

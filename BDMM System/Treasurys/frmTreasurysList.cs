@@ -40,6 +40,7 @@ namespace BDMM_System
 
             dgvTreasurys.Columns[2].HeaderText = "الرصيد";
             dgvTreasurys.Columns[2].Width = 380;
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void txtFilterValue_TextChanged(object sender, EventArgs e)

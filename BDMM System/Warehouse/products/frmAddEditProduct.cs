@@ -310,6 +310,7 @@ namespace BDMM_System
 
             if (Mode == enMode.Update)
                 _LoadData();
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
         private bool _ValadationUnits()
         {

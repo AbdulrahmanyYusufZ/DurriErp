@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -71,7 +72,8 @@ namespace BDMM_System
                 dgvProducts.Columns[5].Width = 165;
 
 
-            
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+
         }
 
         private void chInThisYear_CheckedChanged(object sender, EventArgs e)

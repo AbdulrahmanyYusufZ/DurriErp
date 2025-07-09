@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -53,13 +54,9 @@ namespace BDMM_System
             _FillSupplierTypeInComboBox();
 
             cbFilterBy.SelectedIndex = 0;
-
-
-
+             
             lblRecordsCount.Text = dgvCars.Rows.Count.ToString();
-
-
-
+             
         }
         private void frmTransportAdjustments_Load(object sender, EventArgs e)
         {
@@ -67,20 +64,21 @@ namespace BDMM_System
             Task Task1 = _RefreshCarsList();
 
 
-           
-                dgvCars.Columns[0].HeaderText = "ID";
-                dgvCars.Columns[0].Width = 100;
+            dgvCars.Columns[0].HeaderText = "ID";
+            dgvCars.Columns[0].Width = 100;
 
-                dgvCars.Columns[1].HeaderText = "المورد";
-                dgvCars.Columns[1].Width = 260;
+            dgvCars.Columns[1].HeaderText = "المورد";
+            dgvCars.Columns[1].Width = 260;
 
-                dgvCars.Columns[2].HeaderText = "تصنيف المورد";
-                dgvCars.Columns[2].Width = 200;
+            dgvCars.Columns[2].HeaderText = "تصنيف المورد";
+            dgvCars.Columns[2].Width = 200;
 
-                dgvCars.Columns[3].HeaderText = "المبلغ المستحق";
-                dgvCars.Columns[3].Width = 200;
-            
+            dgvCars.Columns[3].HeaderText = "المبلغ المستحق";
+            dgvCars.Columns[3].Width = 200;
+
             cbFilterBy.Visible = true;
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
 
         }
 

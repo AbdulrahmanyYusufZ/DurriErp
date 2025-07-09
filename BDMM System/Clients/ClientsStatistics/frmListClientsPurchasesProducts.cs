@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -52,7 +53,8 @@ namespace BDMM_System
             dgvProducts.Columns[4].HeaderText = "صنف المنتج";
             dgvProducts.Columns[4].Width = 140;
 
-        
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
         }
 

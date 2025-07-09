@@ -89,7 +89,8 @@ namespace BDMM_System
 
                 dgvProducts.Columns[6].HeaderText = "الموظف";
                 dgvProducts.Columns[6].Width = 160;
-            
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
         }
 

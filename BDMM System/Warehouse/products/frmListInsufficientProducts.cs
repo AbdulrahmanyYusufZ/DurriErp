@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -72,6 +73,7 @@ namespace BDMM_System
 
 
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
 
             cbFilterBy.Visible = true;
             lbMessageRecord.Visible = true;

@@ -85,7 +85,8 @@ namespace BDMM_System
             dgvSection.Columns[9].HeaderText = "نسبة الربح";
             dgvSection.Columns[9].Width = 100;
 
-             
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
 

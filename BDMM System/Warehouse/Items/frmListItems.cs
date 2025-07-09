@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -77,6 +78,7 @@ namespace BDMM_System
             dgvItems.Columns[4].HeaderText = "ملاحظات";
             dgvItems.Columns[4].Width = 300;
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbPageOrAll.SelectedIndex = 0;
             cbFilterBy.Visible = true;
             cbPageOrAll.Visible = true;

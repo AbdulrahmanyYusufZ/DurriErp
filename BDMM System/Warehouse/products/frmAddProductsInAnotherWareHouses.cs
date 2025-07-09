@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -45,6 +46,7 @@ namespace BDMM_System
             dgvWareHouse.Columns[2].Width = 80;
             dgvWareHouse.Columns[0].ReadOnly = true;
             dgvWareHouse.Columns[1].ReadOnly = true;
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void radioButton1_CheckedChanged(object sender, EventArgs e)

@@ -34,6 +34,10 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.dgvExpensesList = new System.Windows.Forms.DataGridView();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cmListProducts = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.اضافةمصروفجديدToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
@@ -53,10 +57,6 @@
             this.btnGetExpenses = new FontAwesome.Sharp.IconButton();
             this.btnGetBanks = new FontAwesome.Sharp.IconButton();
             this.txtFromBank = new System.Windows.Forms.TextBox();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvExpensesList)).BeginInit();
             this.cmListProducts.SuspendLayout();
             this.SuspendLayout();
@@ -95,8 +95,8 @@
             this.dgvExpensesList.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvExpensesList.EnableHeadersVisualStyles = false;
             this.dgvExpensesList.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(178)))), ((int)(((byte)(55)))));
-            this.dgvExpensesList.Location = new System.Drawing.Point(3, 63);
-            this.dgvExpensesList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvExpensesList.Location = new System.Drawing.Point(13, 63);
+            this.dgvExpensesList.Margin = new System.Windows.Forms.Padding(4);
             this.dgvExpensesList.Name = "dgvExpensesList";
             this.dgvExpensesList.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.dgvExpensesList.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
@@ -118,10 +118,38 @@
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
             this.dgvExpensesList.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvExpensesList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvExpensesList.Size = new System.Drawing.Size(885, 345);
+            this.dgvExpensesList.Size = new System.Drawing.Size(883, 345);
             this.dgvExpensesList.TabIndex = 0;
             this.dgvExpensesList.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvExpensesList_CellValueChanged);
             this.dgvExpensesList.RowsRemoved += new System.Windows.Forms.DataGridViewRowsRemovedEventHandler(this.dgvExpensesList_RowsRemoved);
+            // 
+            // Column4
+            // 
+            this.Column4.HeaderText = "0";
+            this.Column4.MinimumWidth = 6;
+            this.Column4.Name = "Column4";
+            this.Column4.Width = 6;
+            // 
+            // Column1
+            // 
+            this.Column1.HeaderText = "المصروف";
+            this.Column1.MinimumWidth = 6;
+            this.Column1.Name = "Column1";
+            this.Column1.Width = 266;
+            // 
+            // Column2
+            // 
+            this.Column2.HeaderText = "المبلغ";
+            this.Column2.MinimumWidth = 6;
+            this.Column2.Name = "Column2";
+            this.Column2.Width = 213;
+            // 
+            // Column3
+            // 
+            this.Column3.HeaderText = "ملاحظات";
+            this.Column3.MinimumWidth = 6;
+            this.Column3.Name = "Column3";
+            this.Column3.Width = 373;
             // 
             // cmListProducts
             // 
@@ -186,7 +214,7 @@
             this.chReturnToTreasury.Font = new System.Drawing.Font("Microsoft Uighur", 17.25F, System.Drawing.FontStyle.Bold);
             this.chReturnToTreasury.ForeColor = System.Drawing.Color.Green;
             this.chReturnToTreasury.Location = new System.Drawing.Point(609, 428);
-            this.chReturnToTreasury.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chReturnToTreasury.Margin = new System.Windows.Forms.Padding(4);
             this.chReturnToTreasury.Name = "chReturnToTreasury";
             this.chReturnToTreasury.Size = new System.Drawing.Size(283, 39);
             this.chReturnToTreasury.TabIndex = 2;
@@ -200,7 +228,7 @@
             this.chReturnToAccBank.Font = new System.Drawing.Font("Microsoft Uighur", 17.25F, System.Drawing.FontStyle.Bold);
             this.chReturnToAccBank.ForeColor = System.Drawing.SystemColors.Highlight;
             this.chReturnToAccBank.Location = new System.Drawing.Point(609, 505);
-            this.chReturnToAccBank.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chReturnToAccBank.Margin = new System.Windows.Forms.Padding(4);
             this.chReturnToAccBank.Name = "chReturnToAccBank";
             this.chReturnToAccBank.Size = new System.Drawing.Size(294, 39);
             this.chReturnToAccBank.TabIndex = 5;
@@ -230,7 +258,7 @@
             this.cmToTreasurys.Font = new System.Drawing.Font("Myanmar Text", 10.25F);
             this.cmToTreasurys.FormattingEnabled = true;
             this.cmToTreasurys.Location = new System.Drawing.Point(64, 432);
-            this.cmToTreasurys.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cmToTreasurys.Margin = new System.Windows.Forms.Padding(4);
             this.cmToTreasurys.Name = "cmToTreasurys";
             this.cmToTreasurys.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cmToTreasurys.Size = new System.Drawing.Size(340, 38);
@@ -320,7 +348,7 @@
             this.btnGetMyPersonalAccountTransfer.IconSize = 25;
             this.btnGetMyPersonalAccountTransfer.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnGetMyPersonalAccountTransfer.Location = new System.Drawing.Point(17, 508);
-            this.btnGetMyPersonalAccountTransfer.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnGetMyPersonalAccountTransfer.Margin = new System.Windows.Forms.Padding(4);
             this.btnGetMyPersonalAccountTransfer.Name = "btnGetMyPersonalAccountTransfer";
             this.btnGetMyPersonalAccountTransfer.Size = new System.Drawing.Size(40, 34);
             this.btnGetMyPersonalAccountTransfer.TabIndex = 7;
@@ -342,7 +370,7 @@
             this.btnSave.IconSize = 30;
             this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSave.Location = new System.Drawing.Point(395, 610);
-            this.btnSave.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(4);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(145, 43);
             this.btnSave.TabIndex = 9;
@@ -365,7 +393,7 @@
             this.btnGetExpenses.IconSize = 25;
             this.btnGetExpenses.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnGetExpenses.Location = new System.Drawing.Point(843, 20);
-            this.btnGetExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnGetExpenses.Margin = new System.Windows.Forms.Padding(4);
             this.btnGetExpenses.Name = "btnGetExpenses";
             this.btnGetExpenses.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.btnGetExpenses.Size = new System.Drawing.Size(45, 36);
@@ -388,7 +416,7 @@
             this.btnGetBanks.IconSize = 25;
             this.btnGetBanks.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnGetBanks.Location = new System.Drawing.Point(17, 555);
-            this.btnGetBanks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnGetBanks.Margin = new System.Windows.Forms.Padding(4);
             this.btnGetBanks.Name = "btnGetBanks";
             this.btnGetBanks.Size = new System.Drawing.Size(40, 34);
             this.btnGetBanks.TabIndex = 8;
@@ -412,34 +440,6 @@
             this.txtFromBank.Size = new System.Drawing.Size(339, 34);
             this.txtFromBank.TabIndex = 465;
             this.txtFromBank.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // Column4
-            // 
-            this.Column4.HeaderText = "0";
-            this.Column4.MinimumWidth = 6;
-            this.Column4.Name = "Column4";
-            this.Column4.Width = 6;
-            // 
-            // Column1
-            // 
-            this.Column1.HeaderText = "المصروف";
-            this.Column1.MinimumWidth = 6;
-            this.Column1.Name = "Column1";
-            this.Column1.Width = 266;
-            // 
-            // Column2
-            // 
-            this.Column2.HeaderText = "المبلغ";
-            this.Column2.MinimumWidth = 6;
-            this.Column2.Name = "Column2";
-            this.Column2.Width = 213;
-            // 
-            // Column3
-            // 
-            this.Column3.HeaderText = "ملاحظات";
-            this.Column3.MinimumWidth = 6;
-            this.Column3.Name = "Column3";
-            this.Column3.Width = 373;
             // 
             // frmCustodySettlement
             // 
@@ -465,7 +465,7 @@
             this.Controls.Add(this.btnGetExpenses);
             this.Controls.Add(this.dgvExpensesList);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmCustodySettlement";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmCustodySettlement_Load);

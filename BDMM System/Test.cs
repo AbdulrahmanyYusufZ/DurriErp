@@ -12,9 +12,9 @@ using System.Drawing;
 using System.Drawing.Imaging;
 namespace BDMM_System
 {
-    public partial class Form1 : Form
+    public partial class Test : Form
     {
-        public Form1()
+        public Test()
         {
             InitializeComponent();
         }

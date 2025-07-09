@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -46,6 +47,7 @@ namespace BDMM_System
             dgvProductPricrs.Columns[3].HeaderText = "تم بواسطة";
             dgvProductPricrs.Columns[3].Width = 105;
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void btnClose_Click(object sender, EventArgs e)

@@ -119,7 +119,7 @@ namespace BDMM_System
                         if (MessageBox.Show(" هل انت متأكد من ان اسم قاعدة البيانات باسم. [BDMM] ?", "",
                        MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                         {
-                            if (clsUser.RestoreDatabase(RestorePath))
+                            if (clsUser.RestoreDatabase("BDMM",RestorePath))
                                 MessageBox.Show("تمت العملية بنجاح", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             else
                                 MessageBox.Show("هناك خطأ ما, هل انت متأكد من ان اسم قاعدة البيانات باسم [BDMM] ?", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);

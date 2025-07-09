@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -210,6 +211,7 @@ namespace BDMM_System
         private void frmrecoveryBanksAccountant_Load(object sender, EventArgs e)
         {
             _RefreshPersonalBankAccounts();
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void toolStripMenuItem2_Click(object sender, EventArgs e)

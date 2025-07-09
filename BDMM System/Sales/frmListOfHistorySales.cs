@@ -279,6 +279,7 @@ namespace BDMM_System
                 ToolReturnTheGoodsInFull.Visible = false;
             }
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbPageOrAll.SelectedIndex = 0;
         }
 

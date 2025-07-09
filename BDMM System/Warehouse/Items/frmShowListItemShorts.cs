@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -82,7 +83,8 @@ namespace BDMM_System
             
             dgvItems.Columns[2].HeaderText = "القسم";
             dgvItems.Columns[2].Width = 150;
-            
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             cbPageOrAll.SelectedIndex = 0;
         }
 

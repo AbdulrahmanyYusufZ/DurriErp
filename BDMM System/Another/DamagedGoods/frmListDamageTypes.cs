@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -39,15 +40,16 @@ namespace BDMM_System
 
 
             dgvSupplierType.Columns[0].HeaderText = "ID";
-                dgvSupplierType.Columns[0].Width = 75;
+            dgvSupplierType.Columns[0].Width = 75;
 
-                dgvSupplierType.Columns[1].HeaderText = "الاسم";
-                dgvSupplierType.Columns[1].Width = 320;
+            dgvSupplierType.Columns[1].HeaderText = "الاسم";
+            dgvSupplierType.Columns[1].Width = 320;
 
 
 
-            
-           cbFilterBy.SelectedIndex = 0;
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+
+            cbFilterBy.SelectedIndex = 0;
         }
 
         private void txtFilterValue_TextChanged(object sender, EventArgs e)
