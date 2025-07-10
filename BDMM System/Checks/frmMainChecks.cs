@@ -1,4 +1,5 @@
-﻿using FontAwesome.Sharp;
+﻿using BDMMSystem;
+using FontAwesome.Sharp;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -35,6 +36,7 @@ namespace BDMM_System
             panelDesktop.Tag = childForm;
             childForm.BringToFront();
             childForm.Show();
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
         private void frmMainChecks_Load(object sender, EventArgs e)
         {

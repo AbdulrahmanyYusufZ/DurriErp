@@ -39,7 +39,7 @@
             // 
             this.panelDesktop.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panelDesktop.Location = new System.Drawing.Point(0, 100);
-            this.panelDesktop.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelDesktop.Margin = new System.Windows.Forms.Padding(4);
             this.panelDesktop.Name = "panelDesktop";
             this.panelDesktop.Size = new System.Drawing.Size(1459, 673);
             this.panelDesktop.TabIndex = 4;
@@ -50,17 +50,17 @@
             this.btnListEmployee.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(86)))), ((int)(((byte)(86)))), ((int)(((byte)(92)))));
             this.btnListEmployee.FlatAppearance.BorderSize = 0;
             this.btnListEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnListEmployee.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold);
+            this.btnListEmployee.Font = new System.Drawing.Font("Microsoft Uighur", 16F, System.Drawing.FontStyle.Bold);
             this.btnListEmployee.ForeColor = System.Drawing.Color.White;
             this.btnListEmployee.IconChar = FontAwesome.Sharp.IconChar.Users;
             this.btnListEmployee.IconColor = System.Drawing.Color.White;
             this.btnListEmployee.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnListEmployee.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnListEmployee.Location = new System.Drawing.Point(1191, 4);
-            this.btnListEmployee.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnListEmployee.Margin = new System.Windows.Forms.Padding(4);
             this.btnListEmployee.Name = "btnListEmployee";
             this.btnListEmployee.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.btnListEmployee.Size = new System.Drawing.Size(203, 60);
+            this.btnListEmployee.Size = new System.Drawing.Size(192, 60);
             this.btnListEmployee.TabIndex = 5;
             this.btnListEmployee.Text = "قائمة العملاء";
             this.btnListEmployee.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -73,7 +73,7 @@
             this.iconButton1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(86)))), ((int)(((byte)(86)))), ((int)(((byte)(92)))));
             this.iconButton1.FlatAppearance.BorderSize = 0;
             this.iconButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.iconButton1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold);
+            this.iconButton1.Font = new System.Drawing.Font("Microsoft Uighur", 16F, System.Drawing.FontStyle.Bold);
             this.iconButton1.ForeColor = System.Drawing.Color.White;
             this.iconButton1.IconChar = FontAwesome.Sharp.IconChar.PersonRays;
             this.iconButton1.IconColor = System.Drawing.Color.White;
@@ -81,7 +81,7 @@
             this.iconButton1.IconSize = 42;
             this.iconButton1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.iconButton1.Location = new System.Drawing.Point(829, 4);
-            this.iconButton1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.iconButton1.Margin = new System.Windows.Forms.Padding(4);
             this.iconButton1.Name = "iconButton1";
             this.iconButton1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.iconButton1.Size = new System.Drawing.Size(192, 60);
@@ -97,7 +97,7 @@
             this.btnClientsStatistics.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(86)))), ((int)(((byte)(86)))), ((int)(((byte)(92)))));
             this.btnClientsStatistics.FlatAppearance.BorderSize = 0;
             this.btnClientsStatistics.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClientsStatistics.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold);
+            this.btnClientsStatistics.Font = new System.Drawing.Font("Microsoft Uighur", 16F, System.Drawing.FontStyle.Bold);
             this.btnClientsStatistics.ForeColor = System.Drawing.Color.White;
             this.btnClientsStatistics.IconChar = FontAwesome.Sharp.IconChar.ChartSimple;
             this.btnClientsStatistics.IconColor = System.Drawing.Color.White;
@@ -105,7 +105,7 @@
             this.btnClientsStatistics.IconSize = 42;
             this.btnClientsStatistics.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClientsStatistics.Location = new System.Drawing.Point(107, 4);
-            this.btnClientsStatistics.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClientsStatistics.Margin = new System.Windows.Forms.Padding(4);
             this.btnClientsStatistics.Name = "btnClientsStatistics";
             this.btnClientsStatistics.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.btnClientsStatistics.Size = new System.Drawing.Size(192, 60);
@@ -122,7 +122,7 @@
             this.btnPaymentReminders.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(86)))), ((int)(((byte)(86)))), ((int)(((byte)(92)))));
             this.btnPaymentReminders.FlatAppearance.BorderSize = 0;
             this.btnPaymentReminders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPaymentReminders.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold);
+            this.btnPaymentReminders.Font = new System.Drawing.Font("Microsoft Uighur", 16F, System.Drawing.FontStyle.Bold);
             this.btnPaymentReminders.ForeColor = System.Drawing.Color.White;
             this.btnPaymentReminders.IconChar = FontAwesome.Sharp.IconChar.CalendarCheck;
             this.btnPaymentReminders.IconColor = System.Drawing.Color.White;
@@ -130,7 +130,7 @@
             this.btnPaymentReminders.IconSize = 42;
             this.btnPaymentReminders.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPaymentReminders.Location = new System.Drawing.Point(468, 4);
-            this.btnPaymentReminders.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnPaymentReminders.Margin = new System.Windows.Forms.Padding(4);
             this.btnPaymentReminders.Name = "btnPaymentReminders";
             this.btnPaymentReminders.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.btnPaymentReminders.Size = new System.Drawing.Size(192, 60);
@@ -154,7 +154,7 @@
             this.Controls.Add(this.iconButton1);
             this.Controls.Add(this.btnListEmployee);
             this.Controls.Add(this.panelDesktop);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmMainClient";
             this.Load += new System.EventHandler(this.frmMainClient_Load);
             this.ResumeLayout(false);

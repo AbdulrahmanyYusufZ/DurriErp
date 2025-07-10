@@ -24,6 +24,7 @@ namespace BDMM_System
         public frmLogin()
         {
             InitializeComponent();
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         } 
         private void btnClose_Click(object sender, EventArgs e)
         {
@@ -137,10 +138,8 @@ namespace BDMM_System
             if (!clsTrialManager.IsTodayValid(ref Message))
             {
                 MessageBox.Show($"  {Message} ", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                this.Hide();
                 ActivationForm frm = new ActivationForm();
                 frm.ShowDialog();
-                this.Close();
                 return false;
             }
              if(Message.Trim() != "")
@@ -148,6 +147,18 @@ namespace BDMM_System
 
 
             return true;
+        }
+
+        private void pictureBox2_Click(object sender, EventArgs e)
+        {
+            bool isValid = false;
+            string ActivationCode = clsTrialManager.GetActivationCode();
+
+            if (ActivationCode == null)
+            {
+                ActivationForm frm = new ActivationForm(); frm.ShowDialog();
+            }
+
         }
     }
 }

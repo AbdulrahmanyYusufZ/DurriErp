@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -56,6 +57,7 @@ namespace BDMM_System
             lbName.Text = "اضافة عميل جديد";
             txtAddress.Text = "";
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
 
 
             _FillClientTypesInComoboBox();

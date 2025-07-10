@@ -71,7 +71,7 @@
             "Name"});
             this.cbFilterBy.Location = new System.Drawing.Point(96, 25);
             this.cbFilterBy.Name = "cbFilterBy";
-            this.cbFilterBy.Size = new System.Drawing.Size(210, 28);
+            this.cbFilterBy.Size = new System.Drawing.Size(210, 33);
             this.cbFilterBy.TabIndex = 16;
             this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);
             // 
@@ -82,7 +82,7 @@
             this.txtFilterValue.Location = new System.Drawing.Point(313, 26);
             this.txtFilterValue.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtFilterValue.Name = "txtFilterValue";
-            this.txtFilterValue.Size = new System.Drawing.Size(214, 26);
+            this.txtFilterValue.Size = new System.Drawing.Size(214, 30);
             this.txtFilterValue.TabIndex = 17;
             this.txtFilterValue.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFilterValue_KeyPress);
             // 
@@ -92,7 +92,7 @@
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(16, 28);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(74, 20);
+            this.label1.Size = new System.Drawing.Size(92, 25);
             this.label1.TabIndex = 19;
             this.label1.Text = "Find By:";
             // 
@@ -103,9 +103,9 @@
             this.ctrlPersonInfo1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.ctrlPersonInfo1.BackColor = System.Drawing.Color.White;
             this.ctrlPersonInfo1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(198)))), ((int)(((byte)(167)))), ((int)(((byte)(43)))));
-            this.ctrlPersonInfo1.Location = new System.Drawing.Point(0, 100);
+            this.ctrlPersonInfo1.Location = new System.Drawing.Point(7, 91);
             this.ctrlPersonInfo1.Name = "ctrlPersonInfo1";
-            this.ctrlPersonInfo1.Size = new System.Drawing.Size(897, 392);
+            this.ctrlPersonInfo1.Size = new System.Drawing.Size(998, 426);
             this.ctrlPersonInfo1.TabIndex = 0;
             // 
             // ctrlEmployeeInfoWithFilter
@@ -116,7 +116,7 @@
             this.Controls.Add(this.gbFilters);
             this.Controls.Add(this.ctrlPersonInfo1);
             this.Name = "ctrlEmployeeInfoWithFilter";
-            this.Size = new System.Drawing.Size(897, 492);
+            this.Size = new System.Drawing.Size(1013, 529);
             this.Load += new System.EventHandler(this.ctrlEmployeeInfoWithFilter_Load);
             this.gbFilters.ResumeLayout(false);
             this.gbFilters.PerformLayout();

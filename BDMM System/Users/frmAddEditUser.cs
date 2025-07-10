@@ -66,6 +66,7 @@ namespace BDMM_System
         }
         private void _ResetDefualtValues()
         {
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             _DisableTabs(); tabPage1.Enabled = true;
 
             if (Mode == enMode.AddNew)

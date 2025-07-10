@@ -95,7 +95,8 @@ namespace BDMM_System
 
         private async void frmComponySetting_Load(object sender, EventArgs e)
         {
-           if ( clsMainSettings.FindAllSettings(
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            if ( clsMainSettings.FindAllSettings(
             ref DefaultSaleReturnDuration,
             ref Tax,
             ref CompanyName,

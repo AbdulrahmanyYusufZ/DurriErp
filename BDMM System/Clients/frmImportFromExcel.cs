@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using ClosedXML.Excel;
 using System;
@@ -285,6 +286,12 @@ namespace BDMM_System
                     MessageBox.Show("No file selected!");
                 }
             }
+        }
+
+        private void frmImportFromExcel_Load(object sender, EventArgs e)
+        {
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         // End Client

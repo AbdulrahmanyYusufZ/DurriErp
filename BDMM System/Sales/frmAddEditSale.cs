@@ -100,6 +100,7 @@ namespace BDMM_System
         }
         private async Task _ResetDefaultValue()
         {
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             txtName.Text = "";
 
             txtNote.Text = "";
@@ -559,8 +560,7 @@ namespace BDMM_System
             if (Mode == enMode.Update)
             {
                 Task task2= _LoadData();
-            }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            } 
         }
 
         private bool _ValaditonBaseInformationForTab1()

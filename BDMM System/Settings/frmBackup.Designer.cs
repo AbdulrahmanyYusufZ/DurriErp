@@ -38,9 +38,10 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Bold);
             this.label6.ForeColor = System.Drawing.Color.Green;
-            this.label6.Location = new System.Drawing.Point(161, 15);
+            this.label6.Location = new System.Drawing.Point(215, 18);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(200, 37);
+            this.label6.Size = new System.Drawing.Size(248, 46);
             this.label6.TabIndex = 341;
             this.label6.Text = "النسخ الاحتياطي";
             // 
@@ -57,9 +58,10 @@
             this.btnBackup.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnBackup.IconSize = 50;
             this.btnBackup.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnBackup.Location = new System.Drawing.Point(150, 143);
+            this.btnBackup.Location = new System.Drawing.Point(200, 176);
+            this.btnBackup.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnBackup.Name = "btnBackup";
-            this.btnBackup.Size = new System.Drawing.Size(211, 51);
+            this.btnBackup.Size = new System.Drawing.Size(281, 63);
             this.btnBackup.TabIndex = 342;
             this.btnBackup.Text = "انشاء نسخة احتياطية";
             this.btnBackup.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -68,16 +70,18 @@
             // 
             // frmBackup
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(507, 304);
+            this.ClientSize = new System.Drawing.Size(676, 374);
             this.Controls.Add(this.btnBackup);
             this.Controls.Add(this.label6);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmBackup";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Load += new System.EventHandler(this.frmBackup_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

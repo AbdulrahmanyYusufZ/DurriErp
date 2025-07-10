@@ -256,6 +256,9 @@ namespace BDMMSystem
         {
             public static void ApplyStandardStyle(Form form)
             {
+                // ديناميكي - يتكيف مع DPI أو حجم الخط من إعدادات الجهاز
+                form.AutoScaleMode = AutoScaleMode.Font;
+
                 ApplyStyleToControls(form);
             }
 
@@ -265,17 +268,15 @@ namespace BDMMSystem
                 {
                     if (ctrl is DataGridView dgv)
                     {
-                        // تعيين خصائص الشكل العامة
-                        dgv.DefaultCellStyle.Font = new Font("Tahoma", 10);
-                        dgv.RowTemplate.Height = 28;
+                        // يمكن ترك الخط كما هو إذا أردت ديناميكية تامة
+                         dgv.DefaultCellStyle.Font = new Font("Tahoma", 10); // (اختياري - يمكن إزالته)
 
-                        // تعيين ارتفاع الـ DataGridView إلى 455
+                        dgv.RowTemplate.Height = 28;
                         dgv.Height = 455;
 
-                        // تحقق من وجود أعمدة Frozen
+                        // التحقق من الأعمدة المجمدة
                         bool hasFrozenColumns = dgv.Columns.Cast<DataGridViewColumn>().Any(c => c.Frozen);
 
-                        // لا تطبق Fill على DataGridView كامل إذا فيه أعمدة مجمدة
                         if (!hasFrozenColumns)
                         {
                             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
@@ -289,13 +290,17 @@ namespace BDMMSystem
                         }
                     }
 
+                    // ✅ لا نضبط الخط لباقي العناصر للحفاظ على الديناميكية
+                    // ❌ تم حذف كل تعيين Font لبقية العناصر
+
                     // معالجة العناصر الفرعية
                     if (ctrl.HasChildren)
                         ApplyStyleToControls(ctrl);
                 }
             }
-
         }
+
+
 
 
 

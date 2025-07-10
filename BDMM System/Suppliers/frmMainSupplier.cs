@@ -38,6 +38,7 @@ namespace BDMM_System
             panelDesktop.Tag = childForm;
             childForm.BringToFront();
             childForm.Show();
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void btnListSuppliers_Click(object sender, EventArgs e)

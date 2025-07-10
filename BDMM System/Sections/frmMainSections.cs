@@ -18,6 +18,7 @@ namespace BDMM_System
         {
             InitializeComponent();
             frmMainSectionGlobal = this;
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         public static frmMainSections frmMainSectionGlobal;

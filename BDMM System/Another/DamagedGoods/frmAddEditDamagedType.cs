@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static BDMM_Buisness.clsSale;
 using System.Xml.Linq;
+using BDMMSystem;
 
 namespace BDMM_System
 {
@@ -40,6 +41,7 @@ namespace BDMM_System
         {
             txtName.Text = OldDamageTypeName;
             label1.Text = "تعديل سبب اهلاك";
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
         private void frmAddEditDamagedType_Load(object sender, EventArgs e)
         { 

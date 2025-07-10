@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -101,6 +102,7 @@ namespace BDMM_System
                 else
                 cmSections.SelectedItem = _Expense.Section;
             }
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
     }
 }

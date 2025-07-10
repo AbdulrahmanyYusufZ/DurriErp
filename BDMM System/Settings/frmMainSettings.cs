@@ -115,8 +115,8 @@ namespace BDMM_System
 
         private void btnImportFromExcel_Click(object sender, EventArgs e)
         {
-            frmImportFromExcel frm = new frmImportFromExcel();
-            frm.ShowDialog();
+          //  frmImportFromExcel frm = new frmImportFromExcel();
+          //frm.ShowDialog();
             
         }
     }

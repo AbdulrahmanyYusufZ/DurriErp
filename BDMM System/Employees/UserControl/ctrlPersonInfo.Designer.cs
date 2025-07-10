@@ -55,10 +55,10 @@
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Uighur", 21.75F, System.Drawing.FontStyle.Bold);
             this.label7.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.label7.Location = new System.Drawing.Point(790, 343);
+            this.label7.Location = new System.Drawing.Point(870, 341);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(72, 35);
+            this.label7.Size = new System.Drawing.Size(91, 45);
             this.label7.TabIndex = 143;
             this.label7.Text = ": القـسـم";
             // 
@@ -67,10 +67,10 @@
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Uighur", 21.75F, System.Drawing.FontStyle.Bold);
             this.label8.ForeColor = System.Drawing.Color.DimGray;
-            this.label8.Location = new System.Drawing.Point(417, 343);
+            this.label8.Location = new System.Drawing.Point(459, 343);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(121, 35);
+            this.label8.Size = new System.Drawing.Size(152, 45);
             this.label8.TabIndex = 142;
             this.label8.Text = ": تاريخ التعيين";
             // 
@@ -79,10 +79,10 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Uighur", 21.75F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.DimGray;
-            this.label3.Location = new System.Drawing.Point(433, 233);
+            this.label3.Location = new System.Drawing.Point(475, 233);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(86, 35);
+            this.label3.Size = new System.Drawing.Size(107, 45);
             this.label3.TabIndex = 140;
             this.label3.Text = ": الـعـنـوان";
             // 
@@ -94,7 +94,7 @@
             this.label9.Location = new System.Drawing.Point(101, 343);
             this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(134, 35);
+            this.label9.Size = new System.Drawing.Size(172, 45);
             this.label9.TabIndex = 145;
             this.label9.Text = ": عدد ايام الاجازة";
             // 
@@ -106,7 +106,7 @@
             this.label2.Location = new System.Drawing.Point(100, 123);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(134, 35);
+            this.label2.Size = new System.Drawing.Size(169, 45);
             this.label2.TabIndex = 138;
             this.label2.Text = ": معرف الـموظف";
             // 
@@ -118,7 +118,7 @@
             this.label11.Location = new System.Drawing.Point(101, 233);
             this.label11.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(133, 35);
+            this.label11.Size = new System.Drawing.Size(170, 45);
             this.label11.TabIndex = 146;
             this.label11.Text = ": عدد أيام العـمل";
             // 
@@ -127,10 +127,10 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Uighur", 21.75F, System.Drawing.FontStyle.Bold);
             this.label6.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.label6.Location = new System.Drawing.Point(786, 233);
+            this.label6.Location = new System.Drawing.Point(866, 231);
             this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(81, 35);
+            this.label6.Size = new System.Drawing.Size(102, 45);
             this.label6.TabIndex = 141;
             this.label6.Text = ": الوظيفة";
             // 
@@ -139,10 +139,10 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Uighur", 21.75F, System.Drawing.FontStyle.Bold);
             this.label4.ForeColor = System.Drawing.Color.DimGray;
-            this.label4.Location = new System.Drawing.Point(780, 123);
+            this.label4.Location = new System.Drawing.Point(860, 121);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(102, 35);
+            this.label4.Size = new System.Drawing.Size(130, 45);
             this.label4.TabIndex = 139;
             this.label4.Text = ": رقم الهاتف";
             // 
@@ -151,10 +151,10 @@
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Uighur", 21.75F, System.Drawing.FontStyle.Bold);
             this.label10.ForeColor = System.Drawing.Color.DimGray;
-            this.label10.Location = new System.Drawing.Point(442, 125);
+            this.label10.Location = new System.Drawing.Point(484, 125);
             this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(77, 35);
+            this.label10.Size = new System.Drawing.Size(97, 45);
             this.label10.TabIndex = 144;
             this.label10.Text = ": الـراتـــب";
             // 
@@ -166,7 +166,7 @@
             this.label1.Location = new System.Drawing.Point(793, 14);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(67, 34);
+            this.label1.Size = new System.Drawing.Size(80, 39);
             this.label1.TabIndex = 137;
             this.label1.Text = ": الإســـم";
             // 
@@ -192,7 +192,7 @@
             this.txtNumberOfWorkingDays.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtNumberOfWorkingDays.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F);
             this.txtNumberOfWorkingDays.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtNumberOfWorkingDays.Location = new System.Drawing.Point(28, 237);
+            this.txtNumberOfWorkingDays.Location = new System.Drawing.Point(28, 240);
             this.txtNumberOfWorkingDays.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtNumberOfWorkingDays.Multiline = true;
             this.txtNumberOfWorkingDays.Name = "txtNumberOfWorkingDays";
@@ -208,7 +208,7 @@
             this.txtNumberOfVacationsDays.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtNumberOfVacationsDays.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F);
             this.txtNumberOfVacationsDays.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtNumberOfVacationsDays.Location = new System.Drawing.Point(28, 346);
+            this.txtNumberOfVacationsDays.Location = new System.Drawing.Point(28, 349);
             this.txtNumberOfVacationsDays.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtNumberOfVacationsDays.Multiline = true;
             this.txtNumberOfVacationsDays.Name = "txtNumberOfVacationsDays";
@@ -224,7 +224,7 @@
             this.txtDateAdded.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtDateAdded.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F);
             this.txtDateAdded.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtDateAdded.Location = new System.Drawing.Point(240, 347);
+            this.txtDateAdded.Location = new System.Drawing.Point(282, 349);
             this.txtDateAdded.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtDateAdded.Multiline = true;
             this.txtDateAdded.Name = "txtDateAdded";
@@ -238,7 +238,7 @@
             // 
             this.lbName.Font = new System.Drawing.Font("Microsoft Uighur", 22.75F, System.Drawing.FontStyle.Bold);
             this.lbName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lbName.Location = new System.Drawing.Point(103, 10);
+            this.lbName.Location = new System.Drawing.Point(103, 11);
             this.lbName.Name = "lbName";
             this.lbName.Size = new System.Drawing.Size(683, 39);
             this.lbName.TabIndex = 167;
@@ -249,7 +249,7 @@
             // 
             this.lbPhone.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F);
             this.lbPhone.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.lbPhone.Location = new System.Drawing.Point(529, 121);
+            this.lbPhone.Location = new System.Drawing.Point(609, 122);
             this.lbPhone.Name = "lbPhone";
             this.lbPhone.Size = new System.Drawing.Size(252, 39);
             this.lbPhone.TabIndex = 168;
@@ -260,7 +260,7 @@
             // 
             this.lbPosition.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F);
             this.lbPosition.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.lbPosition.Location = new System.Drawing.Point(524, 229);
+            this.lbPosition.Location = new System.Drawing.Point(604, 230);
             this.lbPosition.Name = "lbPosition";
             this.lbPosition.Size = new System.Drawing.Size(257, 39);
             this.lbPosition.TabIndex = 169;
@@ -271,7 +271,7 @@
             // 
             this.lbSection.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F);
             this.lbSection.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.lbSection.Location = new System.Drawing.Point(545, 343);
+            this.lbSection.Location = new System.Drawing.Point(625, 343);
             this.lbSection.Name = "lbSection";
             this.lbSection.Size = new System.Drawing.Size(236, 39);
             this.lbSection.TabIndex = 170;
@@ -282,7 +282,7 @@
             // 
             this.lbSalary.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F);
             this.lbSalary.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.lbSalary.Location = new System.Drawing.Point(233, 121);
+            this.lbSalary.Location = new System.Drawing.Point(275, 124);
             this.lbSalary.Name = "lbSalary";
             this.lbSalary.Size = new System.Drawing.Size(189, 39);
             this.lbSalary.TabIndex = 171;
@@ -295,7 +295,7 @@
             this.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtAddress.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F);
             this.txtAddress.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.txtAddress.Location = new System.Drawing.Point(233, 237);
+            this.txtAddress.Location = new System.Drawing.Point(275, 237);
             this.txtAddress.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtAddress.Multiline = true;
             this.txtAddress.Name = "txtAddress";
@@ -333,7 +333,7 @@
             this.Controls.Add(this.label10);
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(198)))), ((int)(((byte)(167)))), ((int)(((byte)(43)))));
             this.Name = "ctrlPersonInfo";
-            this.Size = new System.Drawing.Size(882, 392);
+            this.Size = new System.Drawing.Size(1003, 433);
             this.ResumeLayout(false);
             this.PerformLayout();
 

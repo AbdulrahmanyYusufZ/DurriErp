@@ -51,5 +51,9 @@ namespace BDMM_System
             }
         }
 
+        private void frmBackup_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

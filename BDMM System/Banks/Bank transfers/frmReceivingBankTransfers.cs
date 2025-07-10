@@ -31,12 +31,14 @@ namespace BDMM_System
         private decimal _AllAmouunt = 0;
         private short? _FromSupplierID = null;
         private void _ResetDefualtValues()
-        { 
+        {
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtFromBankCheck.Text = "";
             txtNoteCheak.Text = "";
             txtAmount.Text = ""; 
             lbUserName.Text = clsGlobal.CurrentUser.EmployeeInfo.PersonInfo.Name;
+       
         }
         private void frmReceivingBankTransfers_Load(object sender, EventArgs e)
         {

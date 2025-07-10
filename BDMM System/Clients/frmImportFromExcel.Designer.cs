@@ -58,9 +58,10 @@
             this.btnImportClientFromExcel.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnImportClientFromExcel.IconSize = 32;
             this.btnImportClientFromExcel.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnImportClientFromExcel.Location = new System.Drawing.Point(67, 62);
+            this.btnImportClientFromExcel.Location = new System.Drawing.Point(89, 76);
+            this.btnImportClientFromExcel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnImportClientFromExcel.Name = "btnImportClientFromExcel";
-            this.btnImportClientFromExcel.Size = new System.Drawing.Size(99, 36);
+            this.btnImportClientFromExcel.Size = new System.Drawing.Size(132, 44);
             this.btnImportClientFromExcel.TabIndex = 319;
             this.btnImportClientFromExcel.Text = "عملاء";
             this.btnImportClientFromExcel.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
@@ -73,9 +74,10 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.label6.Location = new System.Drawing.Point(361, 8);
+            this.label6.Location = new System.Drawing.Point(481, 10);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(281, 42);
+            this.label6.Size = new System.Drawing.Size(345, 54);
             this.label6.TabIndex = 341;
             this.label6.Text = "Excel استيراد من ";
             // 
@@ -84,10 +86,10 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Uighur", 19.75F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.label3.Location = new System.Drawing.Point(176, 87);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Location = new System.Drawing.Point(235, 107);
+            this.label3.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(0, 34);
+            this.label3.Size = new System.Drawing.Size(0, 39);
             this.label3.TabIndex = 342;
             // 
             // label1
@@ -95,10 +97,10 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Uighur", 15.75F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.DimGray;
-            this.label1.Location = new System.Drawing.Point(511, 256);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(681, 315);
+            this.label1.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(206, 216);
+            this.label1.Size = new System.Drawing.Size(265, 272);
             this.label1.TabIndex = 343;
             this.label1.Text = "1 - اسم العميل\r\n2 - الديون المستحقة\r\n3 - فئة العميل \r\n4 - تصنيف العميل (ضريبي ام " +
     "عادي )\r\n5 - حد الاخذ بالاجل\r\n6 - رقم الهاتف \r\n7 - العنوان\r\n8 - ملاحظات ";
@@ -109,9 +111,11 @@
             this.groupBox1.Controls.Add(this.btnImportClientFromExcel);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F, System.Drawing.FontStyle.Bold);
             this.groupBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.groupBox1.Location = new System.Drawing.Point(504, 111);
+            this.groupBox1.Location = new System.Drawing.Point(672, 137);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(236, 142);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Size = new System.Drawing.Size(315, 175);
             this.groupBox1.TabIndex = 346;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "العملاء";
@@ -121,9 +125,11 @@
             this.groupBox2.Controls.Add(this.iconButton1);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F, System.Drawing.FontStyle.Bold);
             this.groupBox2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.groupBox2.Location = new System.Drawing.Point(260, 111);
+            this.groupBox2.Location = new System.Drawing.Point(347, 137);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(236, 142);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox2.Size = new System.Drawing.Size(315, 175);
             this.groupBox2.TabIndex = 347;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "الموردين";
@@ -141,9 +147,10 @@
             this.iconButton1.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.iconButton1.IconSize = 32;
             this.iconButton1.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.iconButton1.Location = new System.Drawing.Point(66, 62);
+            this.iconButton1.Location = new System.Drawing.Point(88, 76);
+            this.iconButton1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.iconButton1.Name = "iconButton1";
-            this.iconButton1.Size = new System.Drawing.Size(99, 36);
+            this.iconButton1.Size = new System.Drawing.Size(132, 44);
             this.iconButton1.TabIndex = 319;
             this.iconButton1.Text = "موردين";
             this.iconButton1.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
@@ -154,9 +161,11 @@
             this.groupBox3.Controls.Add(this.iconButton2);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F, System.Drawing.FontStyle.Bold);
             this.groupBox3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.groupBox3.Location = new System.Drawing.Point(12, 111);
+            this.groupBox3.Location = new System.Drawing.Point(16, 137);
+            this.groupBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(240, 142);
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox3.Size = new System.Drawing.Size(320, 175);
             this.groupBox3.TabIndex = 348;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "الموظفبن";
@@ -174,9 +183,10 @@
             this.iconButton2.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.iconButton2.IconSize = 32;
             this.iconButton2.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.iconButton2.Location = new System.Drawing.Point(65, 62);
+            this.iconButton2.Location = new System.Drawing.Point(87, 76);
+            this.iconButton2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.iconButton2.Name = "iconButton2";
-            this.iconButton2.Size = new System.Drawing.Size(99, 36);
+            this.iconButton2.Size = new System.Drawing.Size(132, 44);
             this.iconButton2.TabIndex = 319;
             this.iconButton2.Text = "موظفبن";
             this.iconButton2.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
@@ -187,9 +197,11 @@
             this.groupBox4.Controls.Add(this.iconButton3);
             this.groupBox4.Font = new System.Drawing.Font("Microsoft YaHei", 14.25F, System.Drawing.FontStyle.Bold);
             this.groupBox4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.groupBox4.Location = new System.Drawing.Point(748, 111);
+            this.groupBox4.Location = new System.Drawing.Point(997, 137);
+            this.groupBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(247, 142);
+            this.groupBox4.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox4.Size = new System.Drawing.Size(329, 175);
             this.groupBox4.TabIndex = 349;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "المنتجات";
@@ -207,9 +219,10 @@
             this.iconButton3.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.iconButton3.IconSize = 32;
             this.iconButton3.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.iconButton3.Location = new System.Drawing.Point(70, 62);
+            this.iconButton3.Location = new System.Drawing.Point(93, 76);
+            this.iconButton3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.iconButton3.Name = "iconButton3";
-            this.iconButton3.Size = new System.Drawing.Size(99, 36);
+            this.iconButton3.Size = new System.Drawing.Size(132, 44);
             this.iconButton3.TabIndex = 319;
             this.iconButton3.Text = "منتجات";
             this.iconButton3.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
@@ -217,11 +230,11 @@
             // 
             // frmImportFromExcel
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1002, 290);
+            this.ClientSize = new System.Drawing.Size(1336, 357);
             this.Controls.Add(this.groupBox4);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.groupBox3);
@@ -230,8 +243,10 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label6);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmImportFromExcel";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Load += new System.EventHandler(this.frmImportFromExcel_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox2.ResumeLayout(false);
             this.groupBox3.ResumeLayout(false);

@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -35,6 +36,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             txtName.Text = "";
 
             lbName.Text = "اضافة نوع جديد";

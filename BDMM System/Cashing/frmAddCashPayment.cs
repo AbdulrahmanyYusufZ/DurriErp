@@ -401,7 +401,8 @@ namespace BDMM_System
             //    txtAmountTransfer.Enabled = false;
         }
         private void _ResetDefualtValues()
-        { 
+        {
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtNoteCheak.Text = "";
             lbUserName.Text = clsGlobal.CurrentUser.EmployeeInfo.PersonInfo.Name;

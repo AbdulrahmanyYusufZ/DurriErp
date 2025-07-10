@@ -191,6 +191,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             _FillTreasuryInComboBox();
             lbNameBank.Text = "";
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();

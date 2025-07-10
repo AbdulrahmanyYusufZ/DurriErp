@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -76,6 +77,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             _FillSectionInComoboBox();
 
             lbName.Text = "تحديد موعد الاجازة";
@@ -111,11 +113,9 @@ namespace BDMM_System
         }
 
         private void frmAddEditVacationsaForEmployees_Load(object sender, EventArgs e)
-        {
-   
+        { 
             _ResetDefualtValues();
-
-
+             
             if (Mode == enMode.Update)
             {
                 _LoadData();

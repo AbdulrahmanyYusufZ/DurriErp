@@ -474,10 +474,12 @@ namespace BDMM_System
         }
         private void _ResetDefualtValues()
         {
-        //    lbNameBank.Text = "";
+            //    lbNameBank.Text = "";
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtNoteCheak.Text = "";
             lbUserName.Text = clsGlobal.CurrentUser.EmployeeInfo.PersonInfo.Name;
+           
         }
         private void frmBankTransferTo_Load(object sender, EventArgs e)
         {

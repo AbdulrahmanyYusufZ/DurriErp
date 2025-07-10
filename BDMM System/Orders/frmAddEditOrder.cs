@@ -131,7 +131,8 @@ namespace BDMM_System
         }
         private async Task _ResetDefaultValue()
         {
-             txtName.Text = "";
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            txtName.Text = "";
             _FillSupplierInComboBox();
             _FillWareHouseInComboBox();
             _FillTreasuryInComboBox();
@@ -364,7 +365,6 @@ namespace BDMM_System
             {
                 Task task3 = _LoadData();
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         // Date

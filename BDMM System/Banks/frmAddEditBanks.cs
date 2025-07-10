@@ -70,8 +70,6 @@ namespace BDMM_System
         {
             Task Task1 = _ResetDefualtValues();
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
-
         }
         private async Task _ResetDefualtValues()
         {
@@ -84,6 +82,7 @@ namespace BDMM_System
                 txtName.Text = _BankName; 
                 Task Task2 = _RefreshBanks();
             }
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private bool _Valadition()

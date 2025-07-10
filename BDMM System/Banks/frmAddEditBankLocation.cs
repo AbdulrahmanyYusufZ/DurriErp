@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -42,6 +43,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             txtBranchName.Text = "";
             txtLocation.Text = "";
         }

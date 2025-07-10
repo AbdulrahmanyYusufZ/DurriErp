@@ -66,6 +66,7 @@ namespace BDMM_System
         private void _ReseteDefultValue()
         {
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             _RefreshMeasuringUnit(cmUnit1);
             if (cmUnit1.Items.Count != 0)
             {

@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -55,7 +56,8 @@ namespace BDMM_System
             txtPhone.Text = "";
             txtAddress.Text = "";
             lbName.Text = "تعيين موظف جديد";
-            
+
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             _FillSectionInComoboBox();
 
             cmStartTimaAMorPM.SelectedIndex = 0;

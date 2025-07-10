@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -77,6 +78,7 @@ namespace BDMM_System
             txtBrand.Text = "";
             txtReleaseDate.Text = "";
             txtNote.Text = "";
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
             _FillSectionInComoboBox();
 
             if (Mode == enMode.AddNew)

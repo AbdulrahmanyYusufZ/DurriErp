@@ -46,7 +46,8 @@ namespace BDMM_System
 
         private void _ResetDefaultValue()
         {
-            _FillWareHouseInComboBox();
+            _FillWareHouseInComboBox(); 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void btnAddProduct_Click(object sender, EventArgs e)

@@ -1,4 +1,5 @@
 ﻿using BDMM_Buisness;
+using BDMMSystem;
 using BDMMSystem.Global_Classes;
 using System;
 using System.Collections.Generic;
@@ -53,6 +54,7 @@ namespace BDMM_System
             else
                 _Section = clsSection.Find(_SectionID);
 
+            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
         }
 
         private void _LoadData()
