@@ -102,7 +102,7 @@ namespace BDMM_System
                 else
                 cmSections.SelectedItem = _Expense.Section;
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
     }
 }

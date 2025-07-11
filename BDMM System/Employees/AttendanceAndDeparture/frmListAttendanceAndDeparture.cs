@@ -93,7 +93,7 @@ namespace BDMM_System
 
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.Visible = true;
             lblRecordsCount.Visible = true;
             label2.Visible = true;

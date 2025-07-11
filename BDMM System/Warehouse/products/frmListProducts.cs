@@ -102,7 +102,7 @@ namespace BDMM_System
                 cbPageOrAll.SelectedIndex = 1;
                 txtFilterValue_TextChanged(null, null);
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbPageOrAll.Visible = true;
             lbMessageRecord.Visible = true;
             lblRecordsCount.Visible = true;

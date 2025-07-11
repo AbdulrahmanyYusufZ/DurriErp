@@ -90,7 +90,7 @@ namespace BDMM_System
                 dgvVacationsRecord.Columns[6].Width = 140;
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
             cbPageOrAll.SelectedIndex = 0;
             cbPageOrAll.Visible = true;

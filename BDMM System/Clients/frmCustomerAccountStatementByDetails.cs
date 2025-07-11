@@ -79,7 +79,7 @@ namespace BDMM_System
 
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             dgvProducts.Columns[2].Visible = false;
             dgvProducts.Columns[6].Visible = false;
             dgvProducts.Columns[7].Visible = false;

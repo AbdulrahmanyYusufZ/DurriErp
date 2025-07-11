@@ -63,7 +63,7 @@ namespace BDMM_System
 
 
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

@@ -56,7 +56,7 @@ namespace BDMM_System
             dgvProducts.Columns[5].HeaderText = "في الخدمة";
             dgvProducts.Columns[5].Width = 130;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

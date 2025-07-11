@@ -57,7 +57,7 @@ namespace BDMM_System
         private void frmshowAllMeasuringUnitForProduct_Load(object sender, EventArgs e)
         {
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
         }
 

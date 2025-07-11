@@ -73,7 +73,7 @@ namespace BDMM_System
             }
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             nupMounth.Visible = true;
             nupYear.Visible = true;
             lblRecordsCount.Visible = true;

@@ -45,7 +45,7 @@ namespace BDMM_System
             dgvClients.Columns[3].Width = 195;
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             dgvClients.Columns[0].ReadOnly = true;
             dgvClients.Columns[1].ReadOnly = true;
             dgvClients.Columns[2].ReadOnly = true;

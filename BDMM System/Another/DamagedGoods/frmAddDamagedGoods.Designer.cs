@@ -38,6 +38,11 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.dgvProductList = new System.Windows.Forms.DataGridView();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cmListProducts = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.ToolChooseTheCauseOfDamage = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolChangeMeasuringUnit = new System.Windows.Forms.ToolStripMenuItem();
@@ -55,11 +60,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.btnSave = new FontAwesome.Sharp.IconButton();
             this.btnAddProduct = new FontAwesome.Sharp.IconButton();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProductList)).BeginInit();
             this.cmListProducts.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvFromAnyInvoice)).BeginInit();
@@ -102,7 +102,7 @@
             this.dgvProductList.EnableHeadersVisualStyles = false;
             this.dgvProductList.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(178)))), ((int)(((byte)(55)))));
             this.dgvProductList.Location = new System.Drawing.Point(5, 86);
-            this.dgvProductList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvProductList.Margin = new System.Windows.Forms.Padding(4);
             this.dgvProductList.Name = "dgvProductList";
             this.dgvProductList.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.dgvProductList.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
@@ -130,6 +130,41 @@
             this.dgvProductList.RowsRemoved += new System.Windows.Forms.DataGridViewRowsRemovedEventHandler(this.dgvProductList_RowsRemoved);
             this.dgvProductList.DoubleClick += new System.EventHandler(this.dgvProductList_DoubleClick);
             this.dgvProductList.KeyDown += new System.Windows.Forms.KeyEventHandler(this.dgvProductList_KeyDown);
+            // 
+            // Column1
+            // 
+            this.Column1.HeaderText = "اسم المنتج";
+            this.Column1.MinimumWidth = 6;
+            this.Column1.Name = "Column1";
+            this.Column1.Width = 240;
+            // 
+            // Column2
+            // 
+            this.Column2.HeaderText = "وحدة القياس";
+            this.Column2.MinimumWidth = 6;
+            this.Column2.Name = "Column2";
+            this.Column2.Width = 171;
+            // 
+            // Column3
+            // 
+            this.Column3.HeaderText = "الكمية";
+            this.Column3.MinimumWidth = 6;
+            this.Column3.Name = "Column3";
+            this.Column3.Width = 160;
+            // 
+            // Column4
+            // 
+            this.Column4.HeaderText = "سبب التلف";
+            this.Column4.MinimumWidth = 6;
+            this.Column4.Name = "Column4";
+            this.Column4.Width = 160;
+            // 
+            // Column6
+            // 
+            this.Column6.HeaderText = "ملاحظات";
+            this.Column6.MinimumWidth = 6;
+            this.Column6.Name = "Column6";
+            this.Column6.Width = 280;
             // 
             // cmListProducts
             // 
@@ -183,7 +218,7 @@
             this.cmWareHouse.Font = new System.Drawing.Font("Myanmar Text", 10.25F);
             this.cmWareHouse.FormattingEnabled = true;
             this.cmWareHouse.Location = new System.Drawing.Point(567, 495);
-            this.cmWareHouse.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cmWareHouse.Margin = new System.Windows.Forms.Padding(4);
             this.cmWareHouse.Name = "cmWareHouse";
             this.cmWareHouse.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cmWareHouse.Size = new System.Drawing.Size(373, 38);
@@ -240,7 +275,7 @@
             this.dgvFromAnyInvoice.EnableHeadersVisualStyles = false;
             this.dgvFromAnyInvoice.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(178)))), ((int)(((byte)(55)))));
             this.dgvFromAnyInvoice.Location = new System.Drawing.Point(25, 70);
-            this.dgvFromAnyInvoice.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvFromAnyInvoice.Margin = new System.Windows.Forms.Padding(4);
             this.dgvFromAnyInvoice.Name = "dgvFromAnyInvoice";
             this.dgvFromAnyInvoice.ReadOnly = true;
             this.dgvFromAnyInvoice.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -347,7 +382,7 @@
             this.btnSave.IconSize = 30;
             this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSave.Location = new System.Drawing.Point(441, 495);
-            this.btnSave.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(4);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(117, 41);
             this.btnSave.TabIndex = 4;
@@ -370,7 +405,7 @@
             this.btnAddProduct.IconSize = 25;
             this.btnAddProduct.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnAddProduct.Location = new System.Drawing.Point(980, 46);
-            this.btnAddProduct.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAddProduct.Margin = new System.Windows.Forms.Padding(4);
             this.btnAddProduct.Name = "btnAddProduct";
             this.btnAddProduct.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.btnAddProduct.Size = new System.Drawing.Size(45, 36);
@@ -378,41 +413,6 @@
             this.btnAddProduct.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnAddProduct.UseVisualStyleBackColor = false;
             this.btnAddProduct.Click += new System.EventHandler(this.btnAddProduct_Click);
-            // 
-            // Column1
-            // 
-            this.Column1.HeaderText = "اسم المنتج";
-            this.Column1.MinimumWidth = 6;
-            this.Column1.Name = "Column1";
-            this.Column1.Width = 240;
-            // 
-            // Column2
-            // 
-            this.Column2.HeaderText = "وحدة القياس";
-            this.Column2.MinimumWidth = 6;
-            this.Column2.Name = "Column2";
-            this.Column2.Width = 171;
-            // 
-            // Column3
-            // 
-            this.Column3.HeaderText = "الكمية";
-            this.Column3.MinimumWidth = 6;
-            this.Column3.Name = "Column3";
-            this.Column3.Width = 160;
-            // 
-            // Column4
-            // 
-            this.Column4.HeaderText = "سبب التلف";
-            this.Column4.MinimumWidth = 6;
-            this.Column4.Name = "Column4";
-            this.Column4.Width = 160;
-            // 
-            // Column6
-            // 
-            this.Column6.HeaderText = "ملاحظات";
-            this.Column6.MinimumWidth = 6;
-            this.Column6.Name = "Column6";
-            this.Column6.Width = 280;
             // 
             // frmAddDamagedGoods
             // 
@@ -430,7 +430,7 @@
             this.Controls.Add(this.dgvProductList);
             this.Controls.Add(this.btnAddProduct);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmAddDamagedGoods";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmAddDamagedGoods_Load);

@@ -37,7 +37,7 @@ namespace BDMM_System
             panelDesktop.Controls.Add(childForm);
             panelDesktop.Tag = childForm;
             childForm.BringToFront();
-            childForm.Show(); clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            childForm.Show(); clsFormat.FormStyler.ApplyIconButtonStyles(this);
         }
 
         private void frmMainCars_Load(object sender, EventArgs e)

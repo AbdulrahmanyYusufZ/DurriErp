@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -30,7 +31,7 @@ namespace BDMM_Buisness
             this.Password = "";
             this.IsActive = false;
             this.Permission = 0;
-            EmployeeInfo = new clsEmployee(); 
+            EmployeeInfo = new clsEmployee();
             Mode = enMode.AddNew;
         }
 
@@ -43,7 +44,7 @@ namespace BDMM_Buisness
             this.Password = Password;
             this.IsActive = IsActive;
             this.Permission = Permission;
-            EmployeeInfo =  clsEmployee.Find(EmployeeID);
+            EmployeeInfo = clsEmployee.Find(EmployeeID);
             Mode = enMode.UpDate;
         }
         public bool CheckAccessPerimission(long btnPermission)
@@ -64,15 +65,15 @@ namespace BDMM_Buisness
         }
         private bool _AddNewUser()
         {
-            this.UserID = (short)clsUserDataLayer.AddNewUser(this.EmployeeID, this.UserName, this.Password, this.IsActive, this.Permission);
+            this.UserID = (short)clsUserDataLayer.AddNewUser(this.EmployeeID, this.UserName, SimpleEncryptor.Encrypt(this.Password), this.IsActive, this.Permission);
             return (this.UserID != -1);
         }
 
         private bool _UpDateUser()
         {
-            return clsUserDataLayer.UpDateUser(this.UserID, this.EmployeeID, this.UserName, this.Password, this.IsActive, this.Permission);
+            return clsUserDataLayer.UpDateUser(this.UserID, this.EmployeeID, this.UserName, SimpleEncryptor.Encrypt(this.Password), this.IsActive, this.Permission);
         }
-        
+
         public static bool IsUserExsis(Int16 ID)
         {
             return clsUserDataLayer.IsUserExist(ID);
@@ -87,7 +88,7 @@ namespace BDMM_Buisness
             if (clsUserDataLayer.FindByIDUser(UserName, ref EmployeeID, ref UsrtID, ref Password, ref IsActive, ref Permission)
 )
             {
-                return new clsUser(UsrtID, EmployeeID, UserName, Password, IsActive, Permission)
+                return new clsUser(UsrtID, EmployeeID, UserName, SimpleEncryptor.Decrypt(Password), IsActive, Permission)
 ;
             }
             else
@@ -146,7 +147,7 @@ namespace BDMM_Buisness
         {
             return clsUserDataLayer.GetAllPaymentReminders(PaymentsOrRevenues);
         }
-        public static bool DeletePaymentReminders(int PaymentReminderID )
+        public static bool DeletePaymentReminders(int PaymentReminderID)
         {
             return clsUserDataLayer.DeletePaymentReminders(PaymentReminderID);
         }
@@ -166,17 +167,17 @@ namespace BDMM_Buisness
         {
             bool isSuccessful = clsUserDataLayer.FindHomeScreenData(
 
-     ref   TotalEmployee,
-     ref   TotalSupplier,
-     ref   TotalClient,
-     ref   PaymentReminders,
-     ref   RevenueReminder,
-     ref   TotalSales,
-     ref   TotalOrders,
-     ref   TotalIncomingActiveCheck,
-     ref   TotalIncomingActiveCheckNow,
-     ref   TotalActiveChecksSent,
-     ref   TotalActivechecksSentNow
+     ref TotalEmployee,
+     ref TotalSupplier,
+     ref TotalClient,
+     ref PaymentReminders,
+     ref RevenueReminder,
+     ref TotalSales,
+     ref TotalOrders,
+     ref TotalIncomingActiveCheck,
+     ref TotalIncomingActiveCheckNow,
+     ref TotalActiveChecksSent,
+     ref TotalActivechecksSentNow
             );
             return isSuccessful;
 
@@ -193,9 +194,6 @@ namespace BDMM_Buisness
         {
             return clsUserDataLayer.GetDefaultPathForBackup();
         }
-
-
-
 
         public bool Save()
         {
@@ -222,4 +220,56 @@ namespace BDMM_Buisness
         }
 
     }
+
+
+    public static class SimpleEncryptor
+    {
+ 
+        private static readonly byte[] Key = Encoding.UTF8.GetBytes("My16ByteKey__123"); // غيّرها لمفتاحك
+        private static readonly byte[] IV = Encoding.UTF8.GetBytes("My16ByteIV___456");  // غيّرها أيضًا
+
+        public static string Encrypt(string plainText)
+        {
+            using (Aes aesAlg = Aes.Create())
+            {
+                aesAlg.Key = Key;
+                aesAlg.IV = IV;
+                aesAlg.Mode = CipherMode.CBC;
+                aesAlg.Padding = PaddingMode.PKCS7;
+
+                using (ICryptoTransform encryptor = aesAlg.CreateEncryptor(aesAlg.Key, aesAlg.IV))
+                {
+                    byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
+                    byte[] encrypted = encryptor.TransformFinalBlock(plainBytes, 0, plainBytes.Length);
+                    string base64 = Convert.ToBase64String(encrypted);
+
+                    // قلل الطول إذا أردت <= 40، مثلاً اختصر Base64 أو استخدم Base32 أو Hex
+                    return base64.Length > 40 ? base64.Substring(0, 40) : base64;
+                }
+            }
+        }
+
+        public static string Decrypt(string cipherText)
+        {
+            using (Aes aesAlg = Aes.Create())
+            {
+                aesAlg.Key = Key;
+                aesAlg.IV = IV;
+                aesAlg.Mode = CipherMode.CBC;
+                aesAlg.Padding = PaddingMode.PKCS7;
+
+                using (ICryptoTransform decryptor = aesAlg.CreateDecryptor(aesAlg.Key, aesAlg.IV))
+                {
+                    // تأكد أن النص لم يُقصّ إذا كنت تعمل بـ Substring
+                    byte[] cipherBytes = Convert.FromBase64String(cipherText);
+                    byte[] decrypted = decryptor.TransformFinalBlock(cipherBytes, 0, cipherBytes.Length);
+                    return Encoding.UTF8.GetString(decrypted);
+                }
+            }
+        }
+
+    }
+
 }
+
+     

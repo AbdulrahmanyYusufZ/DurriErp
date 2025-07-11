@@ -47,7 +47,7 @@ namespace BDMM_System
                 _ClientType = clsClientType.Find(_ClientTypeID);
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
         }
 

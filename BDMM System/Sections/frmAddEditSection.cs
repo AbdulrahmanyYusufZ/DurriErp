@@ -54,7 +54,7 @@ namespace BDMM_System
             else
                 _Section = clsSection.Find(_SectionID);
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private void _LoadData()

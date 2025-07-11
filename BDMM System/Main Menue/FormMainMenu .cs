@@ -112,7 +112,7 @@ namespace BDMM_System
             childForm.BringToFront();
             childForm.Show();
             lblTitleChildForm.Text = NameForm;
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
         }
       

@@ -39,7 +39,7 @@ namespace BDMM_System
             panelDesktop.Tag = childForm;
             childForm.BringToFront();
             childForm.Show();
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyIconButtonStyles(this);
         }
 
 

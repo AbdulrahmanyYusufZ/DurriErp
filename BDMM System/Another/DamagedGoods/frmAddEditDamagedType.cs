@@ -41,7 +41,7 @@ namespace BDMM_System
         {
             txtName.Text = OldDamageTypeName;
             label1.Text = "تعديل سبب اهلاك";
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
         private void frmAddEditDamagedType_Load(object sender, EventArgs e)
         { 

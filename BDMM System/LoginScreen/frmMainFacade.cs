@@ -22,7 +22,7 @@ namespace BDMM_System
 
         private async Task _LoadData()
         {
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
             string  TotalEmployee = "";
             string  TotalSupplier = "";
@@ -72,7 +72,8 @@ namespace BDMM_System
 
         private void frmMainFacade_Load(object sender, EventArgs e)
         {
-            Task Task1 = _LoadData(); this.AutoScaleMode = AutoScaleMode.None;
+            Task Task1 = _LoadData(); clsFormat.FormStyler.ApplyStandardStyle(this);
+
         }
 
    

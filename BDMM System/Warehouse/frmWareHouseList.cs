@@ -51,7 +51,7 @@ namespace BDMM_System
                 dgvWareHouse.Columns[5].HeaderText = "قيمة المخزن";
                 dgvWareHouse.Columns[5].Width = 240;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private void ToolcmDeleteWareHouse_Click(object sender, EventArgs e)

@@ -72,7 +72,7 @@ namespace BDMM_System
                 dgvProducts.Columns[5].Width = 165;
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
         }
 

@@ -1,4 +1,5 @@
-﻿using FontAwesome.Sharp;
+﻿using BDMMSystem;
+using FontAwesome.Sharp;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -37,6 +38,7 @@ namespace BDMM_System
             panelDesktop.Tag = childForm;
             childForm.BringToFront();
             childForm.Show();
+            clsFormat.FormStyler.ApplyIconButtonStyles(this);
         }
 
         private void frmMainSettings_Load(object sender, EventArgs e)

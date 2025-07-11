@@ -66,7 +66,7 @@ namespace BDMM_System
             
             cbPageOrAll.SelectedIndex = 0;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.Visible = true;
             cbPageOrAll.Visible = true;
             btnPrevious.Visible = true;

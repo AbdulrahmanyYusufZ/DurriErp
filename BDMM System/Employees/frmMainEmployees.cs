@@ -45,7 +45,7 @@ namespace BDMM_System
             panelDesktop.Tag = childForm;
             childForm.BringToFront();
             childForm.Show();
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyIconButtonStyles(this);
         }
 
         private void btnListEmployee_Click(object sender, EventArgs e)

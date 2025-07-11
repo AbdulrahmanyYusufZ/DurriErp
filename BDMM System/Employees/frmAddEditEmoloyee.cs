@@ -57,7 +57,7 @@ namespace BDMM_System
             txtAddress.Text = "";
             lbName.Text = "تعيين موظف جديد";
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             _FillSectionInComoboBox();
 
             cmStartTimaAMorPM.SelectedIndex = 0;

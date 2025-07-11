@@ -86,7 +86,7 @@ namespace BDMM_System
             dgvVacationsRecord.Columns[8].Visible = false;
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             dgvVacationsRecord.Visible = true;
             
             cbPageOrAll.SelectedIndex = 0;

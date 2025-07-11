@@ -291,7 +291,7 @@ namespace BDMM_System
         private void frmImportFromExcel_Load(object sender, EventArgs e)
         {
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         // End Client

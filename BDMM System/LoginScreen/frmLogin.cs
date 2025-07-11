@@ -24,7 +24,7 @@ namespace BDMM_System
         public frmLogin()
         {
             InitializeComponent();
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         } 
         private void btnClose_Click(object sender, EventArgs e)
         {

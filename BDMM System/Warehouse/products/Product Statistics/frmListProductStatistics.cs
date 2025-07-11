@@ -86,7 +86,7 @@ namespace BDMM_System
                 dgvProducts.Columns[14].Width = 85;
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true; 
 

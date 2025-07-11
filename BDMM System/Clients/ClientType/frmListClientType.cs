@@ -46,7 +46,7 @@ namespace BDMM_System
             dgvClientType.Columns[3].HeaderText = "عدد مرات الشراء";
             dgvClientType.Columns[3].Width = 130;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

@@ -94,11 +94,11 @@ namespace BDMM_System
 
                 dgvClients.Columns[6].HeaderText = "تصنيف العميل";
                 dgvClients.Columns[6].Width = 133;
-                clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+                clsFormat.FormStyler.ApplyStandardStyle(this);
             }
              
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.Visible = true;
             cbPageOrAll.Visible = true;
             btnPrevious.Visible = true;

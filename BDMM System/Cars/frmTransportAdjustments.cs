@@ -78,7 +78,7 @@ namespace BDMM_System
 
             cbFilterBy.Visible = true;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
         }
 

@@ -57,7 +57,7 @@ namespace BDMM_System
             dgvProducts.Columns[5].HeaderText = "تصنيف المورد";
             dgvProducts.Columns[5].Width = 150;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

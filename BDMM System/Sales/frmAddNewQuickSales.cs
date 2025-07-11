@@ -556,7 +556,7 @@ namespace BDMM_System
             {
                 Task task2= _LoadData();
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private bool _ValaditonBaseInformationForTab1()

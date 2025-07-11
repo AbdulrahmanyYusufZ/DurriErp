@@ -148,7 +148,7 @@ namespace BDMM_System
 
                 dgvProductList.ReadOnly = true;
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.Visible = true;
         }
 

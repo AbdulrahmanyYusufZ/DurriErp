@@ -56,7 +56,7 @@ namespace BDMM_System
             dgvProducts.Columns[5].HeaderText = "تصنيف العميل";
             dgvProducts.Columns[5].Width = 160;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

@@ -183,7 +183,7 @@ namespace BDMM_System
                     dgvActivedChecks.Columns[6].Width = 195;
 
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbPageOrAll.SelectedIndex = 0;
         }
 

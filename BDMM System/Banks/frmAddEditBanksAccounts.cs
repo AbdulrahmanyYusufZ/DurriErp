@@ -38,7 +38,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbSection.SelectedIndex = 0;
             txtAccountNumber.Text = "";
             txtIBAN.Text = "";

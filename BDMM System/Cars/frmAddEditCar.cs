@@ -78,7 +78,7 @@ namespace BDMM_System
             txtBrand.Text = "";
             txtReleaseDate.Text = "";
             txtNote.Text = "";
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             _FillSectionInComoboBox();
 
             if (Mode == enMode.AddNew)

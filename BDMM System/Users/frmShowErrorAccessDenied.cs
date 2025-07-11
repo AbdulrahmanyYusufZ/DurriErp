@@ -16,7 +16,7 @@ namespace BDMM_System
         public frmShowErrorAccessDenied()
         {
             InitializeComponent();
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
       

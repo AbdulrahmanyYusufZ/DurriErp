@@ -475,7 +475,7 @@ namespace BDMM_System
         private void _ResetDefualtValues()
         {
             //    lbNameBank.Text = "";
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtNoteCheak.Text = "";
             lbUserName.Text = clsGlobal.CurrentUser.EmployeeInfo.PersonInfo.Name;

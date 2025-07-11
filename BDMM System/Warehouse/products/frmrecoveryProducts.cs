@@ -76,7 +76,7 @@ namespace BDMM_System
             dgvProducts.Columns[4].HeaderText = "اختيار";
             dgvProducts.Columns[4].Width = 145;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             dgvProducts.Columns[0].ReadOnly = true;
             dgvProducts.Columns[1].ReadOnly = true;
             dgvProducts.Columns[2].ReadOnly = true;

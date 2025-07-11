@@ -46,7 +46,7 @@ namespace BDMM_System
         private void ActivationForm_Load(object sender, EventArgs e)
         {
             txtMacAddress.Text = clsTrialManager.GetMacAddress();
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private void btnCopy_Click(object sender, EventArgs e)

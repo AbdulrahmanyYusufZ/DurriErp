@@ -32,7 +32,7 @@ namespace BDMM_System
         private short? _FromSupplierID = null;
         private void _ResetDefualtValues()
         {
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtFromBankCheck.Text = "";
             txtNoteCheak.Text = "";

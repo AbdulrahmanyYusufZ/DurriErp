@@ -37,7 +37,7 @@ namespace BDMM_System
 
             dgvBanks.Columns[1].HeaderText = "الاسم";
             dgvBanks.Columns[1].Width = 270;
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private void btnSelect_Click(object sender, EventArgs e)

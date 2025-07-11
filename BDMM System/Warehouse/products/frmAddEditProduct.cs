@@ -66,7 +66,7 @@ namespace BDMM_System
         private void _ReseteDefultValue()
         {
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             _RefreshMeasuringUnit(cmUnit1);
             if (cmUnit1.Items.Count != 0)
             {
@@ -311,7 +311,7 @@ namespace BDMM_System
 
             if (Mode == enMode.Update)
                 _LoadData();
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
         private bool _ValadationUnits()
         {

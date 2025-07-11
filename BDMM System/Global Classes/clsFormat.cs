@@ -168,7 +168,7 @@ namespace BDMMSystem
 
         public static DateTime ConvertToDate(short year, byte month, byte day)
         {
- 
+
             // Create a DateTime object
             DateTime date = new DateTime(year, month, day);
 
@@ -252,14 +252,23 @@ namespace BDMMSystem
             }
         }
 
-        public static class DataGridViewHelper
+
+
+        public static class FormStyler
         {
+  
+
             public static void ApplyStandardStyle(Form form)
             {
-                // ديناميكي - يتكيف مع DPI أو حجم الخط من إعدادات الجهاز
                 form.AutoScaleMode = AutoScaleMode.Font;
 
                 ApplyStyleToControls(form);
+            }
+            public static void ApplyIconButtonStyles(Form form)
+            {
+                form.AutoScaleMode = AutoScaleMode.Font;
+
+                ApplyIconButtonStylesInClass(form);
             }
 
             private static void ApplyStyleToControls(Control parent)
@@ -268,41 +277,66 @@ namespace BDMMSystem
                 {
                     if (ctrl is DataGridView dgv)
                     {
-                        // يمكن ترك الخط كما هو إذا أردت ديناميكية تامة
-                         dgv.DefaultCellStyle.Font = new Font("Tahoma", 10); // (اختياري - يمكن إزالته)
-
+                        dgv.DefaultCellStyle.Font = new Font("Tahoma", 10);
                         dgv.RowTemplate.Height = 28;
                         dgv.Height = 455;
 
-                        // التحقق من الأعمدة المجمدة
                         bool hasFrozenColumns = dgv.Columns.Cast<DataGridViewColumn>().Any(c => c.Frozen);
-
                         if (!hasFrozenColumns)
                         {
                             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                         }
 
-                        // تعيين Fill فقط للأعمدة غير المجمدة
                         foreach (DataGridViewColumn col in dgv.Columns)
                         {
                             if (!col.Frozen)
                                 col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
                         }
                     }
+                    else if (ctrl is TextBox txt)
+                    {
+                        txt.BorderStyle = BorderStyle.Fixed3D;
+                        txt.Multiline = false;
+                    }
 
-                    // ✅ لا نضبط الخط لباقي العناصر للحفاظ على الديناميكية
-                    // ❌ تم حذف كل تعيين Font لبقية العناصر
-
-                    // معالجة العناصر الفرعية
                     if (ctrl.HasChildren)
                         ApplyStyleToControls(ctrl);
                 }
             }
+
+            private static void ApplyIconButtonStylesInClass(Control parent)
+            {
+                foreach (Control ctrl in parent.Controls)
+                {
+                    if (ctrl is FontAwesome.Sharp.IconButton iconBtn)
+                    {
+                        iconBtn.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+                        iconBtn.IconSize = 42;
+                        iconBtn.ImageAlign = ContentAlignment.MiddleLeft;
+                        iconBtn.TextAlign = ContentAlignment.MiddleRight;
+                        iconBtn.TextImageRelation = TextImageRelation.Overlay;
+                        iconBtn.Padding = new Padding(0);
+                        iconBtn.UseCompatibleTextRendering = false;
+                        iconBtn.AutoSize = false; 
+                    }
+                     
+                    if (ctrl.HasChildren && ctrl != parent)
+                        ApplyIconButtonStylesInClass(ctrl);
+                }
+            }
+
+
+
         }
-
-
-
-
-
     }
 }
+
+
+
+
+
+
+
+     
+
+ 

@@ -60,7 +60,7 @@ namespace BDMM_System
             dgvBanks.Columns[4].Width = 300;
             dgvBanks.Columns[4].Visible = false;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private void ToolcmCustomerAccountStatement_Click(object sender, EventArgs e)

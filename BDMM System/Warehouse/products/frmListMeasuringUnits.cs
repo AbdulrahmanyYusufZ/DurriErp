@@ -66,7 +66,7 @@ namespace BDMM_System
             dgvUnits.Columns[0].HeaderText = "وحدة القياس";
             dgvUnits.Columns[0].Width = 260;
              
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this); 
+            clsFormat.FormStyler.ApplyStandardStyle(this); 
             _ResetDefualtValues();
         }
 

@@ -23,7 +23,7 @@ namespace BDMM_System
         private async Task _LoadData()
         {
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             byte? month = null;
             short year = (short)nupYear.Value;
 

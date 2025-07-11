@@ -22,7 +22,7 @@ namespace BDMM_System
         }
         private void _ResetDefualtValues()
         {
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
              cbSellType.SelectedIndex = 0;
             dtNextPaymentDate.MinDate = DateTime.Now;

@@ -57,7 +57,7 @@ namespace BDMM_System
             lbName.Text = "اضافة عميل جديد";
             txtAddress.Text = "";
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
 
             _FillClientTypesInComoboBox();

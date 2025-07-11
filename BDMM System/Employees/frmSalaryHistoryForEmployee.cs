@@ -102,7 +102,7 @@ namespace BDMM_System
             {
                 Task task1 = _GetAllSalaryHistoryBankTransferForEmployeeByIDByPage();
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
     }
 }

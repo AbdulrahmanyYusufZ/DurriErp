@@ -211,7 +211,7 @@ namespace BDMM_System
         private void frmrecoveryBanksAccountant_Load(object sender, EventArgs e)
         {
             _RefreshPersonalBankAccounts();
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private void toolStripMenuItem2_Click(object sender, EventArgs e)

@@ -62,7 +62,7 @@ namespace BDMM_System
             dgvExpenses.Columns[5].Width = 260;
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
         }
 

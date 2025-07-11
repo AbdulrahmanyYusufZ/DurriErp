@@ -76,7 +76,7 @@ namespace BDMM_System
             dgvCars.Columns[5].Width = 280;
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.Visible = true;
 
 

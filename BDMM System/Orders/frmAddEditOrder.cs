@@ -131,7 +131,7 @@ namespace BDMM_System
         }
         private async Task _ResetDefaultValue()
         {
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             txtName.Text = "";
             _FillSupplierInComboBox();
             _FillWareHouseInComboBox();

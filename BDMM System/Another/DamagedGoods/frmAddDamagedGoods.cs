@@ -41,13 +41,13 @@ namespace BDMM_System
                 cmWareHouse.SelectedIndex = 0;
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private void _ResetDefaultValue()
         {
             _FillWareHouseInComboBox(); 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private void btnAddProduct_Click(object sender, EventArgs e)

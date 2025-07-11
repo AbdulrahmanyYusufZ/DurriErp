@@ -70,7 +70,7 @@ namespace BDMM_System
             txtPageNumber.Text = _PageNumber.ToString();
 
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbFilterBy.Visible = true;
             cbPageOrAll.Visible = true;
             lbRecord.Visible = true;

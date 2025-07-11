@@ -126,7 +126,7 @@ namespace BDMM_System
             {
                 Task task1 = _LoadSaleInvoice();
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         public decimal CalculateColumnSum(DataGridView dgv, int columnIndex)

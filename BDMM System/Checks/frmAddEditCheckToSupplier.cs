@@ -138,7 +138,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             lbNameBank.Text = "";
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtFromBankCheck.Text = "";

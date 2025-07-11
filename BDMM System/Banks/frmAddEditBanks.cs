@@ -82,7 +82,7 @@ namespace BDMM_System
                 txtName.Text = _BankName; 
                 Task Task2 = _RefreshBanks();
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private bool _Valadition()

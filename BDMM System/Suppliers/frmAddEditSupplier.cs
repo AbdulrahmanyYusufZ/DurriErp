@@ -48,7 +48,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             txtName.Text = "";
             txtPhone.Text = "";
             lbName.Text = "اضافة مورد جديد";

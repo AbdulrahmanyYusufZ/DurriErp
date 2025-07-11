@@ -63,7 +63,7 @@ namespace BDMM_System
             dgvPriceOfProduuct.Columns[4].HeaderText = "(التاريخ) الى ";
             dgvPriceOfProduuct.Columns[4].Width = 180;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbPageOrAll.SelectedIndex = 0;
         }
 

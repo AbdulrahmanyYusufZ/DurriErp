@@ -54,7 +54,7 @@ namespace BDMM_System
                 dgvPosition.Columns[6].HeaderText = "عدد الموظفين";
                 dgvPosition.Columns[6].Width = 160;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
         }
 

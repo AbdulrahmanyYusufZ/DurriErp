@@ -80,7 +80,7 @@ namespace BDMM_System
 
             txtFilterValue.Visible = true;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
             dgvExpenses.Columns[0].ReadOnly = true; dgvExpenses.Columns[1].ReadOnly = true; dgvExpenses.Columns[2].ReadOnly = true; dgvExpenses.Columns[3].ReadOnly = true;
             if (!_ShowMultySelected)

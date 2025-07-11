@@ -61,7 +61,7 @@ namespace BDMM_System
                 dgvEmployee.Columns[7].HeaderText = "ملاحظات";
                 dgvEmployee.Columns[7].Width = 270;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
 
             cbFilterBy.Visible = true;
         }

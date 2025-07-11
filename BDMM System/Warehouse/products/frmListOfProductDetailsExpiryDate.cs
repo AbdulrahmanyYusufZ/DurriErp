@@ -195,7 +195,7 @@ namespace BDMM_System
             {
                 FillThePreviousGoods();
             }
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
         }
 
         private void txtAmount_KeyPress(object sender, KeyPressEventArgs e)

@@ -77,7 +77,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             _FillSectionInComoboBox();
 
             lbName.Text = "تحديد موعد الاجازة";

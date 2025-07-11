@@ -84,7 +84,7 @@ namespace BDMM_System
             dgvItems.Columns[2].HeaderText = "القسم";
             dgvItems.Columns[2].Width = 150;
 
-            clsFormat.DataGridViewHelper.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this);
             cbPageOrAll.SelectedIndex = 0;
         }
 
