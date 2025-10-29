@@ -242,7 +242,34 @@ namespace BDMM_DataAccess
             }
             return UserName;
         }
+        public static string GetDefaultLanguage()
+        {
+            string UserName = "";
 
+            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand("SP_GetDefaultLanguage", Connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure; 
+
+                    SqlParameter bankNameParam = new SqlParameter("@Value", SqlDbType.NVarChar, 150);
+                    bankNameParam.Direction = ParameterDirection.Output;
+                    command.Parameters.Add(bankNameParam);
+
+                    try
+                    {
+                        Connection.Open();
+                        command.ExecuteNonQuery();
+                        UserName = bankNameParam.Value.ToString();
+                    }
+                    catch (Exception ex)
+                    {
+
+                    }
+                }
+            }
+            return UserName;
+        }
 
 
 

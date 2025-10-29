@@ -332,5 +332,10 @@ namespace BDMM_System
             frmSupplierAccountStatementByDetails frm = new frmSupplierAccountStatementByDetails((Int16)dgvSupplier.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
         }
+
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

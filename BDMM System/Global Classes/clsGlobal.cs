@@ -3,9 +3,11 @@ using BDMM_System;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -14,7 +16,16 @@ namespace BDMMSystem
     internal static class clsGlobal
     {
           public static clsUser CurrentUser;
+        public enum enDefaultLanguage
+        {
+            Arabic = 1,English = 2
+        }
 
+
+        public static enDefaultLanguage CurrentLanguage = enDefaultLanguage.Arabic;
+
+        public static string  DefaultLanguage ;
+        
         public static bool RememberUsernameAndPassword(string Username, string Password)
         {
             try
@@ -151,5 +162,10 @@ namespace BDMMSystem
                 return true;
             }
         }
-    }
+
+ 
+
+
+
+}
 }

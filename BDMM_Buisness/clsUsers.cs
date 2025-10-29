@@ -80,7 +80,7 @@ namespace BDMM_Buisness
         }
         public static clsUser Find(string UserName)
         {
-            Int16 EmployeeID = 0;
+            Int16 EmployeeID = -1;
             short UsrtID = -1;
             string Password = "";
             Boolean IsActive = false;
@@ -186,15 +186,15 @@ namespace BDMM_Buisness
         {
             return clsUserDataLayer.BackupDatabase(backupPath);
         }
-        public static bool RestoreDatabase(string databaseName, string backupFilePath)
+        public static bool RestoreDatabase(string databaseName, string backupFilePath, ref string Error )
         {
-            return clsUserDataLayer.RestoreDatabase(databaseName, backupFilePath);
+            return clsUserDataLayer.RestoreDatabase(databaseName, backupFilePath, ref Error);
         }
         public static string GetDefaultPathForBackup()
         {
             return clsUserDataLayer.GetDefaultPathForBackup();
         }
-
+  
         public bool Save()
         {
 

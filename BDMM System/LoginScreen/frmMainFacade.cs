@@ -1,4 +1,4 @@
-﻿using BDMM_Buisness;
+﻿using BDMM_Buisness; 
 using BDMMSystem;
 using System;
 using System.Collections.Generic;
@@ -10,17 +10,18 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Media;
+using static BDMMSystem.clsGlobal;
 
 namespace BDMM_System
 {
-    public partial class frmMainFacade : Form
+    public partial class frmMainFacade :  Form
     {
         public frmMainFacade()
         {
             InitializeComponent();
         }
 
-        private async Task _LoadData()
+        private void   _LoadData()
         {
             clsFormat.FormStyler.ApplyStandardStyle(this);
 
@@ -72,7 +73,7 @@ namespace BDMM_System
 
         private void frmMainFacade_Load(object sender, EventArgs e)
         {
-            Task Task1 = _LoadData(); clsFormat.FormStyler.ApplyStandardStyle(this);
+             _LoadData(); clsFormat.FormStyler.ApplyStandardStyle(this);
 
         }
 

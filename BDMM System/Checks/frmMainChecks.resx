@@ -117,4 +117,286 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnListCheckActive.Size" type="System.Drawing.Size, System.Drawing">
+    <value>201, 60</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>1459, 782</value>
+  </data>
+  <data name="btnListCheckActive.Location" type="System.Drawing.Point, System.Drawing">
+    <value>928, 4</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="btnListCheckActive.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="&gt;&gt;panelDesktop.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnListCancledCheck.Location" type="System.Drawing.Point, System.Drawing">
+    <value>640, 4</value>
+  </data>
+  <data name="$this.AutoSizeMode" type="System.Windows.Forms.AutoSizeMode, System.Windows.Forms">
+    <value>GrowAndShrink</value>
+  </data>
+  <data name="btnAddNewCheckToClient.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="btnListCompletedCheck.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnReceiveAcheck.Location" type="System.Drawing.Point, System.Drawing">
+    <value>64, 4</value>
+  </data>
+  <data name="&gt;&gt;btnAddNewCheckToClient.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="btnListCancledCheck.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="&gt;&gt;btnListCancledCheck.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btnListCancledCheck.Name" xml:space="preserve">
+    <value>btnListCancledCheck</value>
+  </data>
+  <data name="btnAddNewCheckToClient.Size" type="System.Drawing.Size, System.Drawing">
+    <value>201, 60</value>
+  </data>
+  <data name="btnListCheckActive.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="&gt;&gt;btnListCancledCheck.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="panelDesktop.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="btnListCheckActive.Text" xml:space="preserve">
+    <value>الشيكات السارية</value>
+  </data>
+  <data name="btnListCompletedCheck.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnReceiveAcheck.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnReceiveAcheck.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="&gt;&gt;btnListCompletedCheck.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="btnListCompletedCheck.Text" xml:space="preserve">
+    <value>     الشيكات المصروفة</value>
+  </data>
+  <data name="btnListCancledCheck.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 17pt, style=Bold</value>
+  </data>
+  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnListCancledCheck.Text" xml:space="preserve">
+    <value>     الشيكات الملغاه</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="btnListCompletedCheck.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="btnListCancledCheck.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="btnListCheckActive.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 17pt, style=Bold</value>
+  </data>
+  <data name="panelDesktop.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="btnListCheckActive.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnListCancledCheck.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnAddNewCheckToClient.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnListCompletedCheck.Size" type="System.Drawing.Size, System.Drawing">
+    <value>201, 60</value>
+  </data>
+  <data name="btnListCompletedCheck.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnAddNewCheckToClient.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnReceiveAcheck.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>frmMainChecks</value>
+  </data>
+  <data name="&gt;&gt;btnAddNewCheckToClient.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="btnReceiveAcheck.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 18pt, style=Bold</value>
+  </data>
+  <data name="&gt;&gt;btnAddNewCheckToClient.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;btnListCompletedCheck.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="btnAddNewCheckToClient.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 18pt, style=Bold</value>
+  </data>
+  <data name="&gt;&gt;btnReceiveAcheck.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="btnListCompletedCheck.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="&gt;&gt;btnReceiveAcheck.Name" xml:space="preserve">
+    <value>btnReceiveAcheck</value>
+  </data>
+  <data name="&gt;&gt;btnAddNewCheckToClient.Name" xml:space="preserve">
+    <value>btnAddNewCheckToClient</value>
+  </data>
+  <data name="&gt;&gt;panelDesktop.Name" xml:space="preserve">
+    <value>panelDesktop</value>
+  </data>
+  <data name="&gt;&gt;btnListCompletedCheck.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="panelDesktop.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnReceiveAcheck.Text" xml:space="preserve">
+    <value>استلام شيك</value>
+  </data>
+  <data name="btnAddNewCheckToClient.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="btnListCompletedCheck.Location" type="System.Drawing.Point, System.Drawing">
+    <value>352, 4</value>
+  </data>
+  <data name="btnListCancledCheck.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnReceiveAcheck.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="btnListCancledCheck.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnListCheckActive.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterScreen</value>
+  </data>
+  <data name="&gt;&gt;btnReceiveAcheck.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btnListCompletedCheck.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 15pt, style=Bold</value>
+  </data>
+  <data name="&gt;&gt;btnListCheckActive.Name" xml:space="preserve">
+    <value>btnListCheckActive</value>
+  </data>
+  <data name="btnListCancledCheck.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnListCompletedCheck.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="btnReceiveAcheck.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnListCancledCheck.Size" type="System.Drawing.Size, System.Drawing">
+    <value>201, 60</value>
+  </data>
+  <data name="btnReceiveAcheck.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="btnAddNewCheckToClient.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="panelDesktop.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1459, 673</value>
+  </data>
+  <data name="&gt;&gt;btnListCheckActive.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="btnListCheckActive.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="&gt;&gt;btnListCancledCheck.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="btnAddNewCheckToClient.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnReceiveAcheck.Size" type="System.Drawing.Size, System.Drawing">
+    <value>201, 60</value>
+  </data>
+  <data name="&gt;&gt;panelDesktop.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="btnListCheckActive.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnAddNewCheckToClient.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1216, 4</value>
+  </data>
+  <data name="panelDesktop.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 100</value>
+  </data>
+  <data name="btnListCompletedCheck.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="btnAddNewCheckToClient.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="btnListCancledCheck.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>8, 16</value>
+  </data>
+  <data name="btnReceiveAcheck.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;panelDesktop.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;btnListCheckActive.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="btnAddNewCheckToClient.Text" xml:space="preserve">
+    <value>اصدار شيك</value>
+  </data>
+  <data name="&gt;&gt;btnReceiveAcheck.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="btnListCheckActive.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="&gt;&gt;btnListCompletedCheck.Name" xml:space="preserve">
+    <value>btnListCompletedCheck</value>
+  </data>
+  <data name="&gt;&gt;btnListCheckActive.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>en-US</value>
+  </metadata>
 </root>

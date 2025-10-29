@@ -356,7 +356,7 @@ namespace BDMM_System
 
         private void frmAddEditOrder_Load(object sender, EventArgs e)
         {
-
+                        
             Task task1 = _FormatDate();
 
             Task task2 = _ResetDefaultValue();

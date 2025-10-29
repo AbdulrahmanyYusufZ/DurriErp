@@ -8,6 +8,8 @@ using System.Threading.Tasks;
 using System.Net;
 using System.Xml.Linq;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+using System.IO;
+using System.Windows.Forms;
 
 namespace BDMM_DataAccess
 {
@@ -131,8 +133,7 @@ namespace BDMM_DataAccess
         }
 
         public static bool FindByIDUser(string UserName, ref Int16 EmployeeID, ref Int16 UserID, ref string Password, ref Boolean IsActive, ref long Permission)
-        {
-            bool isFound = false;
+        { 
 
             using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
@@ -168,16 +169,15 @@ namespace BDMM_DataAccess
                         IsActive = IsActiveParam.Value != DBNull.Value ? Convert.ToBoolean(IsActiveParam.Value) : false;
                         Permission = PermissionParam.Value != DBNull.Value ? Convert.ToInt64(PermissionParam.Value) : 0L;
 
-
-                        isFound = true;
+                         
                     }
                     catch (Exception ex)
                     {
-                        isFound = false;
+                       return false;
                     }
                 }
             }
-            return isFound;
+            return UserID >= 1;
         }
 
 
@@ -626,63 +626,112 @@ namespace BDMM_DataAccess
                     return false;
                 }
             }
-        }
-        public static bool RestoreDatabase(string databaseName, string backupFilePath)
+        } 
+        private static bool TestMasterConnection(string connectionString, out string errorMessage)
         {
-            string connStringDev = $"Server=.;Database=master;User Id=sa;Password=sa123456;";
-            string connStringExpress = $"Server=.\\SQLEXPRESS;Database=master;User Id=sa;Password=sa123456;";
-
-            string[] connectionStrings = new string[] { connStringDev, connStringExpress };
-
-            foreach (var connStr in connectionStrings)
+            try
             {
-                try
+                using (var conn = new SqlConnection(connectionString))
                 {
-                    using (SqlConnection conn = new SqlConnection(connStr))
-                    {
-                        conn.Open();
-
-                        // التحقق من وجود قاعدة البيانات مسبقًا
-                        string checkDbQuery = $"SELECT COUNT(*) FROM sys.databases WHERE name = '{databaseName}'";
-                        using (SqlCommand checkDbCmd = new SqlCommand(checkDbQuery, conn))
-                        {
-                            int dbExists = (int)checkDbCmd.ExecuteScalar();
-
-                            if (dbExists > 0)
-                            {
-                      //          Console.WriteLine($"ℹ️ قاعدة البيانات '{databaseName}' موجودة بالفعل.");
-                                return true; // لا حاجة للاستعادة
-                            }
-                        }
-
-                        // تنفيذ الاستعادة
-                        string restoreSql = $@"
-                        USE master;
-                        RESTORE DATABASE [{databaseName}]
-                        FROM DISK = N'{backupFilePath}'
-                        WITH REPLACE, RECOVERY;
-                    ";
-
-                        using (SqlCommand restoreCmd = new SqlCommand(restoreSql, conn))
-                        {
-                            restoreCmd.ExecuteNonQuery();
-                        }
-
-                        Console.WriteLine($"✅ تم استعادة قاعدة البيانات '{databaseName}' بنجاح.");
-                        return true;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    //     Console.WriteLine($"⚠️ فشل الاتصال أو الاستعادة باستخدام: {connStr}");
-                    //       Console.WriteLine($"الخطأ: {ex.Message}");
-                    // ننتقل للتجربة التالية
+                    conn.Open();
+                    errorMessage = null;
+                    return true;
                 }
             }
-
-            //  Console.WriteLine("❌ فشل في الاتصال بأي مثيل لـ SQL Server أو تنفيذ الاستعادة.");
-            return false;
+            catch (Exception ex)
+            {
+                errorMessage = ex.Message;
+                return false;
+            }
         }
+
+
+
+
+        public static bool RestoreDatabase(string databaseName, string backupFilePath, ref string Error)
+        {
+            string connStr = clsDataAccessSettings.MasterConnectionString; 
+            if (string.IsNullOrEmpty(connStr))
+            {
+                Error = "تعذر الاتصال بـ SQL Server.";
+                return false;
+            }
+
+            if (!File.Exists(backupFilePath))
+            {
+                Error = $"📁 النسخة الاحتياطية غير موجودة: {backupFilePath}";
+                return false;
+            }
+
+            try
+            {
+                string logicalNameData = "";
+                string logicalNameLog = "";
+
+                // ⚙️ تحديد مسار آمن لحفظ ملفات قاعدة البيانات
+                string targetFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "MyApp", "Data");
+                Directory.CreateDirectory(targetFolder); // ينشئ المجلد إذا لم يكن موجودًا
+
+                using (SqlConnection conn = new SqlConnection(connStr))
+                {
+                    conn.Open();
+
+                    // 🧠 استخراج أسماء الملفات المنطقية من النسخة الاحتياطية
+                    string fileListQuery = $"RESTORE FILELISTONLY FROM DISK = N'{backupFilePath}'";
+                    using (SqlCommand cmd = new SqlCommand(fileListQuery, conn))
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string type = reader["Type"].ToString();
+                            string logical = reader["LogicalName"].ToString();
+
+                            if (type == "D")
+                                logicalNameData = logical;
+                            else if (type == "L")
+                                logicalNameLog = logical;
+                        }
+                    }
+
+                    if (string.IsNullOrEmpty(logicalNameData) || string.IsNullOrEmpty(logicalNameLog))
+                    {
+                        Error = "❌ لم يتم العثور على أسماء الملفات المنطقية داخل النسخة الاحتياطية.";
+                        return false;
+                    }
+
+                    // 🗂️ تحديد المسارات الجديدة لملفات القاعدة
+                    string dataFilePath = Path.Combine(targetFolder, $"{databaseName}.mdf");
+                    string logFilePath = Path.Combine(targetFolder, $"{databaseName}_log.ldf");
+
+                    // 🔄 تنفيذ الاستعادة
+                    string restoreQuery = $@"
+RESTORE DATABASE [{databaseName}]
+FROM DISK = N'{backupFilePath}'
+WITH REPLACE,
+     MOVE N'{logicalNameData}' TO N'{dataFilePath}',
+     MOVE N'{logicalNameLog}' TO N'{logFilePath}',
+     RECOVERY;";
+
+                    using (SqlCommand restoreCmd = new SqlCommand(restoreQuery, conn))
+                    {
+                        restoreCmd.ExecuteNonQuery();
+                    }
+
+                    Error = $"✅ تم استعادة قاعدة البيانات '{databaseName}' بنجاح في المسار:\n{targetFolder}";
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                Error = $"❌ خطأ أثناء الاستعادة:\n{ex.Message}";
+                return false;
+            }
+        }
+
+
+
+
+
         public static string GetDefaultPathForBackup()
         {
             string UserName = "";
@@ -712,6 +761,6 @@ namespace BDMM_DataAccess
             }
             return UserName;
         }
-
+  
     }
 }

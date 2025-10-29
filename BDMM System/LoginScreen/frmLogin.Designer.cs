@@ -120,7 +120,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(492, 165);
             this.label2.TabIndex = 138;
-            this.label2.Text = "the Accounting Management System - Your trusted solution for efficient financial " +
+            this.label2.Text = "The Accounting Management System - your trusted solution for efficient financial " +
     "operations";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -133,7 +133,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(484, 41);
             this.label1.TabIndex = 137;
-            this.label1.Text = "Welcom To ";
+            this.label1.Text = "Welcome To ";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label6
@@ -283,6 +283,7 @@
             this.Name = "frmLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmLogin";
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.frmLogin_KeyDown);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();

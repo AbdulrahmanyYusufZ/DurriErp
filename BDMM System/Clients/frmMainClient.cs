@@ -40,16 +40,24 @@ namespace BDMM_System
             childForm.Show();
             clsFormat.FormStyler.ApplyIconButtonStyles(this);
         }
+        private async Task SetLanguageFormat()
+        {
+            if (clsGlobal.CurrentLanguage == clsGlobal.enDefaultLanguage.English)
+            {
+               btnClientsStatistics.Text = "Reports";
+            }
+        }
         private void _ReseteDefultValue()
         {
-
-            btnClientsStatistics.Visible = true;
-            iconButton1.Visible = true;
-            btnListEmployee.Visible = true;
+          //btnClientsStatistics.Visible = true;iconButton1.Visible = true;btnListEmployee.Visible = true;
+          SetLanguageFormat();
         }
+
+       
+
         private void frmMainClient_Load(object sender, EventArgs e)
         {
-            //_ReseteDefultValue();
+  //         _ReseteDefultValue();
             Task Task1 = ActivateButton(btnListEmployee, RGBColors.color1);
             OpenChildForm(new frmClientList());
         }

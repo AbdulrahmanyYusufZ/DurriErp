@@ -256,19 +256,14 @@ namespace BDMMSystem
 
         public static class FormStyler
         {
-  
-
+   
             public static void ApplyStandardStyle(Form form)
             {
-                form.AutoScaleMode = AutoScaleMode.Font;
-
+                form.AutoScaleMode = AutoScaleMode.Dpi;
                 ApplyStyleToControls(form);
             }
             public static void ApplyIconButtonStyles(Form form)
-            {
-                form.AutoScaleMode = AutoScaleMode.Font;
-
-                ApplyIconButtonStylesInClass(form);
+            { 
             }
 
             private static void ApplyStyleToControls(Control parent)
@@ -295,35 +290,37 @@ namespace BDMMSystem
                     }
                     else if (ctrl is TextBox txt)
                     {
-                        txt.BorderStyle = BorderStyle.Fixed3D;
-                        txt.Multiline = false;
+                        if (!txt.ReadOnly)
+                        {
+                            txt.BorderStyle = BorderStyle.Fixed3D;
+                            txt.Multiline = false;
+                        }
                     }
 
                     if (ctrl.HasChildren)
                         ApplyStyleToControls(ctrl);
                 }
             }
-
-            private static void ApplyIconButtonStylesInClass(Control parent)
-            {
-                foreach (Control ctrl in parent.Controls)
-                {
-                    if (ctrl is FontAwesome.Sharp.IconButton iconBtn)
-                    {
-                        iconBtn.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-                        iconBtn.IconSize = 42;
-                        iconBtn.ImageAlign = ContentAlignment.MiddleLeft;
-                        iconBtn.TextAlign = ContentAlignment.MiddleRight;
-                        iconBtn.TextImageRelation = TextImageRelation.Overlay;
-                        iconBtn.Padding = new Padding(0);
-                        iconBtn.UseCompatibleTextRendering = false;
-                        iconBtn.AutoSize = false; 
-                    }
+            //private static void ApplyIconButtonStylesInClass(Control parent)
+            //{
+            //    foreach (Control ctrl in parent.Controls)
+            //    {
+            //        if (ctrl is FontAwesome.Sharp.IconButton iconBtn)
+            //        {
+            //            iconBtn.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            //            iconBtn.IconSize = 42;
+            //            iconBtn.ImageAlign = ContentAlignment.MiddleLeft;
+            //            iconBtn.TextAlign = ContentAlignment.MiddleRight;
+            //            iconBtn.TextImageRelation = TextImageRelation.Overlay;
+            //            iconBtn.Padding = new Padding(0);
+            //            iconBtn.UseCompatibleTextRendering = false;
+            //            iconBtn.AutoSize = false; 
+            //        }
                      
-                    if (ctrl.HasChildren && ctrl != parent)
-                        ApplyIconButtonStylesInClass(ctrl);
-                }
-            }
+            //        if (ctrl.HasChildren && ctrl != parent)
+            //            ApplyIconButtonStylesInClass(ctrl);
+            //    }
+            //}
 
 
 

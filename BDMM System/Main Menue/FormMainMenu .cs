@@ -13,10 +13,11 @@ using System.Runtime.InteropServices;
 using System.Xml;
 using BDMMSystem;
 using BDMMSystem.Global_Classes;
+using FastReport;
 
 namespace BDMM_System
 {
-    public partial class FormMainMenu : Form
+    public partial class FormMainMenu : BaseForm
     {
         //Fields
         private IconButton currentBtn;
@@ -219,15 +220,85 @@ namespace BDMM_System
         }
 
         /// /////////////////////////////////
-       
 
+
+        private void ScaleControls(Control parent, float scaleX, float scaleY)
+        {
+            foreach (Control ctrl in parent.Controls)
+            {
+                ctrl.Left = (int)(ctrl.Left * scaleX);
+                ctrl.Top = (int)(ctrl.Top * scaleY);
+                ctrl.Width = (int)(ctrl.Width * scaleX);
+                ctrl.Height = (int)(ctrl.Height * scaleY);
+
+                ctrl.Font = new Font(ctrl.Font.FontFamily,
+                                     ctrl.Font.Size * ((scaleX + scaleY) / 2),
+                                     ctrl.Font.Style);
+
+                if (ctrl.HasChildren)
+                    ScaleControls(ctrl, scaleX, scaleY);
+            }
+        }
+
+
+        private async Task SetLanguageFormat()
+        {
+
+            if (clsGlobal.CurrentLanguage == clsGlobal.enDefaultLanguage.English)
+            {
+                panelMenu.Dock = DockStyle.Left;
+                lblTitleChildForm.Text   = "Home";
+                btnClient.Text           = "Clients";
+                btnSuppiler.Text         = "Suppilers";
+                btnUsers.Text            = "Employees";
+                btnSections.Text         = "Sections";
+                btnWareHouse.Text        = "Warehouses";
+                btnSales.Text            = "Sales";
+                btnOrder.Text            = "Orders";
+                btnTreasurysList.Text    = "Treasurys";
+                btnBanks.Text            = "Banks";
+                btnChecks.Text           = "Checks";
+                btnCars.Text             = "Transfer";
+                btnAnother.Text          = "Expenses";
+                btnSettings.Text         = "Settings";
+                btnAccountSetting.Text   = "My Account";
+
+                 
+
+                /*btnClient.ImageAlign = ContentAlignment.MiddleRight;
+                btnSuppiler.ImageAlign = ContentAlignment.MiddleRight;
+                btnUsers.ImageAlign = ContentAlignment.MiddleRight;
+                btnSections.ImageAlign = ContentAlignment.MiddleRight;
+                btnWareHouse.ImageAlign = ContentAlignment.MiddleRight;
+                btnSales.ImageAlign = ContentAlignment.MiddleRight;
+                btnOrder.ImageAlign = ContentAlignment.MiddleRight;
+                btnTreasurysList.ImageAlign = ContentAlignment.MiddleRight;
+                btnBanks.ImageAlign = ContentAlignment.MiddleRight;
+                btnChecks.ImageAlign = ContentAlignment.MiddleRight;
+                btnCars.ImageAlign = ContentAlignment.MiddleRight;
+                btnAnother.ImageAlign = ContentAlignment.MiddleRight;
+                btnSettings.ImageAlign = ContentAlignment.MiddleRight;
+                btnAccountSetting.ImageAlign = ContentAlignment.MiddleRight;
+                */
+            } 
+        }
 
         private void FormMainMenu_Load(object sender, EventArgs e)
         {
-            WindowState = FormWindowState.Maximized;
+            this.WindowState = FormWindowState.Maximized;
+            this.AutoScaleMode = AutoScaleMode.Dpi;
 
-            
+            panelDesktop.Dock = DockStyle.Fill;
+            panelDesktop.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+            // مقياس بناءً على دقة شاشة المطور
+            float scaleX = (float)Screen.PrimaryScreen.Bounds.Width / 1920f;
+            float scaleY = (float)Screen.PrimaryScreen.Bounds.Height / 1080f;
+
+            ScaleControls(this, scaleX, scaleY);
+
             btnHome_Click(null, null);
+            SetLanguageFormat();
         }
        
         private void btnClient_Click(object sender, EventArgs e)

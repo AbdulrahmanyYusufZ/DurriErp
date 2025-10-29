@@ -117,4 +117,421 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnListEmployee.Size" type="System.Drawing.Size, System.Drawing">
+    <value>176, 55</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 15pt, style=Bold</value>
+  </data>
+  <data name="btnVacationsHistory.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnListPosition.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 15pt, style=Bold</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="btnUserStatisticsForSales.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="btnListPosition.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="&gt;&gt;panelDesktop.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="iconButton1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1129, 4</value>
+  </data>
+  <data name="&gt;&gt;btnUserStatisticsForOrders.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="iconButton1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 13pt, style=Bold</value>
+  </data>
+  <data name="btnUserStatisticsForSales.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 14pt, style=Bold</value>
+  </data>
+  <data name="btnListPosition.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 15pt, style=Bold</value>
+  </data>
+  <data name="&gt;&gt;iconButton1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.Size" type="System.Drawing.Size, System.Drawing">
+    <value>197, 55</value>
+  </data>
+  <data name="&gt;&gt;btnUserStatisticsForSales.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btnVacationsHistory.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;btnListPosition.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="iconButton1.Text" xml:space="preserve">
+    <value>اجازات الموظفين</value>
+  </data>
+  <data name="iconButton1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="btnUserStatisticsForOrders.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="btnListPosition.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;btnUserStatisticsForOrders.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;iconButton1.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="btnListPosition.Location" type="System.Drawing.Point, System.Drawing">
+    <value>759, 4</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="&gt;&gt;panelDesktop.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="panelDesktop.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="btnVacationsHistory.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnListPosition.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="iconButton1.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnListPosition.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.Size" type="System.Drawing.Size, System.Drawing">
+    <value>176, 55</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.Text" xml:space="preserve">
+    <value> الحضور والانصراف</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="&gt;&gt;btnVacationsHistory.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btnListPosition.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;btnListEmployee.Name" xml:space="preserve">
+    <value>btnListEmployee</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnVacationsHistory.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 15pt, style=Bold</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="btnVacationsHistory.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="iconButton1.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="btnUserStatisticsForSales.Location" type="System.Drawing.Point, System.Drawing">
+    <value>188, 4</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 13pt, style=Bold</value>
+  </data>
+  <data name="btnVacationsHistory.Location" type="System.Drawing.Point, System.Drawing">
+    <value>944, 4</value>
+  </data>
+  <data name="btnListEmployee.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnUserStatisticsForSales.Text" xml:space="preserve">
+    <value>احصائيات المبيعات </value>
+  </data>
+  <data name="btnVacationsHistory.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="&gt;&gt;btnListEmployee.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="btnVacationsHistory.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="&gt;&gt;btnUserStatisticsForSales.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="btnUserStatisticsForSales.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="&gt;&gt;btnListEmployee.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;iconButton1.Name" xml:space="preserve">
+    <value>iconButton1</value>
+  </data>
+  <data name="&gt;&gt;btnUserStatisticsForSales.Name" xml:space="preserve">
+    <value>btnUserStatisticsForSales</value>
+  </data>
+  <data name="btnListPosition.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnUserStatisticsForSales.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="&gt;&gt;btnStatisticsForEmployeeAttendance.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="iconButton1.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnListPosition.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnListEmployee.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnVacationsHistory.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="btnListEmployee.Text" xml:space="preserve">
+    <value>قائمة الموظفين</value>
+  </data>
+  <data name="btnListEmployee.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.Location" type="System.Drawing.Point, System.Drawing">
+    <value>383, 4</value>
+  </data>
+  <data name="iconButton1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>176, 55</value>
+  </data>
+  <data name="&gt;&gt;btnVacationsHistory.Name" xml:space="preserve">
+    <value>btnVacationsHistory</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;btnAttendanceAndDeparture.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="panelDesktop.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="iconButton1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="&gt;&gt;panelDesktop.Name" xml:space="preserve">
+    <value>panelDesktop</value>
+  </data>
+  <data name="$this.AutoSizeMode" type="System.Windows.Forms.AutoSizeMode, System.Windows.Forms">
+    <value>GrowAndShrink</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>1504, 782</value>
+  </data>
+  <data name="panelDesktop.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;btnUserStatisticsForSales.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>8, 16</value>
+  </data>
+  <data name="&gt;&gt;btnStatisticsForEmployeeAttendance.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="btnVacationsHistory.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="&gt;&gt;btnUserStatisticsForOrders.Name" xml:space="preserve">
+    <value>btnUserStatisticsForOrders</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.Location" type="System.Drawing.Point, System.Drawing">
+    <value>573, 4</value>
+  </data>
+  <data name="btnUserStatisticsForSales.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.Location" type="System.Drawing.Point, System.Drawing">
+    <value>-19, 4</value>
+  </data>
+  <data name="btnVacationsHistory.Size" type="System.Drawing.Size, System.Drawing">
+    <value>176, 55</value>
+  </data>
+  <data name="&gt;&gt;btnAttendanceAndDeparture.Name" xml:space="preserve">
+    <value>btnAttendanceAndDeparture</value>
+  </data>
+  <data name="btnListPosition.Size" type="System.Drawing.Size, System.Drawing">
+    <value>176, 55</value>
+  </data>
+  <data name="btnListEmployee.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnListEmployee.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="btnListPosition.Text" xml:space="preserve">
+    <value>قائمة الوظائف</value>
+  </data>
+  <data name="&gt;&gt;btnStatisticsForEmployeeAttendance.Name" xml:space="preserve">
+    <value>btnStatisticsForEmployeeAttendance</value>
+  </data>
+  <data name="&gt;&gt;btnAttendanceAndDeparture.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>frmMainEmployees</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.Size" type="System.Drawing.Size, System.Drawing">
+    <value>181, 55</value>
+  </data>
+  <data name="&gt;&gt;btnListEmployee.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="btnListEmployee.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="&gt;&gt;iconButton1.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.Text" xml:space="preserve">
+    <value>احصائيات الحضور</value>
+  </data>
+  <data name="iconButton1.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnVacationsHistory.Text" xml:space="preserve">
+    <value>تاريخ الاجازات</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="&gt;&gt;panelDesktop.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="iconButton1.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="panelDesktop.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1511, 683</value>
+  </data>
+  <data name="btnListEmployee.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="&gt;&gt;btnUserStatisticsForOrders.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="btnListEmployee.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1315, 4</value>
+  </data>
+  <data name="&gt;&gt;btnVacationsHistory.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="panelDesktop.Location" type="System.Drawing.Point, System.Drawing">
+    <value>-3, 98</value>
+  </data>
+  <data name="btnUserStatisticsForSales.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnUserStatisticsForSales.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="btnUserStatisticsForSales.Size" type="System.Drawing.Size, System.Drawing">
+    <value>185, 55</value>
+  </data>
+  <data name="$this.AutoScroll" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="btnStatisticsForEmployeeAttendance.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="&gt;&gt;btnListPosition.Name" xml:space="preserve">
+    <value>btnListPosition</value>
+  </data>
+  <data name="btnListEmployee.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Uighur, 15pt, style=Bold</value>
+  </data>
+  <data name="btnUserStatisticsForSales.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;btnStatisticsForEmployeeAttendance.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;btnListPosition.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="btnAttendanceAndDeparture.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnUserStatisticsForOrders.Text" xml:space="preserve">
+    <value>احصائيات المشتريات</value>
+  </data>
+  <data name="&gt;&gt;btnAttendanceAndDeparture.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>en-US</value>
+  </metadata>
 </root>

@@ -24,7 +24,7 @@ namespace BDMM_System
         public frmLogin()
         {
             InitializeComponent();
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            clsFormat.FormStyler.ApplyStandardStyle(this); this.KeyPreview = true;
         } 
         private void btnClose_Click(object sender, EventArgs e)
         {
@@ -51,9 +51,20 @@ namespace BDMM_System
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            bool isValid = false;
+            if (!_Valadition())
+                return;
+
+            clsGlobal.CurrentUser = clsUser.Find(txtUserName.Text.Trim());
+
+            if (clsGlobal.CurrentUser == null)
+            {
+                MessageBox.Show("يرجى التاكد من البيانات ,هناك خطا ما", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+          /*  bool isValid = false;
             string ActivationCode = clsTrialManager.GetActivationCode();
- 
+
             if (ActivationCode != null)
             {
                 isValid = ActivationValidator.ValidateActivationCode(clsTrialManager.GetMacAddress(), ActivationCode);
@@ -63,17 +74,7 @@ namespace BDMM_System
                 if (!CheckActivation())
                     return;
             }
-             
-            if (!_Valadition())
-                return;
-
-            clsGlobal.CurrentUser = clsUser.Find(txtUserName.Text.Trim());
-
-            if (clsGlobal.CurrentUser == null)
-            {
-               MessageBox.Show("يرجى التاكد من البيانات ,هناك خطا ما","", MessageBoxButtons.OK, MessageBoxIcon.Error);
-               return;
-            }
+          */
 
 
             if (clsGlobal.CurrentUser.Password == txtPassword.Text.Trim())
@@ -111,8 +112,8 @@ namespace BDMM_System
             {
                 string RestorePath = saveFileDialog.FileName;
 
-        if (MessageBox.Show("هل أنت متأكد من أنك تريد تنزيل هذه النسخة؟ **ملاحظة:** هذا الاجراء يعمل فقط في حالة عدم وجود قاعدة البيانات.","",
-             MessageBoxButtons.YesNo,MessageBoxIcon.Warning) == DialogResult.Yes)
+                if (MessageBox.Show("هل أنت متأكد من أنك تريد تنزيل هذه النسخة؟ **ملاحظة:** هذا الاجراء يعمل فقط في حالة عدم وجود قاعدة البيانات.", "",
+                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 {
                     if (MessageBox.Show(" هل انت متأكد من ان اسم قاعدة البيانات باسم. [BDMM] ?", "",
                          MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
@@ -120,17 +121,18 @@ namespace BDMM_System
                         if (MessageBox.Show(" هل انت متأكد من ان اسم قاعدة البيانات باسم. [BDMM] ?", "",
                        MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                         {
-                            if (clsUser.RestoreDatabase("BDMM",RestorePath))
+                            string Error = "";
+                            if (clsUser.RestoreDatabase("BDMM", RestorePath, ref Error))
                                 MessageBox.Show("تمت العملية بنجاح", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             else
-                                MessageBox.Show("هناك خطأ ما, هل انت متأكد من ان اسم قاعدة البيانات باسم [BDMM] ?", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                MessageBox.Show($"{Error}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                     }
                 }
-               
-            
+
+
             }
-            }
+        }
 
         private bool CheckActivation()
         {
@@ -159,6 +161,14 @@ namespace BDMM_System
                 ActivationForm frm = new ActivationForm(); frm.ShowDialog();
             }
 
+        }
+
+        private void frmLogin_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                btnLogin.PerformClick();
+            }
         }
     }
 }

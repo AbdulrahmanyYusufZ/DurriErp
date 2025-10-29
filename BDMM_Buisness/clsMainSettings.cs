@@ -68,7 +68,10 @@ namespace BDMM_Buisness
         {
             return clsclsMainSettingsDataLayer.GetValueInSetingByName(ProcessDefinition);
         }
-
+        public static string GetDefaultLanguage()
+        {
+            return clsclsMainSettingsDataLayer.GetDefaultLanguage();
+        }
 
 
     }

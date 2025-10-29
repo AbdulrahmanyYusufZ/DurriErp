@@ -62,7 +62,7 @@
             this.lblRecordsCount.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblRecordsCount.AutoSize = true;
             this.lblRecordsCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRecordsCount.Location = new System.Drawing.Point(189, 580);
+            this.lblRecordsCount.Location = new System.Drawing.Point(167, 605);
             this.lblRecordsCount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblRecordsCount.Name = "lblRecordsCount";
             this.lblRecordsCount.Size = new System.Drawing.Size(27, 20);
@@ -99,8 +99,8 @@
             this.dgvSection.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvSection.EnableHeadersVisualStyles = false;
             this.dgvSection.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(178)))), ((int)(((byte)(55)))));
-            this.dgvSection.Location = new System.Drawing.Point(24, 122);
-            this.dgvSection.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvSection.Location = new System.Drawing.Point(2, 132);
+            this.dgvSection.Margin = new System.Windows.Forms.Padding(4);
             this.dgvSection.Name = "dgvSection";
             this.dgvSection.ReadOnly = true;
             this.dgvSection.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -210,7 +210,7 @@
             this.label2.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft YaHei", 13.25F);
-            this.label2.Location = new System.Drawing.Point(55, 574);
+            this.label2.Location = new System.Drawing.Point(33, 599);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(131, 30);
@@ -229,8 +229,8 @@
             "الكل",
             "ID",
             "القسم"});
-            this.cbFilterBy.Location = new System.Drawing.Point(616, 2);
-            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbFilterBy.Location = new System.Drawing.Point(594, 12);
+            this.cbFilterBy.Margin = new System.Windows.Forms.Padding(4);
             this.cbFilterBy.Name = "cbFilterBy";
             this.cbFilterBy.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbFilterBy.Size = new System.Drawing.Size(233, 38);
@@ -244,7 +244,7 @@
             this.txtFilterValue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(230)))), ((int)(((byte)(176)))));
             this.txtFilterValue.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtFilterValue.Font = new System.Drawing.Font("Myanmar Text", 12.25F);
-            this.txtFilterValue.Location = new System.Drawing.Point(577, 68);
+            this.txtFilterValue.Location = new System.Drawing.Point(555, 78);
             this.txtFilterValue.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtFilterValue.Multiline = true;
             this.txtFilterValue.Name = "txtFilterValue";
@@ -257,11 +257,13 @@
             // 
             // label28
             // 
-            this.label28.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.label28.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.label28.AutoSize = true;
             this.label28.Font = new System.Drawing.Font("Microsoft Uighur", 17.75F, System.Drawing.FontStyle.Bold);
             this.label28.ForeColor = System.Drawing.Color.DimGray;
-            this.label28.Location = new System.Drawing.Point(899, 576);
+            this.label28.Location = new System.Drawing.Point(899, 590);
             this.label28.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label28.Name = "label28";
             this.label28.Size = new System.Drawing.Size(508, 37);
@@ -275,8 +277,8 @@
             this.chInThisYear.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chInThisYear.Font = new System.Drawing.Font("Microsoft Uighur", 17.75F, System.Drawing.FontStyle.Bold);
             this.chInThisYear.ForeColor = System.Drawing.Color.DimGray;
-            this.chInThisYear.Location = new System.Drawing.Point(1303, 89);
-            this.chInThisYear.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chInThisYear.Location = new System.Drawing.Point(1303, 81);
+            this.chInThisYear.Margin = new System.Windows.Forms.Padding(4);
             this.chInThisYear.Name = "chInThisYear";
             this.chInThisYear.Size = new System.Drawing.Size(160, 41);
             this.chInThisYear.TabIndex = 344;
@@ -291,7 +293,7 @@
             this.txtAmountForAllExpenses.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtAmountForAllExpenses.Font = new System.Drawing.Font("Microsoft Uighur", 20.75F, System.Drawing.FontStyle.Bold);
             this.txtAmountForAllExpenses.ForeColor = System.Drawing.Color.Firebrick;
-            this.txtAmountForAllExpenses.Location = new System.Drawing.Point(577, 576);
+            this.txtAmountForAllExpenses.Location = new System.Drawing.Point(577, 590);
             this.txtAmountForAllExpenses.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtAmountForAllExpenses.Multiline = true;
             this.txtAmountForAllExpenses.Name = "txtAmountForAllExpenses";
@@ -303,11 +305,13 @@
             // 
             // label1
             // 
-            this.label1.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Uighur", 17.75F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.DimGray;
-            this.label1.Location = new System.Drawing.Point(1124, 609);
+            this.label1.Location = new System.Drawing.Point(1067, 621);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(315, 37);
@@ -327,8 +331,8 @@
             this.iconButton1.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.iconButton1.IconSize = 32;
             this.iconButton1.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.iconButton1.Location = new System.Drawing.Point(24, 73);
-            this.iconButton1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.iconButton1.Location = new System.Drawing.Point(2, 83);
+            this.iconButton1.Margin = new System.Windows.Forms.Padding(4);
             this.iconButton1.Name = "iconButton1";
             this.iconButton1.Size = new System.Drawing.Size(53, 42);
             this.iconButton1.TabIndex = 358;
@@ -337,11 +341,12 @@
             // 
             // frmListSections
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1488, 625);
+            this.ClientSize = new System.Drawing.Size(1444, 661);
             this.Controls.Add(this.iconButton1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtAmountForAllExpenses);
@@ -353,7 +358,7 @@
             this.Controls.Add(this.dgvSection);
             this.Controls.Add(this.label2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmListSections";
             this.Load += new System.EventHandler(this.frmListSections_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSection)).EndInit();

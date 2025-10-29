@@ -139,6 +139,10 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DesignModeUtil.cs" />
+    <Compile Include="ResponsiveDesign\BaseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Demo\ActivationForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1034,6 +1038,21 @@
     <Compile Include="Global Classes\clsValidatoin.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Another\frmMainAnotherPages.en-US.resx">
+      <DependentUpon>frmMainAnotherPages.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Banks\frmMainBanks.en-US.resx">
+      <DependentUpon>frmMainBanks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cars\frmMainCars.en-US.resx">
+      <DependentUpon>frmMainCars.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Checks\frmMainChecks.en-US.resx">
+      <DependentUpon>frmMainChecks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Clients\frmMainClient.en-US.resx">
+      <DependentUpon>frmMainClient.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Demo\ActivationForm.resx">
       <DependentUpon>ActivationForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -1163,6 +1182,9 @@
     <EmbeddedResource Include="Employees\frmListEmployees.resx">
       <DependentUpon>frmListEmployees.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Employees\frmMainEmployees.en-US.resx">
+      <DependentUpon>frmMainEmployees.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Employees\frmMainEmployees.resx">
       <DependentUpon>frmMainEmployees.cs</DependentUpon>
     </EmbeddedResource>
@@ -1250,6 +1272,27 @@
     <EmbeddedResource Include="Employees\frmrecoveryEmployee.resx">
       <DependentUpon>frmrecoveryEmployee.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="LoginScreen\frmMainFacade.en-US.resx">
+      <DependentUpon>frmMainFacade.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Orders\frmMainOrders.en-US.resx">
+      <DependentUpon>frmMainOrders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales\frmMainSales.en-US.resx">
+      <DependentUpon>frmMainSales.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sections\frmMainSections.en-US.resx">
+      <DependentUpon>frmMainSections.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Settings\frmMainSettings.ar-EG.resx">
+      <DependentUpon>frmMainSettings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Settings\frmMainSettings.en-US.resx">
+      <DependentUpon>frmMainSettings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Suppliers\frmMainSupplier.en-US.resx">
+      <DependentUpon>frmMainSupplier.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Test.resx">
       <DependentUpon>Test.cs</DependentUpon>
     </EmbeddedResource>
@@ -1275,6 +1318,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Suppliers\Supplier Statistics\frmSupplierAccountStatementByDetails.resx">
       <DependentUpon>frmSupplierAccountStatementByDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Treasurys\frmMainTreasurys.en-US.resx">
+      <DependentUpon>frmMainTreasurys.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Users\frmAddEditUser.resx">
       <DependentUpon>frmAddEditUser.cs</DependentUpon>
@@ -1311,6 +1357,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Warehouse\frmHistoryGoodsTransferBetweenWareHouses.resx">
       <DependentUpon>frmHistoryGoodsTransferBetweenWareHouses.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Warehouse\frmMainWareHouse.ar-EG.resx">
+      <DependentUpon>frmMainWareHouse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Warehouse\frmMainWareHouse.en-US.resx">
+      <DependentUpon>frmMainWareHouse.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Warehouse\frmTransferringGoodsBetweenWarehouses.resx">
       <DependentUpon>frmTransferringGoodsBetweenWarehouses.cs</DependentUpon>
