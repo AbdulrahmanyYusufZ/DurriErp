@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmShowSupplierInfo : Form
+    public partial class frmShowSupplierInfo : BaseForm
     {
         public frmShowSupplierInfo(Int16 SupplierID)
         {

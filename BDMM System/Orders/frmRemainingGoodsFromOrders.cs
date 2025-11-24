@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmRemainingGoodsFromOrders : Form
+    public partial class frmRemainingGoodsFromOrders : BaseForm
     {
         public frmRemainingGoodsFromOrders(short? SupplierID)
         {
@@ -148,7 +148,7 @@ namespace BDMM_System
 
                 dgvProductList.ReadOnly = true;
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.Visible = true;
         }
 

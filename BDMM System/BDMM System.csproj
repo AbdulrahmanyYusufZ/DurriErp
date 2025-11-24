@@ -139,6 +139,13 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Printer\frmPrintA4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Printer\frmPrintA4.Designer.cs">
+      <DependentUpon>frmPrintA4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ResponsiveDesign\ControlExtensions.cs" />
     <Compile Include="DesignModeUtil.cs" />
     <Compile Include="ResponsiveDesign\BaseForm.cs">
       <SubType>Form</SubType>
@@ -1050,6 +1057,12 @@
     <EmbeddedResource Include="Checks\frmMainChecks.en-US.resx">
       <DependentUpon>frmMainChecks.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Clients\frmClientList.ar-EG.resx">
+      <DependentUpon>frmClientList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Clients\frmClientList.en-US.resx">
+      <DependentUpon>frmClientList.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Clients\frmMainClient.en-US.resx">
       <DependentUpon>frmMainClient.cs</DependentUpon>
     </EmbeddedResource>
@@ -1277,6 +1290,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Orders\frmMainOrders.en-US.resx">
       <DependentUpon>frmMainOrders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printer\frmPrintA4.resx">
+      <DependentUpon>frmPrintA4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ResponsiveDesign\BaseForm.resx">
+      <DependentUpon>BaseForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Sales\frmMainSales.en-US.resx">
       <DependentUpon>frmMainSales.cs</DependentUpon>

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmGetAllItemSales : Form
+    public partial class frmGetAllItemSales : BaseForm
     {
         public frmGetAllItemSales(short ItemID)
         {
@@ -64,7 +64,7 @@ namespace BDMM_System
             dgvSection.Columns[6].Width = 120;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

@@ -30,7 +30,6 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.label5 = new System.Windows.Forms.Label();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -40,9 +39,10 @@
             this.txtUserName = new System.Windows.Forms.TextBox();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
+            this.OpenLink = new System.Windows.Forms.LinkLabel();
             this.btnLogin = new FontAwesome.Sharp.IconButton();
             this.btnClose = new FontAwesome.Sharp.IconButton();
-            this.OpenLink = new System.Windows.Forms.LinkLabel();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
@@ -74,18 +74,6 @@
             this.label5.Size = new System.Drawing.Size(204, 25);
             this.label5.TabIndex = 171;
             this.label5.Text = "durrierp@gmail.com";
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.BackgroundImage = global::BDMM_System.Properties.Resources.MyLogo_BlueBackGround;
-            this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox2.Location = new System.Drawing.Point(68, 0);
-            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(417, 293);
-            this.pictureBox2.TabIndex = 170;
-            this.pictureBox2.TabStop = false;
-            this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click);
             // 
             // label4
             // 
@@ -201,6 +189,20 @@
             this.label8.TabIndex = 167;
             this.label8.Text = "Login to your account";
             // 
+            // OpenLink
+            // 
+            this.OpenLink.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.OpenLink.AutoSize = true;
+            this.OpenLink.Font = new System.Drawing.Font("Microsoft Uighur", 18.75F, System.Drawing.FontStyle.Bold);
+            this.OpenLink.Location = new System.Drawing.Point(912, 420);
+            this.OpenLink.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.OpenLink.Name = "OpenLink";
+            this.OpenLink.Size = new System.Drawing.Size(135, 38);
+            this.OpenLink.TabIndex = 342;
+            this.OpenLink.TabStop = true;
+            this.OpenLink.Text = "Add backup";
+            this.OpenLink.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.OpenLink_LinkClicked);
+            // 
             // btnLogin
             // 
             this.btnLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(30)))), ((int)(((byte)(51)))));
@@ -249,19 +251,17 @@
             this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // OpenLink
+            // pictureBox2
             // 
-            this.OpenLink.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.OpenLink.AutoSize = true;
-            this.OpenLink.Font = new System.Drawing.Font("Microsoft Uighur", 18.75F, System.Drawing.FontStyle.Bold);
-            this.OpenLink.Location = new System.Drawing.Point(912, 420);
-            this.OpenLink.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.OpenLink.Name = "OpenLink";
-            this.OpenLink.Size = new System.Drawing.Size(135, 38);
-            this.OpenLink.TabIndex = 342;
-            this.OpenLink.TabStop = true;
-            this.OpenLink.Text = "Add backup";
-            this.OpenLink.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.OpenLink_LinkClicked);
+            this.pictureBox2.BackgroundImage = global::BDMM_System.Properties.Resources.MyLogo_BlueBackGround;
+            this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox2.Location = new System.Drawing.Point(68, 0);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(417, 293);
+            this.pictureBox2.TabIndex = 170;
+            this.pictureBox2.TabStop = false;
+            this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click);
             // 
             // frmLogin
             // 

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditItem : Form
+    public partial class frmAddEditItem : BaseForm
     {
         public frmAddEditItem()
         {
@@ -70,7 +70,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             txtName.Text = "";
 
             txtNote.Text = "";

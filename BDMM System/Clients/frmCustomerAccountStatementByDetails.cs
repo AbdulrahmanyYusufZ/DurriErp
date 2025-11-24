@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmCustomerAccountStatementByDetails : Form
+    public partial class frmCustomerAccountStatementByDetails : BaseForm
     {
         public frmCustomerAccountStatementByDetails(int ClientID )
         {
@@ -79,7 +79,7 @@ namespace BDMM_System
 
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             dgvProducts.Columns[2].Visible = false;
             dgvProducts.Columns[6].Visible = false;
             dgvProducts.Columns[7].Visible = false;

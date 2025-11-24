@@ -14,7 +14,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditCar : Form
+    public partial class frmAddEditCar : BaseForm
     {
         public frmAddEditCar()
         {
@@ -78,7 +78,7 @@ namespace BDMM_System
             txtBrand.Text = "";
             txtReleaseDate.Text = "";
             txtNote.Text = "";
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             _FillSectionInComoboBox();
 
             if (Mode == enMode.AddNew)

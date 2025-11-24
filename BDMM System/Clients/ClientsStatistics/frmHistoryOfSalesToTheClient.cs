@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmHistoryOfSalesToTheClient : Form
+    public partial class frmHistoryOfSalesToTheClient : BaseForm
     {
         public frmHistoryOfSalesToTheClient(int ClientID)
         {
@@ -93,7 +93,7 @@ namespace BDMM_System
                 dgvProducts.Columns[7].HeaderText = "الموظف";
                 dgvProducts.Columns[7].Width = 150;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             
         }

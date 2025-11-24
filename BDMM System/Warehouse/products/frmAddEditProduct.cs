@@ -19,7 +19,7 @@ using static System.Net.Mime.MediaTypeNames;
 namespace BDMM_System
 {
 
-    public partial class frmAddEditProduct : Form
+    public partial class frmAddEditProduct : BaseForm
     {
         public frmAddEditProduct()
         {
@@ -66,7 +66,7 @@ namespace BDMM_System
         private void _ReseteDefultValue()
         {
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             _RefreshMeasuringUnit(cmUnit1);
             if (cmUnit1.Items.Count != 0)
             {
@@ -311,7 +311,7 @@ namespace BDMM_System
 
             if (Mode == enMode.Update)
                 _LoadData();
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
         private bool _ValadationUnits()
         {

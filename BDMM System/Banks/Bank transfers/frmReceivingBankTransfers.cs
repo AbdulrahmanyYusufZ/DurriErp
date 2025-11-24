@@ -14,7 +14,7 @@ using static BDMM_Buisness.clsSale;
 
 namespace BDMM_System
 {
-    public partial class frmReceivingBankTransfers : Form
+    public partial class frmReceivingBankTransfers : BaseForm
     {
         public frmReceivingBankTransfers(enMode Mode)
         {
@@ -32,7 +32,7 @@ namespace BDMM_System
         private short? _FromSupplierID = null;
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtFromBankCheck.Text = "";
             txtNoteCheak.Text = "";

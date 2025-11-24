@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmShowEmployeeInfo : Form
+    public partial class frmShowEmployeeInfo : BaseForm
     {
         public frmShowEmployeeInfo(Int16 EmployeeID)
         {

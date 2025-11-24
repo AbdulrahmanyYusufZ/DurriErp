@@ -14,7 +14,7 @@ using System.Windows.Markup;
 
 namespace BDMM_System
 {
-    public partial class frmListCars : Form
+    public partial class frmListCars : BaseForm
     {
         public frmListCars()
         {
@@ -76,7 +76,7 @@ namespace BDMM_System
             dgvCars.Columns[5].Width = 280;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.Visible = true;
 
 

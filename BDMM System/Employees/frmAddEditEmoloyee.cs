@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditEmoloyee : Form
+    public partial class frmAddEditEmoloyee : BaseForm
     {
         public frmAddEditEmoloyee()
         {
@@ -57,7 +57,7 @@ namespace BDMM_System
             txtAddress.Text = "";
             lbName.Text = "تعيين موظف جديد";
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             _FillSectionInComoboBox();
 
             cmStartTimaAMorPM.SelectedIndex = 0;

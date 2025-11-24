@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListPosition : Form
+    public partial class frmListPosition : BaseForm
     {
         public frmListPosition()
         {
@@ -54,7 +54,7 @@ namespace BDMM_System
                 dgvPosition.Columns[6].HeaderText = "عدد الموظفين";
                 dgvPosition.Columns[6].Width = 160;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
         }
 

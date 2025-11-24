@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmImportFromExcel : Form
+    public partial class frmImportFromExcel : BaseForm
     {
         public frmImportFromExcel()
         {
@@ -291,7 +291,7 @@ namespace BDMM_System
         private void frmImportFromExcel_Load(object sender, EventArgs e)
         {
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         // End Client

@@ -13,7 +13,7 @@ using static BDMM_Buisness.clsSale;
 
 namespace BDMM_System
 {
-    public partial class frmShowListCompletedChecks : Form
+    public partial class frmShowListCompletedChecks : BaseForm
     {
         public frmShowListCompletedChecks(enMode mode)
         {
@@ -187,7 +187,7 @@ namespace BDMM_System
                     dgvActivedChecks.Columns[7].Width = 180;
 
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0;
 
         }

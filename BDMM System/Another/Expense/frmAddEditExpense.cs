@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditExpense : Form
+    public partial class frmAddEditExpense : BaseForm
     {
         public frmAddEditExpense()
         {
@@ -102,7 +102,7 @@ namespace BDMM_System
                 else
                 cmSections.SelectedItem = _Expense.Section;
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
     }
 }

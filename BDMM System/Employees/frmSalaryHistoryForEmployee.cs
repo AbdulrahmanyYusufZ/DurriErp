@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmSalaryHistoryForEmployee : Form
+    public partial class frmSalaryHistoryForEmployee : BaseForm
     {
         public frmSalaryHistoryForEmployee(short EmployeeID)
         {
@@ -102,7 +102,7 @@ namespace BDMM_System
             {
                 Task task1 = _GetAllSalaryHistoryBankTransferForEmployeeByIDByPage();
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
     }
 }

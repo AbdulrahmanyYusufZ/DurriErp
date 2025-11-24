@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditPosition : Form
+    public partial class frmAddEditPosition : BaseForm
     {
         public frmAddEditPosition()
         {
@@ -49,7 +49,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             txtName.Text = "";
             txtNumberOfWorkingDays.Text = "";
             lbName.Text = "اضافة وظيفة جديدة";

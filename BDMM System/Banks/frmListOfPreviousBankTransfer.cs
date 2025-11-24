@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListOfPreviousBankTransfer : Form
+    public partial class frmListOfPreviousBankTransfer : BaseForm
     {
         public frmListOfPreviousBankTransfer()
         {
@@ -94,7 +94,7 @@ namespace BDMM_System
 
             }
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0; 
             
             cbFilterBy.Visible = true;

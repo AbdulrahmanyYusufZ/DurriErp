@@ -16,7 +16,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListMeasuringUnits : Form
+    public partial class frmListMeasuringUnits : BaseForm
     {
         public frmListMeasuringUnits()
         {
@@ -66,7 +66,7 @@ namespace BDMM_System
             dgvUnits.Columns[0].HeaderText = "وحدة القياس";
             dgvUnits.Columns[0].Width = 260;
              
-            clsFormat.FormStyler.ApplyStandardStyle(this); 
+             
             _ResetDefualtValues();
         }
 

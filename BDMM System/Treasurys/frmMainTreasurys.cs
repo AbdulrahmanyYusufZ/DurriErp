@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmMainTreasurys : Form
+    public partial class frmMainTreasurys : BaseForm
     {
         public frmMainTreasurys()
         {

@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditCheckIncoming : Form
+    public partial class frmAddEditCheckIncoming : BaseForm
     {
         public frmAddEditCheckIncoming()
         {
@@ -191,7 +191,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             _FillTreasuryInComboBox();
             lbNameBank.Text = "";
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();

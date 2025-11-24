@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmShowListItemShorts : Form
+    public partial class frmShowListItemShorts : BaseForm
     {
         public frmShowListItemShorts()
         {
@@ -84,7 +84,7 @@ namespace BDMM_System
             dgvItems.Columns[2].HeaderText = "القسم";
             dgvItems.Columns[2].Width = 150;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0;
         }
 

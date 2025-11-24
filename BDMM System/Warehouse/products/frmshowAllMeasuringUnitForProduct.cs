@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmshowAllMeasuringUnitForProduct : Form
+    public partial class frmshowAllMeasuringUnitForProduct : BaseForm
     {
         public frmshowAllMeasuringUnitForProduct()
         {
@@ -57,7 +57,7 @@ namespace BDMM_System
         private void frmshowAllMeasuringUnitForProduct_Load(object sender, EventArgs e)
         {
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
         }
 

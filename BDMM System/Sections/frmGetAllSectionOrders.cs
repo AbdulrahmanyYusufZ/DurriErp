@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmGetAllSectionOrders : Form
+    public partial class frmGetAllSectionOrders : BaseForm
     {
         public frmGetAllSectionOrders(byte SectionID)
         {
@@ -65,7 +65,7 @@ namespace BDMM_System
                 dgvSection.Columns[6].Width = 140;
 
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

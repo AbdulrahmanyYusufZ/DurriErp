@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmShowListActivedChecks : Form
+    public partial class frmShowListActivedChecks : BaseForm
     {
         public frmShowListActivedChecks(enMode mode)
         {
@@ -206,7 +206,7 @@ namespace BDMM_System
                     dgvActivedChecks.Columns[7].Width = 160;
 
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0;
 
         }

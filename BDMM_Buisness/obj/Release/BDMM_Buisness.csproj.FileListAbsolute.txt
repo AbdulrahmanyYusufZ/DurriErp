@@ -19,9 +19,7 @@ D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\BDMM_DataAccess
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\FontAwesome.Sharp.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\Microsoft.SqlServer.Types.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\PDFClown.dll
-D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\DeviceId.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\BDMM_DataAccess.pdb
-D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\DeviceId.xml
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\de\Microsoft.SqlServer.Types.resources.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\es\Microsoft.SqlServer.Types.resources.dll
 D:\Visual Studio\Durri erp\BDMM System\BDMM_Buisness\bin\Release\fr\Microsoft.SqlServer.Types.resources.dll

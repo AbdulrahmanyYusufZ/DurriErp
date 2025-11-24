@@ -11,12 +11,12 @@ using BDMMSystem;
 
 namespace BDMM_System
 {
-    public partial class frmShowErrorAccessDenied : Form
+    public partial class frmShowErrorAccessDenied : BaseForm
     {
         public frmShowErrorAccessDenied()
         {
             InitializeComponent();
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
       

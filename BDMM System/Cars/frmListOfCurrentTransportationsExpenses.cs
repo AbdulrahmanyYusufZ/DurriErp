@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListOfCurrentTransportationsExpenses : Form
+    public partial class frmListOfCurrentTransportationsExpenses : BaseForm
     {
         public frmListOfCurrentTransportationsExpenses(enMode mode)
         {
@@ -176,7 +176,7 @@ namespace BDMM_System
 
 
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0;
         }
 

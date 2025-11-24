@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class ListOfExecutedOrders : Form
+    public partial class ListOfExecutedOrders : BaseForm
     {
         public ListOfExecutedOrders()
         {
@@ -61,7 +61,7 @@ namespace BDMM_System
             dgvOrderRequested.Columns[7].HeaderText = "المستلم";
             dgvOrderRequested.Columns[7].Width = 120;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.Visible = true;
             btnPrevious.Visible = true;
             btnNext.Visible = true;

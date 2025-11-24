@@ -22,7 +22,7 @@ using System.IO;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditOrder : Form
+    public partial class frmAddEditOrder : BaseForm
     {
         public frmAddEditOrder()
         {
@@ -131,7 +131,7 @@ namespace BDMM_System
         }
         private async Task _ResetDefaultValue()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             txtName.Text = "";
             _FillSupplierInComboBox();
             _FillWareHouseInComboBox();
@@ -1806,11 +1806,9 @@ namespace BDMM_System
 
         private void btnPrint_Click(object sender, EventArgs e)
         {
-            //((Form)printPreviewDialog1).WindowState = FormWindowState.Maximized; // Maximized
-            //if (printPreviewDialog1.ShowDialog() == DialogResult.OK)
-            //{
-            //    printDocument1.Print();
-            //}
+            frmViewInvoice frmViewInvoice = new frmViewInvoice(_Order.OrderID);
+
+            frmViewInvoice.ShowDialog();
         }
         private void printDocument1_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
         {

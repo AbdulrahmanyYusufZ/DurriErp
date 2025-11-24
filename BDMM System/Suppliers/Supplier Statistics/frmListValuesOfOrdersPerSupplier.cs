@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListValuesOfOrdersPerSupplier : Form
+    public partial class frmListValuesOfOrdersPerSupplier : BaseForm
     {
         public frmListValuesOfOrdersPerSupplier()
         {
@@ -57,7 +57,7 @@ namespace BDMM_System
             dgvProducts.Columns[5].HeaderText = "تصنيف المورد";
             dgvProducts.Columns[5].Width = 150;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

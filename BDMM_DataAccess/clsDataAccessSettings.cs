@@ -3,6 +3,7 @@ using System.ComponentModel;          // LicenseManager
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Diagnostics;
+using System.IO;
 using System.Windows.Forms;
 
 namespace BDMM_DataAccess
@@ -22,8 +23,8 @@ namespace BDMM_DataAccess
             new Lazy<string>(() => GetConnection("ConnectionString"));
 
         public static string MasterConnectionString => _masterConnectionString.Value;
-        public static string ConnectionString => _connectionString.Value;
-
+         public static string ConnectionString => _connectionString.Value;
+       
         private static string GetConnection(string name)
         {
             if (IsDesignMode) return string.Empty; // المصمم فقط
@@ -86,4 +87,89 @@ namespace BDMM_DataAccess
             }
         }
     }
+  
+public static class DynamicConnection
+    {
+        private static string configFile = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "MyApp", "server.txt");
+
+        private static string[] possibleServers = new string[]
+        {
+        @".",
+        @".\SQLEXPRESS",
+        @"(localdb)\MSSQLLocalDB"
+        };
+
+        // ✅ قراءة السيرفر إذا كان محفوظ مسبقًا
+        private static string LoadSavedServer()
+        {
+            try
+            {
+                if (File.Exists(configFile))
+                    return File.ReadAllText(configFile).Trim();
+            }
+            catch { }
+            return null;
+        }
+
+        // ✅ حفظ السيرفر بعد اكتشافه
+        private static void SaveServer(string server)
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(configFile));
+                File.WriteAllText(configFile, server);
+            }
+            catch { }
+        }
+
+        // ✅ البحث مرة واحدة فقط إذا لم يكن محفوظ
+        private static string DetectServer()
+        {
+            foreach (var server in possibleServers)
+            {
+                try
+                {
+                    using (var conn = new SqlConnection($"Server={server};Database=master;Integrated Security=True;Connection Timeout=1"))
+                    {
+                        conn.Open();
+                        SaveServer(server); // ← تخزين
+                        return server;
+                    }
+                }
+                catch { }
+            }
+            return null;
+        }
+
+        // ✅ الحصول على السيرفر النهائي
+        private static string GetServer()
+        {
+            string server = LoadSavedServer();
+            if (!string.IsNullOrEmpty(server))
+                return server;
+
+            return DetectServer();
+        }
+
+        public static string GetConnectionString(string databaseName)
+        {
+            string server = GetServer();
+            if (server == null)
+                throw new Exception("⚠️ لا يوجد SQL Server مثبت أو يعمل على هذا الجهاز.");
+
+            return $"Server={server};Database={databaseName};Integrated Security=True;";
+        }
+
+        public static string GetMasterConnectionString()
+        {
+            string server = GetServer();
+            if (server == null)
+                throw new Exception("⚠️ لا يوجد SQL Server مثبت أو يعمل على هذا الجهاز.");
+
+            return $"Server={server};Database=master;User Id=sa;Password=sa123456;";
+        }
+    }
 }
+

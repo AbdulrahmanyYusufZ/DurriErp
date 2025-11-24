@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmFinancialCustody : Form
+    public partial class frmFinancialCustody : BaseForm
     {
         public frmFinancialCustody()
         {
@@ -61,7 +61,7 @@ namespace BDMM_System
                 dgvEmployee.Columns[7].HeaderText = "ملاحظات";
                 dgvEmployee.Columns[7].Width = 270;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
             cbFilterBy.Visible = true;
         }

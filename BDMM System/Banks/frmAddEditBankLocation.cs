@@ -13,7 +13,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditBankLocation : Form
+    public partial class frmAddEditBankLocation : BaseForm
     {
         public frmAddEditBankLocation(string BankName)
         {
@@ -43,7 +43,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             txtBranchName.Text = "";
             txtLocation.Text = "";
         }

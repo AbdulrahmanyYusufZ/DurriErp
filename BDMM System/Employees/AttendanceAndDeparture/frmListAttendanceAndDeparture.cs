@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListAttendanceAndDeparture : Form
+    public partial class frmListAttendanceAndDeparture : BaseForm
     {
         public frmListAttendanceAndDeparture()
         {
@@ -93,7 +93,7 @@ namespace BDMM_System
 
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.Visible = true;
             lblRecordsCount.Visible = true;
             label2.Visible = true;

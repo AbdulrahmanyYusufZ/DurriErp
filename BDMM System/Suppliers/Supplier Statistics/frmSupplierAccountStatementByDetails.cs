@@ -15,7 +15,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmSupplierAccountStatementByDetails : Form
+    public partial class frmSupplierAccountStatementByDetails : BaseForm
     {
         public frmSupplierAccountStatementByDetails(short SuppierID)
         {
@@ -68,7 +68,7 @@ namespace BDMM_System
             dgvProducts.Columns[7].Width = 0;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
             dgvProducts.Columns[2].Visible = false;
             dgvProducts.Columns[6].Visible = false;

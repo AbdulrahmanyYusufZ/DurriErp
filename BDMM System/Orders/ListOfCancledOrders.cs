@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class ListOfCancledOrders : Form
+    public partial class ListOfCancledOrders : BaseForm
     {
         public ListOfCancledOrders()
         {
@@ -60,7 +60,7 @@ namespace BDMM_System
             dgvOrderRequested.Columns[7].HeaderText = "تم بواسطة";
             dgvOrderRequested.Columns[7].Width = 120;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.Visible = true;
             btnPrevious.Visible = true;
             btnNext.Visible = true;

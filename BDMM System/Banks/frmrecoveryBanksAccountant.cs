@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmrecoveryBanksAccountant : Form
+    public partial class frmrecoveryBanksAccountant : BaseForm
     {
         public frmrecoveryBanksAccountant()
         {
@@ -211,7 +211,7 @@ namespace BDMM_System
         private void frmrecoveryBanksAccountant_Load(object sender, EventArgs e)
         {
             _RefreshPersonalBankAccounts();
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void toolStripMenuItem2_Click(object sender, EventArgs e)

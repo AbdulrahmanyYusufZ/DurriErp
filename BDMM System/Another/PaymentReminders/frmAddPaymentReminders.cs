@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddPaymentReminders : Form
+    public partial class frmAddPaymentReminders : BaseForm
     {
         public frmAddPaymentReminders()
         {
@@ -22,7 +22,7 @@ namespace BDMM_System
         }
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
              cbSellType.SelectedIndex = 0;
             dtNextPaymentDate.MinDate = DateTime.Now;

@@ -20,7 +20,8 @@ namespace BDMM_Buisness
             ref string TaxNumber,
             ref string LogoImagePath,
             ref string LogoTextPath,
-            ref string backupPath)        
+            ref string backupPath,
+            ref string language)        
         {
             return clsclsMainSettingsDataLayer.FindAllSettings(
             ref DefaultSaleReturnDuration,
@@ -34,7 +35,8 @@ namespace BDMM_Buisness
             ref  TaxNumber,
             ref LogoImagePath,
             ref backupPath,
-            ref LogoTextPath);
+            ref LogoTextPath,
+            ref language);
         }
         public static bool UpdateMainSettings(short DefaultSaleReturnDuration,
             short Tax,
@@ -47,7 +49,8 @@ namespace BDMM_Buisness
             string TaxNumber,
             string LogoImagePath,
             string backupPath,
-            string LogoTextPath)
+            string LogoTextPath,
+            string language)
         {
             return clsclsMainSettingsDataLayer.UpdateMainSettings(
             DefaultSaleReturnDuration,
@@ -61,7 +64,8 @@ namespace BDMM_Buisness
             TaxNumber,
             LogoImagePath,
             backupPath,
-            LogoTextPath);
+            LogoTextPath,
+            language);
         }
          
         public static string GetValueInSetingByName(string ProcessDefinition)

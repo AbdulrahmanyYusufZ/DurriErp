@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmStatisticsForEmployeeAttendance : Form
+    public partial class frmStatisticsForEmployeeAttendance : BaseForm
     {
         public frmStatisticsForEmployeeAttendance()
         {
@@ -73,7 +73,7 @@ namespace BDMM_System
             }
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             nupMounth.Visible = true;
             nupYear.Visible = true;
             lblRecordsCount.Visible = true;

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddCashPayment : Form
+    public partial class frmAddCashPayment : BaseForm
     {
         public frmAddCashPayment(enMode Mode)
         {
@@ -402,7 +402,7 @@ namespace BDMM_System
         }
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtNoteCheak.Text = "";
             lbUserName.Text = clsGlobal.CurrentUser.EmployeeInfo.PersonInfo.Name;

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListProducts : Form
+    public partial class frmListProducts : BaseForm
     {
         public frmListProducts()
         {
@@ -102,7 +102,7 @@ namespace BDMM_System
                 cbPageOrAll.SelectedIndex = 1;
                 txtFilterValue_TextChanged(null, null);
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.Visible = true;
             lbMessageRecord.Visible = true;
             lblRecordsCount.Visible = true;

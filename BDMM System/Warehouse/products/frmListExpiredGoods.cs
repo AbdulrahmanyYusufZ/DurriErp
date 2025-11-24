@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListExpiredGoods : Form
+    public partial class frmListExpiredGoods : BaseForm
     {
         public frmListExpiredGoods()
         {
@@ -80,7 +80,7 @@ namespace BDMM_System
 
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             lbMessageRecord.Visible = true;
             lblRecordsCount.Visible = true;
 

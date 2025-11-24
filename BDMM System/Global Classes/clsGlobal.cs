@@ -19,13 +19,14 @@ namespace BDMMSystem
         public enum enDefaultLanguage
         {
             Arabic = 1,English = 2
-        }
-
-
+        } 
         public static enDefaultLanguage CurrentLanguage = enDefaultLanguage.Arabic;
 
-        public static string  DefaultLanguage ;
-        
+        public static string  DefaultLanguage;
+
+        public static string CompanyName = clsMainSettings.GetValueInSetingByName("Company Name");
+        public static string logoImage = clsMainSettings.GetValueInSetingByName("LogoImagePath");
+
         public static bool RememberUsernameAndPassword(string Username, string Password)
         {
             try

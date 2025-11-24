@@ -14,7 +14,7 @@ using System.Windows.Forms;
 namespace BDMM_System
 {
 
-    public partial class frmReceiveCashing : Form
+    public partial class frmReceiveCashing : BaseForm
     {
         public frmReceiveCashing(enMode Mode)
         {
@@ -48,7 +48,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtNoteCheak.Text = "";
             txtAmount.Text = "";

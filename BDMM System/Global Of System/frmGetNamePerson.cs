@@ -12,7 +12,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmGetNamePerson : Form
+    public partial class frmGetNamePerson : BaseForm
     {
         public frmGetNamePerson(enMode Who,enMode DefualtSelect = enMode.Client)
         {

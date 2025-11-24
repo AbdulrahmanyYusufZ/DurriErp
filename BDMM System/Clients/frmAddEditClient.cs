@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditClient : Form
+    public partial class frmAddEditClient : BaseForm
     {
         public frmAddEditClient()
         {
@@ -57,7 +57,7 @@ namespace BDMM_System
             lbName.Text = "اضافة عميل جديد";
             txtAddress.Text = "";
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
 
             _FillClientTypesInComoboBox();

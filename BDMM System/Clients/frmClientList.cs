@@ -16,7 +16,7 @@ using System.Diagnostics;
 
 namespace BDMM_System
 {
-    public partial class frmClientList : Form
+    public partial class frmClientList : BaseForm
     {
         public frmClientList()
         {
@@ -94,11 +94,11 @@ namespace BDMM_System
 
                 dgvClients.Columns[6].HeaderText = "تصنيف العميل";
                 dgvClients.Columns[6].Width = 133;
-                clsFormat.FormStyler.ApplyStandardStyle(this);
+                
             }
              
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.Visible = true;
             cbPageOrAll.Visible = true;
             btnPrevious.Visible = true;

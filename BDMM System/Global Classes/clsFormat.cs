@@ -40,10 +40,14 @@ namespace BDMMSystem
         }
 
 
-        public static string FormatNumberWithCommas(decimal Number)
+        public static string FormatNumberWithCommas(decimal? number)
         {
-            return Number.ToString("N2", CultureInfo.InvariantCulture);
+            if (number == null)
+                return "0.00";    
+
+            return number.Value.ToString("N2", CultureInfo.InvariantCulture);
         }
+
         public static string RemoveCommas(string NumberString)
         {
 
@@ -256,7 +260,7 @@ namespace BDMMSystem
 
         public static class FormStyler
         {
-   
+    
             public static void ApplyStandardStyle(Form form)
             {
                 form.AutoScaleMode = AutoScaleMode.Dpi;

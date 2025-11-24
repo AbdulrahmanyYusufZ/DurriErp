@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListPaymentReminders : Form
+    public partial class frmListPaymentReminders : BaseForm
     {
         public frmListPaymentReminders()
         {
@@ -56,7 +56,7 @@ namespace BDMM_System
             dgvProducts.Columns[7].HeaderText = "الموظف";
             dgvProducts.Columns[7].Width = 160;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
             dgvProducts.Columns[4].Visible = false;
            cbFilterBy.SelectedIndex = 0;

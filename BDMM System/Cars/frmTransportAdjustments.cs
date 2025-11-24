@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmTransportAdjustments : Form
+    public partial class frmTransportAdjustments : BaseForm
     {
         public frmTransportAdjustments()
         {
@@ -78,7 +78,7 @@ namespace BDMM_System
 
             cbFilterBy.Visible = true;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
         }
 

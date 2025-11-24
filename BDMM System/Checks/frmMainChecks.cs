@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmMainChecks : Form
+    public partial class frmMainChecks : BaseForm
     {
         public frmMainChecks()
         {

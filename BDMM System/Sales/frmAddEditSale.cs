@@ -18,7 +18,7 @@ using static BDMM_Buisness.clsSale;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditSale : Form
+    public partial class frmAddEditSale : BaseForm
     {
         public frmAddEditSale()
         {
@@ -100,7 +100,7 @@ namespace BDMM_System
         }
         private async Task _ResetDefaultValue()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             txtName.Text = "";
 
             txtNote.Text = "";
@@ -1956,11 +1956,9 @@ namespace BDMM_System
 
         private void btnPrint_Click(object sender, EventArgs e)
         {
-            ((Form)printPreviewDialog1).WindowState = FormWindowState.Maximized; // Maximized
-            if (printPreviewDialog1.ShowDialog() == DialogResult.OK)
-            {
-                printDocument1.Print();
-            }
+            frmViewInvoice frmViewInvoice = new frmViewInvoice(_Sale.SaleID);
+
+            frmViewInvoice.ShowDialog();
         }
 
         private void printDocument1_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmrecoveryProducts : Form
+    public partial class frmrecoveryProducts : BaseForm
     {
         public frmrecoveryProducts()
         {
@@ -76,7 +76,7 @@ namespace BDMM_System
             dgvProducts.Columns[4].HeaderText = "اختيار";
             dgvProducts.Columns[4].Width = 145;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             dgvProducts.Columns[0].ReadOnly = true;
             dgvProducts.Columns[1].ReadOnly = true;
             dgvProducts.Columns[2].ReadOnly = true;

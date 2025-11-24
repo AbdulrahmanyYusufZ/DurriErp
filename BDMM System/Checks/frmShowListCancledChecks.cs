@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmShowListCancledChecks : Form
+    public partial class frmShowListCancledChecks : BaseForm
     {
         public frmShowListCancledChecks(enMode mode)
         {
@@ -183,7 +183,7 @@ namespace BDMM_System
                     dgvActivedChecks.Columns[6].Width = 195;
 
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0;
         }
 

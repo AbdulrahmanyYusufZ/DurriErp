@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditSupplierType : Form
+    public partial class frmAddEditSupplierType : BaseForm
     {
         public frmAddEditSupplierType()
         {
@@ -36,7 +36,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             txtName.Text = "";
 
             lbName.Text = "اضافة نوع جديد";

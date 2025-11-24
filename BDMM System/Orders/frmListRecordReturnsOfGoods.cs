@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListRecordReturnsOfGoods : Form
+    public partial class frmListRecordReturnsOfGoods : BaseForm
     {
         public frmListRecordReturnsOfGoods()
         {
@@ -52,7 +52,7 @@ namespace BDMM_System
                 dgvClients.Columns[4].Width = 230;
 
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             btnPrevious.Visible = true;
             btnNext.Visible = true;
             txtPageNumber.Visible = true;

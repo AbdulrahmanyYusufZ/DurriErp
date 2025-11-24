@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmBankTransferTo : Form
+    public partial class frmBankTransferTo : BaseForm
     {
         public frmBankTransferTo(enMode Mode)
         {
@@ -475,7 +475,7 @@ namespace BDMM_System
         private void _ResetDefualtValues()
         {
             //    lbNameBank.Text = "";
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtNoteCheak.Text = "";
             lbUserName.Text = clsGlobal.CurrentUser.EmployeeInfo.PersonInfo.Name;

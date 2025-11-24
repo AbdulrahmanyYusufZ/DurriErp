@@ -15,7 +15,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditCheck : Form
+    public partial class frmAddEditCheck : BaseForm
     {
 
 
@@ -138,7 +138,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             lbNameBank.Text = "";
             lbReleaseDate.Text = DateTime.Now.Year.ToString() + " - " + DateTime.Now.Month.ToString() + " - " + DateTime.Now.Day.ToString();
             txtFromBankCheck.Text = "";

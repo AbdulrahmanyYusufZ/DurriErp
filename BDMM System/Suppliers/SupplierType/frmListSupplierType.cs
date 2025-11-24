@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListSupplierType : Form
+    public partial class frmListSupplierType : BaseForm
     {
         public frmListSupplierType()
         {
@@ -47,7 +47,7 @@ namespace BDMM_System
                 dgvSupplierType.Columns[3].Width = 180;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

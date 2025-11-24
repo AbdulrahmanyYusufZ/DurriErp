@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListClientType : Form
+    public partial class frmListClientType : BaseForm
     {
         public frmListClientType()
         {
@@ -46,7 +46,7 @@ namespace BDMM_System
             dgvClientType.Columns[3].HeaderText = "عدد مرات الشراء";
             dgvClientType.Columns[3].Width = 130;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

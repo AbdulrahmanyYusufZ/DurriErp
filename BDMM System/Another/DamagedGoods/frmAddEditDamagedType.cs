@@ -14,7 +14,7 @@ using BDMMSystem;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditDamagedType : Form
+    public partial class frmAddEditDamagedType : BaseForm
     {
         public frmAddEditDamagedType()
         {
@@ -41,7 +41,7 @@ namespace BDMM_System
         {
             txtName.Text = OldDamageTypeName;
             label1.Text = "تعديل سبب اهلاك";
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
         private void frmAddEditDamagedType_Load(object sender, EventArgs e)
         { 

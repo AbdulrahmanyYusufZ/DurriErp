@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmComprehensiveFinancialStatistics : Form
+    public partial class frmComprehensiveFinancialStatistics : BaseForm
     {
         public frmComprehensiveFinancialStatistics()
         {
@@ -23,7 +23,7 @@ namespace BDMM_System
         private async Task _LoadData()
         {
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             byte? month = null;
             short year = (short)nupYear.Value;
 

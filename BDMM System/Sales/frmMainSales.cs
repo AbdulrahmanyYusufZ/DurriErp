@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmMainSales : Form
+    public partial class frmMainSales : BaseForm
     {
         public frmMainSales()
         {

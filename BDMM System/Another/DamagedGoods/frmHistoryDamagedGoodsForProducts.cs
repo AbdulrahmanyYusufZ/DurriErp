@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmHistoryDamagedGoodsForProducts : Form
+    public partial class frmHistoryDamagedGoodsForProducts : BaseForm
     {
         public frmHistoryDamagedGoodsForProducts(int ProductID, bool InThisYear)
         {
@@ -72,7 +72,7 @@ namespace BDMM_System
                 dgvProducts.Columns[5].Width = 165;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
         }
 

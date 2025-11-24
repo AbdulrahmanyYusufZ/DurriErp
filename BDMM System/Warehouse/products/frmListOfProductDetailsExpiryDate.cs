@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListOfProductDetailsExpiryDate : Form
+    public partial class frmListOfProductDetailsExpiryDate : BaseForm
     {
 
         public frmListOfProductDetailsExpiryDate(string ProductName,string WareHouse,string MeasuringUnit)
@@ -195,7 +195,7 @@ namespace BDMM_System
             {
                 FillThePreviousGoods();
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void txtAmount_KeyPress(object sender, KeyPressEventArgs e)

@@ -12,13 +12,13 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmMainSections : Form
+    public partial class frmMainSections : BaseForm
     {
         public frmMainSections()
         {
             InitializeComponent();
             frmMainSectionGlobal = this;
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         public static frmMainSections frmMainSectionGlobal;

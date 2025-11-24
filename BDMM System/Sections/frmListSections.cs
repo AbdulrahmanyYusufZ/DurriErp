@@ -16,7 +16,7 @@ using PdfiumViewer;
 
 namespace BDMM_System
 {
-    public partial class frmListSections : Form
+    public partial class frmListSections : BaseForm
     {
         public frmListSections()
         {
@@ -86,7 +86,7 @@ namespace BDMM_System
             dgvSection.Columns[9].Width = 100;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
 

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmVacationEmployee : Form
+    public partial class frmVacationEmployee : BaseForm
     {
         public frmVacationEmployee()
         {
@@ -86,7 +86,7 @@ namespace BDMM_System
             dgvVacationsRecord.Columns[8].Visible = false;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             dgvVacationsRecord.Visible = true;
             
             cbPageOrAll.SelectedIndex = 0;

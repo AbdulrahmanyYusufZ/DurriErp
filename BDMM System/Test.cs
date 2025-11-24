@@ -12,7 +12,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 namespace BDMM_System
 {
-    public partial class Test : Form
+    public partial class Test : BaseForm
     {
         public Test()
         {

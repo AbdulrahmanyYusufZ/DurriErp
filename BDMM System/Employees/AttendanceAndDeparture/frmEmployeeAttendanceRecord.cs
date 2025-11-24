@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmEmployeeAttendanceRecord : Form
+    public partial class frmEmployeeAttendanceRecord : BaseForm
     {
         public frmEmployeeAttendanceRecord(short EmployeeID)
         {
@@ -63,7 +63,7 @@ namespace BDMM_System
 
              
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
             nupMounth.Visible = true;
             nupYear.Visible = true;

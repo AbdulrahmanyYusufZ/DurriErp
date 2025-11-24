@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmViewInvoiceForTheReturnOfGoods : Form
+    public partial class frmViewInvoiceForTheReturnOfGoods : BaseForm
     {
         public frmViewInvoiceForTheReturnOfGoods(int GoodsReturnedID , string Amount)
         {
@@ -54,7 +54,7 @@ namespace BDMM_System
                 dgvClients.Columns[5].Width = 150;
 
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             lbTotalPrice.Text = _Amount;
         }
     }

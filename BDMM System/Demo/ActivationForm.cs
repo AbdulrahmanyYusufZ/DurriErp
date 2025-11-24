@@ -13,7 +13,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace BDMM_System
 {
-    partial class ActivationForm : Form
+    partial class ActivationForm : BaseForm
     {
         public ActivationForm()
         {
@@ -46,7 +46,7 @@ namespace BDMM_System
         private void ActivationForm_Load(object sender, EventArgs e)
         {
             txtMacAddress.Text = clsTrialManager.GetMacAddress();
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void btnCopy_Click(object sender, EventArgs e)

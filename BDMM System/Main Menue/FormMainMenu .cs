@@ -113,7 +113,7 @@ namespace BDMM_System
             childForm.BringToFront();
             childForm.Show();
             lblTitleChildForm.Text = NameForm;
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
         }
       

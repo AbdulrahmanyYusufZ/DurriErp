@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListOrdersRequested : Form
+    public partial class frmListOrdersRequested : BaseForm
     {
         public frmListOrdersRequested()
         {
@@ -65,7 +65,7 @@ namespace BDMM_System
             dgvOrderRequested.Columns[8].HeaderText = "تم بواسطة";
             dgvOrderRequested.Columns[8].Width = 140;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             dgvOrderRequested.Columns[7].Visible = false;
             cbFilterBy.Visible = true;
              

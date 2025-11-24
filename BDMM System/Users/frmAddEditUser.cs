@@ -13,7 +13,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditUser : Form
+    public partial class frmAddEditUser : BaseForm
     {
         public frmAddEditUser()
         {
@@ -66,7 +66,7 @@ namespace BDMM_System
         }
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             _DisableTabs(); tabPage1.Enabled = true;
 
             if (Mode == enMode.AddNew)

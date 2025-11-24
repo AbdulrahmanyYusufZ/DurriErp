@@ -15,7 +15,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditWareHouse : Form
+    public partial class frmAddEditWareHouse : BaseForm
     {
         public frmAddEditWareHouse()
         {
@@ -77,7 +77,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             txtName.Text = "";
             txtPhone.Text = "";
             txtAddress.Text = "";

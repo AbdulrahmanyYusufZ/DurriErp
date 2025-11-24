@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmStatisticsPerUsersForOrders : Form
+    public partial class frmStatisticsPerUsersForOrders : BaseForm
     {
         public frmStatisticsPerUsersForOrders()
         {
@@ -56,7 +56,7 @@ namespace BDMM_System
             dgvProducts.Columns[5].HeaderText = "في الخدمة";
             dgvProducts.Columns[5].Width = 130;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

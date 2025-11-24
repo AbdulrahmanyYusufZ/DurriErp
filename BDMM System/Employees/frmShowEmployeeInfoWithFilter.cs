@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmShowEmployeeInfoWithFilter : Form
+    public partial class frmShowEmployeeInfoWithFilter : BaseForm
     {
         public frmShowEmployeeInfoWithFilter()
         {

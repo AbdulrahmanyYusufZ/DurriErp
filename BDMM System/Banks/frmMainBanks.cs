@@ -13,7 +13,7 @@ using static BDMM_Buisness.clsSale;
 
 namespace BDMM_System
 {
-    public partial class frmMainBanks : Form
+    public partial class frmMainBanks : BaseForm
     {
         public frmMainBanks()
         {

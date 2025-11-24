@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmShowClientInfo : Form
+    public partial class frmShowClientInfo : BaseForm
     {
         public frmShowClientInfo(int ClientID)
         {

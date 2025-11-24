@@ -16,7 +16,7 @@ using BDMMSystem;
 
 namespace BDMM_System
 {
-    public partial class frmTransferringGoodsBetweenWarehouses : Form
+    public partial class frmTransferringGoodsBetweenWarehouses : BaseForm
     {
         public frmTransferringGoodsBetweenWarehouses(
             //int ProductID,string ProductName, string MeasuringUnit ,string WareHouse,decimal Quantity

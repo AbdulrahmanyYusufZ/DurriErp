@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmHistoryOfOrdersFromSupplier : Form
+    public partial class frmHistoryOfOrdersFromSupplier : BaseForm
     {
         public frmHistoryOfOrdersFromSupplier(short SupplierID)
         {
@@ -90,7 +90,7 @@ namespace BDMM_System
                 dgvProducts.Columns[6].HeaderText = "الموظف";
                 dgvProducts.Columns[6].Width = 160;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
         }
 

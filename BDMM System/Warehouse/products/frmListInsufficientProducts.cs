@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListInsufficientProducts : Form
+    public partial class frmListInsufficientProducts : BaseForm
     {
         public frmListInsufficientProducts()
         {
@@ -73,7 +73,7 @@ namespace BDMM_System
 
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
             cbFilterBy.Visible = true;
             lbMessageRecord.Visible = true;

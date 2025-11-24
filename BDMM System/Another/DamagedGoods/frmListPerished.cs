@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListPerished : Form
+    public partial class frmListPerished : BaseForm
     {
         public frmListPerished()
         {
@@ -66,7 +66,7 @@ namespace BDMM_System
                 dgvProducts.Columns[8].Width = 136;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmHistoryOfSalesFromUserID : Form
+    public partial class frmHistoryOfSalesFromUserID : BaseForm
     {
         public frmHistoryOfSalesFromUserID(short UserID)
         {
@@ -88,7 +88,7 @@ namespace BDMM_System
             dgvProducts.Columns[6].HeaderText = "الخصم";
             dgvProducts.Columns[6].Width = 130;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
         }
 

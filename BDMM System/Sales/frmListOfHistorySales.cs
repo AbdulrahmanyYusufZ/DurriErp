@@ -15,7 +15,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListOfHistorySales : Form
+    public partial class frmListOfHistorySales : BaseForm
     {
         public frmListOfHistorySales(enMode Mode)
         {
@@ -279,7 +279,7 @@ namespace BDMM_System
                 ToolReturnTheGoodsInFull.Visible = false;
             }
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0;
         }
 

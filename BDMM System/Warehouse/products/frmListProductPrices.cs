@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListProductPrices : Form
+    public partial class frmListProductPrices : BaseForm
     {
         public frmListProductPrices(int _ProductID)
         {
@@ -47,7 +47,7 @@ namespace BDMM_System
             dgvProductPricrs.Columns[3].HeaderText = "تم بواسطة";
             dgvProductPricrs.Columns[3].Width = 105;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void btnClose_Click(object sender, EventArgs e)

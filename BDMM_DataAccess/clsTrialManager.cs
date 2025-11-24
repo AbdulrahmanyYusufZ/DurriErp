@@ -263,8 +263,11 @@ namespace BDMM_DataAccess
         }
 
         public static string GenerateSignature(string macAddress, DateTime today, DateTime yesterday)
-        {
-            string input = macAddress + today.ToShortDateString() + yesterday.ToShortDateString() + SecretKey;
+        { 
+            string fixedToday = today.ToString("yyyyMMdd");
+            string fixedYesterday = yesterday.ToString("yyyyMMdd");
+
+            string input = macAddress + fixedToday + fixedYesterday + SecretKey;
 
             using (SHA256 sha = SHA256.Create())
             {
@@ -275,8 +278,22 @@ namespace BDMM_DataAccess
 
         public static string GetMacAddress()
         {
-            return new DeviceIdBuilder().AddMacAddress().ToString();
+            // ابحث فقط عن Wi-Fi أو Ethernet الحقيقي
+            var nic = NetworkInterface
+                .GetAllNetworkInterfaces()
+                .Where(n =>
+                    (n.NetworkInterfaceType == NetworkInterfaceType.Wireless80211 ||
+                     n.NetworkInterfaceType == NetworkInterfaceType.Ethernet) &&
+                    n.GetPhysicalAddress().ToString().Length == 12
+                )
+                .FirstOrDefault();
+
+            return nic != null
+                ? nic.GetPhysicalAddress().ToString()
+                : "UNKNOWN";
         }
+
+
 
 
         public static int AddNewActivation(string MacAddress, string ActivationCode)
@@ -340,10 +357,6 @@ namespace BDMM_DataAccess
             }
 
             return ActivationCode;
-        }
-
-
-
-
+        }  
     }
 }

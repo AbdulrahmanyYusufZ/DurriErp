@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditClientType : Form
+    public partial class frmAddEditClientType : BaseForm
     {
         public frmAddEditClientType()
         {
@@ -47,7 +47,7 @@ namespace BDMM_System
                 _ClientType = clsClientType.Find(_ClientTypeID);
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
         }
 

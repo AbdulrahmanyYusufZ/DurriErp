@@ -13,7 +13,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditBanks : Form
+    public partial class frmAddEditBanks : BaseForm
     {
         public frmAddEditBanks()
         {
@@ -82,7 +82,7 @@ namespace BDMM_System
                 txtName.Text = _BankName; 
                 Task Task2 = _RefreshBanks();
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private bool _Valadition()

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListValuesOfPurchasesPerClients : Form
+    public partial class frmListValuesOfPurchasesPerClients : BaseForm
     {
         public frmListValuesOfPurchasesPerClients()
         {
@@ -56,7 +56,7 @@ namespace BDMM_System
             dgvProducts.Columns[5].HeaderText = "تصنيف العميل";
             dgvProducts.Columns[5].Width = 160;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

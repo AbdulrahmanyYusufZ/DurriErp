@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmVacationsHistory : Form
+    public partial class frmVacationsHistory : BaseForm
     {
         public frmVacationsHistory()
         {
@@ -90,7 +90,7 @@ namespace BDMM_System
                 dgvVacationsRecord.Columns[6].Width = 140;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
             cbPageOrAll.SelectedIndex = 0;
             cbPageOrAll.Visible = true;

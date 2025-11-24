@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmHistoryGoodsTransferBetweenWareHouses : Form
+    public partial class frmHistoryGoodsTransferBetweenWareHouses : BaseForm
     {
         public frmHistoryGoodsTransferBetweenWareHouses()
         {
@@ -66,7 +66,7 @@ namespace BDMM_System
             
             cbPageOrAll.SelectedIndex = 0;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.Visible = true;
             cbPageOrAll.Visible = true;
             btnPrevious.Visible = true;

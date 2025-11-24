@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmHistoryPricesForProducts : Form
+    public partial class frmHistoryPricesForProducts : BaseForm
     {
         public frmHistoryPricesForProducts(int ProductID , string ProductName)
         {
@@ -63,7 +63,7 @@ namespace BDMM_System
             dgvPriceOfProduuct.Columns[4].HeaderText = "(التاريخ) الى ";
             dgvPriceOfProduuct.Columns[4].Width = 180;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0;
         }
 

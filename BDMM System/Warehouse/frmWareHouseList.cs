@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmWareHouseList : Form
+    public partial class frmWareHouseList : BaseForm
     {
         public frmWareHouseList()
         {
@@ -51,7 +51,7 @@ namespace BDMM_System
                 dgvWareHouse.Columns[5].HeaderText = "قيمة المخزن";
                 dgvWareHouse.Columns[5].Width = 240;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void ToolcmDeleteWareHouse_Click(object sender, EventArgs e)

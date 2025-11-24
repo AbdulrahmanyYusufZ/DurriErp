@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListSupplier : Form
+    public partial class frmListSupplier : BaseForm
     {
         public frmListSupplier()
         {
@@ -70,7 +70,7 @@ namespace BDMM_System
             txtPageNumber.Text = _PageNumber.ToString();
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.Visible = true;
             cbPageOrAll.Visible = true;
             lbRecord.Visible = true;

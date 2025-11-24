@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditSection : Form
+    public partial class frmAddEditSection : BaseForm
     {
         public frmAddEditSection()
         {
@@ -54,7 +54,7 @@ namespace BDMM_System
             else
                 _Section = clsSection.Find(_SectionID);
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void _LoadData()

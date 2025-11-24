@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListOfPrevioustransactionsCashing : Form
+    public partial class frmListOfPrevioustransactionsCashing : BaseForm
     {
         public frmListOfPrevioustransactionsCashing()
         {
@@ -142,7 +142,7 @@ namespace BDMM_System
                 //     dgvSupplier.Columns[6].HeaderText = "الموظف";
                 //    dgvSupplier.Columns[6].Width = 130;
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0;
 
             cbFilterBy.Visible = true;

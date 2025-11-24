@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListMergeCustody : Form
+    public partial class frmListMergeCustody : BaseForm
     {
         public frmListMergeCustody(string NameEmployee,int MainCustodyID)
         {
@@ -63,7 +63,7 @@ namespace BDMM_System
                 dgvMergeCustody.Columns[4].HeaderText = "اختيار";
                 dgvMergeCustody.Columns[4].Width = 70;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private string _GetTheEntireInvoice()

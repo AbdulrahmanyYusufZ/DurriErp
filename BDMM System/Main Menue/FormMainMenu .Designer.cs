@@ -80,7 +80,7 @@
             this.panelMenu.Controls.Add(this.panelLogo);
             this.panelMenu.Dock = System.Windows.Forms.DockStyle.Right;
             this.panelMenu.Location = new System.Drawing.Point(1480, 0);
-            this.panelMenu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelMenu.Margin = new System.Windows.Forms.Padding(4);
             this.panelMenu.Name = "panelMenu";
             this.panelMenu.Size = new System.Drawing.Size(293, 1055);
             this.panelMenu.TabIndex = 0;
@@ -97,8 +97,8 @@
             this.btnAccountSetting.IconColor = System.Drawing.Color.White;
             this.btnAccountSetting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnAccountSetting.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAccountSetting.Location = new System.Drawing.Point(0, 1033);
-            this.btnAccountSetting.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAccountSetting.Location = new System.Drawing.Point(0, 991);
+            this.btnAccountSetting.Margin = new System.Windows.Forms.Padding(4);
             this.btnAccountSetting.Name = "btnAccountSetting";
             this.btnAccountSetting.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnAccountSetting.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -123,8 +123,8 @@
             this.btnSettings.IconColor = System.Drawing.Color.White;
             this.btnSettings.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnSettings.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSettings.Location = new System.Drawing.Point(0, 968);
-            this.btnSettings.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSettings.Location = new System.Drawing.Point(0, 926);
+            this.btnSettings.Margin = new System.Windows.Forms.Padding(4);
             this.btnSettings.Name = "btnSettings";
             this.btnSettings.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnSettings.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -149,8 +149,8 @@
             this.btnAnother.IconColor = System.Drawing.Color.White;
             this.btnAnother.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnAnother.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAnother.Location = new System.Drawing.Point(0, 903);
-            this.btnAnother.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAnother.Location = new System.Drawing.Point(0, 861);
+            this.btnAnother.Margin = new System.Windows.Forms.Padding(4);
             this.btnAnother.Name = "btnAnother";
             this.btnAnother.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnAnother.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -175,8 +175,8 @@
             this.btnCars.IconColor = System.Drawing.Color.White;
             this.btnCars.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCars.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnCars.Location = new System.Drawing.Point(0, 838);
-            this.btnCars.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnCars.Location = new System.Drawing.Point(0, 796);
+            this.btnCars.Margin = new System.Windows.Forms.Padding(4);
             this.btnCars.Name = "btnCars";
             this.btnCars.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnCars.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -202,8 +202,8 @@
             this.btnChecks.IconColor = System.Drawing.Color.White;
             this.btnChecks.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnChecks.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnChecks.Location = new System.Drawing.Point(0, 773);
-            this.btnChecks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnChecks.Location = new System.Drawing.Point(0, 731);
+            this.btnChecks.Margin = new System.Windows.Forms.Padding(4);
             this.btnChecks.Name = "btnChecks";
             this.btnChecks.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnChecks.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -228,8 +228,8 @@
             this.btnBanks.IconColor = System.Drawing.Color.White;
             this.btnBanks.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnBanks.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnBanks.Location = new System.Drawing.Point(0, 708);
-            this.btnBanks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnBanks.Location = new System.Drawing.Point(0, 666);
+            this.btnBanks.Margin = new System.Windows.Forms.Padding(4);
             this.btnBanks.Name = "btnBanks";
             this.btnBanks.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnBanks.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -253,8 +253,8 @@
             this.btnTreasurysList.IconColor = System.Drawing.Color.White;
             this.btnTreasurysList.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnTreasurysList.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnTreasurysList.Location = new System.Drawing.Point(0, 643);
-            this.btnTreasurysList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnTreasurysList.Location = new System.Drawing.Point(0, 601);
+            this.btnTreasurysList.Margin = new System.Windows.Forms.Padding(4);
             this.btnTreasurysList.Name = "btnTreasurysList";
             this.btnTreasurysList.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnTreasurysList.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -278,8 +278,8 @@
             this.btnOrder.IconColor = System.Drawing.Color.White;
             this.btnOrder.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnOrder.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnOrder.Location = new System.Drawing.Point(0, 578);
-            this.btnOrder.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnOrder.Location = new System.Drawing.Point(0, 536);
+            this.btnOrder.Margin = new System.Windows.Forms.Padding(4);
             this.btnOrder.Name = "btnOrder";
             this.btnOrder.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnOrder.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -303,8 +303,8 @@
             this.btnSales.IconColor = System.Drawing.Color.White;
             this.btnSales.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnSales.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSales.Location = new System.Drawing.Point(0, 513);
-            this.btnSales.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSales.Location = new System.Drawing.Point(0, 471);
+            this.btnSales.Margin = new System.Windows.Forms.Padding(4);
             this.btnSales.Name = "btnSales";
             this.btnSales.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnSales.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -328,8 +328,8 @@
             this.btnWareHouse.IconColor = System.Drawing.Color.White;
             this.btnWareHouse.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnWareHouse.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnWareHouse.Location = new System.Drawing.Point(0, 448);
-            this.btnWareHouse.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnWareHouse.Location = new System.Drawing.Point(0, 406);
+            this.btnWareHouse.Margin = new System.Windows.Forms.Padding(4);
             this.btnWareHouse.Name = "btnWareHouse";
             this.btnWareHouse.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnWareHouse.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -353,8 +353,8 @@
             this.btnSections.IconColor = System.Drawing.Color.White;
             this.btnSections.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnSections.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSections.Location = new System.Drawing.Point(0, 383);
-            this.btnSections.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSections.Location = new System.Drawing.Point(0, 341);
+            this.btnSections.Margin = new System.Windows.Forms.Padding(4);
             this.btnSections.Name = "btnSections";
             this.btnSections.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnSections.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -379,8 +379,8 @@
             this.btnUsers.IconColor = System.Drawing.Color.White;
             this.btnUsers.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnUsers.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnUsers.Location = new System.Drawing.Point(0, 318);
-            this.btnUsers.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnUsers.Location = new System.Drawing.Point(0, 276);
+            this.btnUsers.Margin = new System.Windows.Forms.Padding(4);
             this.btnUsers.Name = "btnUsers";
             this.btnUsers.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnUsers.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -405,8 +405,8 @@
             this.btnSuppiler.IconColor = System.Drawing.Color.White;
             this.btnSuppiler.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnSuppiler.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSuppiler.Location = new System.Drawing.Point(0, 253);
-            this.btnSuppiler.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSuppiler.Location = new System.Drawing.Point(0, 211);
+            this.btnSuppiler.Margin = new System.Windows.Forms.Padding(4);
             this.btnSuppiler.Name = "btnSuppiler";
             this.btnSuppiler.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnSuppiler.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -431,8 +431,8 @@
             this.btnClient.IconColor = System.Drawing.Color.White;
             this.btnClient.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnClient.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClient.Location = new System.Drawing.Point(0, 188);
-            this.btnClient.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClient.Location = new System.Drawing.Point(0, 146);
+            this.btnClient.Margin = new System.Windows.Forms.Padding(4);
             this.btnClient.Name = "btnClient";
             this.btnClient.Padding = new System.Windows.Forms.Padding(13, 0, 27, 0);
             this.btnClient.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -451,9 +451,9 @@
             this.panelLogo.Controls.Add(this.btnHome);
             this.panelLogo.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelLogo.Location = new System.Drawing.Point(0, 0);
-            this.panelLogo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelLogo.Margin = new System.Windows.Forms.Padding(4);
             this.panelLogo.Name = "panelLogo";
-            this.panelLogo.Size = new System.Drawing.Size(293, 188);
+            this.panelLogo.Size = new System.Drawing.Size(293, 146);
             this.panelLogo.TabIndex = 1;
             // 
             // btnHome
@@ -462,8 +462,8 @@
             this.btnHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(30)))), ((int)(((byte)(51)))));
             this.btnHome.BackgroundImage = global::BDMM_System.Properties.Resources.MyLogo_TranperantBackGround1;
             this.btnHome.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnHome.Location = new System.Drawing.Point(0, 0);
-            this.btnHome.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnHome.Location = new System.Drawing.Point(0, -21);
+            this.btnHome.Margin = new System.Windows.Forms.Padding(4);
             this.btnHome.Name = "btnHome";
             this.btnHome.Size = new System.Drawing.Size(293, 181);
             this.btnHome.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -480,7 +480,7 @@
             this.btnMinimize.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnMinimize.IconSize = 40;
             this.btnMinimize.Location = new System.Drawing.Point(1319, 4);
-            this.btnMinimize.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMinimize.Margin = new System.Windows.Forms.Padding(4);
             this.btnMinimize.Name = "btnMinimize";
             this.btnMinimize.Size = new System.Drawing.Size(47, 55);
             this.btnMinimize.TabIndex = 7;
@@ -496,7 +496,7 @@
             this.btnMaximize.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnMaximize.IconSize = 40;
             this.btnMaximize.Location = new System.Drawing.Point(1374, 0);
-            this.btnMaximize.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMaximize.Margin = new System.Windows.Forms.Padding(4);
             this.btnMaximize.Name = "btnMaximize";
             this.btnMaximize.Size = new System.Drawing.Size(47, 63);
             this.btnMaximize.TabIndex = 6;
@@ -513,7 +513,7 @@
             this.btnExit.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnExit.IconSize = 40;
             this.btnExit.Location = new System.Drawing.Point(1429, 4);
-            this.btnExit.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnExit.Margin = new System.Windows.Forms.Padding(4);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(47, 55);
             this.btnExit.TabIndex = 5;
@@ -531,7 +531,7 @@
             this.panelTitleBar.Controls.Add(this.iconCurrentChildForm);
             this.panelTitleBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTitleBar.Location = new System.Drawing.Point(0, 0);
-            this.panelTitleBar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelTitleBar.Margin = new System.Windows.Forms.Padding(4);
             this.panelTitleBar.Name = "panelTitleBar";
             this.panelTitleBar.Size = new System.Drawing.Size(1480, 63);
             this.panelTitleBar.TabIndex = 4;
@@ -540,7 +540,7 @@
             // progressBar1
             // 
             this.progressBar1.Location = new System.Drawing.Point(389, 14);
-            this.progressBar1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.progressBar1.Margin = new System.Windows.Forms.Padding(4);
             this.progressBar1.Name = "progressBar1";
             this.progressBar1.Size = new System.Drawing.Size(840, 28);
             this.progressBar1.TabIndex = 0;
@@ -567,7 +567,7 @@
             this.iconCurrentChildForm.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.iconCurrentChildForm.IconSize = 41;
             this.iconCurrentChildForm.Location = new System.Drawing.Point(0, 1);
-            this.iconCurrentChildForm.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.iconCurrentChildForm.Margin = new System.Windows.Forms.Padding(4);
             this.iconCurrentChildForm.Name = "iconCurrentChildForm";
             this.iconCurrentChildForm.Size = new System.Drawing.Size(59, 41);
             this.iconCurrentChildForm.TabIndex = 4;
@@ -578,7 +578,7 @@
             this.panelDesktop.BackColor = System.Drawing.Color.White;
             this.panelDesktop.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelDesktop.Location = new System.Drawing.Point(0, 63);
-            this.panelDesktop.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelDesktop.Margin = new System.Windows.Forms.Padding(4);
             this.panelDesktop.Name = "panelDesktop";
             this.panelDesktop.Size = new System.Drawing.Size(1480, 992);
             this.panelDesktop.TabIndex = 0;
@@ -594,7 +594,7 @@
             this.Controls.Add(this.panelDesktop);
             this.Controls.Add(this.panelTitleBar);
             this.Controls.Add(this.panelMenu);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FormMainMenu";
             this.Load += new System.EventHandler(this.FormMainMenu_Load);
             this.Resize += new System.EventHandler(this.FormMainMenu_Resize);

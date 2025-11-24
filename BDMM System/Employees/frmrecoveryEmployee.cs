@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmrecoveryEmployee : Form
+    public partial class frmrecoveryEmployee : BaseForm
     {
         public frmrecoveryEmployee()
         {
@@ -45,7 +45,7 @@ namespace BDMM_System
             dgvClients.Columns[3].Width = 195;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             dgvClients.Columns[0].ReadOnly = true;
             dgvClients.Columns[1].ReadOnly = true;
             dgvClients.Columns[2].ReadOnly = true;

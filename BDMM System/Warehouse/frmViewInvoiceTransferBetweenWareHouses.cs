@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmViewInvoiceTransferBetweenWareHouses : Form
+    public partial class frmViewInvoiceTransferBetweenWareHouses : BaseForm
     {
         public frmViewInvoiceTransferBetweenWareHouses(int TransferID)
         {
@@ -53,7 +53,7 @@ namespace BDMM_System
             dgvEmployee.Columns[5].HeaderText = "ملاحظات";
                 dgvEmployee.Columns[5].Width = 250;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             lblRecordsCount.Visible = true;
             label2.Visible = true;
         }

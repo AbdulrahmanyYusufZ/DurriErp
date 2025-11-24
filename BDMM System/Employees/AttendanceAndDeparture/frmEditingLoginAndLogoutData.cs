@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmEditingLoginAndLogoutData : Form
+    public partial class frmEditingLoginAndLogoutData : BaseForm
     {
         public frmEditingLoginAndLogoutData()
         {

@@ -15,7 +15,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmListUser : Form
+    public partial class frmListUser : BaseForm
     {
         public frmListUser()
         {
@@ -50,7 +50,7 @@ namespace BDMM_System
                 dgvClients.Columns[3].Width = 150;
 
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
         }
 

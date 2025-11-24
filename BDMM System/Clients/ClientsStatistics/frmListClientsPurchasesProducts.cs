@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListClientsPurchasesProducts : Form
+    public partial class frmListClientsPurchasesProducts : BaseForm
     {
         public frmListClientsPurchasesProducts(int ClientID)
         {
@@ -54,7 +54,7 @@ namespace BDMM_System
             dgvProducts.Columns[4].Width = 140;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
         }
 

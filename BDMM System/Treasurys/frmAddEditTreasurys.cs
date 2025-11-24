@@ -14,7 +14,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditTreasurys : Form
+    public partial class frmAddEditTreasurys : BaseForm
     {
         public frmAddEditTreasurys()
         {
@@ -35,7 +35,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             txtName.Text = "";
 
             if (Mode == enMode.AddNew)

@@ -650,7 +650,7 @@ namespace BDMM_DataAccess
 
         public static bool RestoreDatabase(string databaseName, string backupFilePath, ref string Error)
         {
-            string connStr = clsDataAccessSettings.MasterConnectionString; 
+            string connStr = clsDataAccessSettings.MasterConnectionString;
             if (string.IsNullOrEmpty(connStr))
             {
                 Error = "تعذر الاتصال بـ SQL Server.";
@@ -668,15 +668,13 @@ namespace BDMM_DataAccess
                 string logicalNameData = "";
                 string logicalNameLog = "";
 
-                // ⚙️ تحديد مسار آمن لحفظ ملفات قاعدة البيانات
                 string targetFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "MyApp", "Data");
-                Directory.CreateDirectory(targetFolder); // ينشئ المجلد إذا لم يكن موجودًا
+                Directory.CreateDirectory(targetFolder);
 
                 using (SqlConnection conn = new SqlConnection(connStr))
                 {
                     conn.Open();
 
-                    // 🧠 استخراج أسماء الملفات المنطقية من النسخة الاحتياطية
                     string fileListQuery = $"RESTORE FILELISTONLY FROM DISK = N'{backupFilePath}'";
                     using (SqlCommand cmd = new SqlCommand(fileListQuery, conn))
                     using (SqlDataReader reader = cmd.ExecuteReader())
@@ -699,25 +697,24 @@ namespace BDMM_DataAccess
                         return false;
                     }
 
-                    // 🗂️ تحديد المسارات الجديدة لملفات القاعدة
                     string dataFilePath = Path.Combine(targetFolder, $"{databaseName}.mdf");
                     string logFilePath = Path.Combine(targetFolder, $"{databaseName}_log.ldf");
 
-                    // 🔄 تنفيذ الاستعادة
                     string restoreQuery = $@"
 RESTORE DATABASE [{databaseName}]
 FROM DISK = N'{backupFilePath}'
 WITH REPLACE,
-     MOVE N'{logicalNameData}' TO N'{dataFilePath}',
-     MOVE N'{logicalNameLog}' TO N'{logFilePath}',
-     RECOVERY;";
+MOVE N'{logicalNameData}' TO N'{dataFilePath}',
+MOVE N'{logicalNameLog}' TO N'{logFilePath}',
+RECOVERY;";
 
                     using (SqlCommand restoreCmd = new SqlCommand(restoreQuery, conn))
                     {
+                        restoreCmd.CommandTimeout = 0; // ✅ بدون حد للوقت
                         restoreCmd.ExecuteNonQuery();
                     }
 
-                    Error = $"✅ تم استعادة قاعدة البيانات '{databaseName}' بنجاح في المسار:\n{targetFolder}";
+                    Error = $"✅ تم استعادة قاعدة البيانات '{databaseName}' بنجاح في:\n{targetFolder}";
                     return true;
                 }
             }

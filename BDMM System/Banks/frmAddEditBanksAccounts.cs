@@ -14,7 +14,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditBanksAccounts : Form
+    public partial class frmAddEditBanksAccounts : BaseForm
     {
         public frmAddEditBanksAccounts()
         {
@@ -38,7 +38,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbSection.SelectedIndex = 0;
             txtAccountNumber.Text = "";
             txtIBAN.Text = "";

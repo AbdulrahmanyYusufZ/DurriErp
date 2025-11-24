@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListDamageTypes : Form
+    public partial class frmListDamageTypes : BaseForm
     {
         public frmListDamageTypes()
         {
@@ -47,7 +47,7 @@ namespace BDMM_System
 
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
             cbFilterBy.SelectedIndex = 0;
         }

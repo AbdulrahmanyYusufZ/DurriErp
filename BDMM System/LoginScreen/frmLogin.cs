@@ -14,17 +14,18 @@ using DeviceId;
 using System.IO;
 using System.Security.Cryptography;
 using DocumentFormat.OpenXml.Spreadsheet;
+using System.Data.SqlClient;
 
 
 
 namespace BDMM_System
 {
-    public partial class frmLogin : Form
+    public partial class frmLogin : BaseForm
     {
         public frmLogin()
         {
             InitializeComponent();
-            clsFormat.FormStyler.ApplyStandardStyle(this); this.KeyPreview = true;
+             this.KeyPreview = true;
         } 
         private void btnClose_Click(object sender, EventArgs e)
         {
@@ -62,9 +63,8 @@ namespace BDMM_System
                 return;
             }
 
-          /*  bool isValid = false;
+            bool isValid = false;
             string ActivationCode = clsTrialManager.GetActivationCode();
-
             if (ActivationCode != null)
             {
                 isValid = ActivationValidator.ValidateActivationCode(clsTrialManager.GetMacAddress(), ActivationCode);
@@ -74,8 +74,7 @@ namespace BDMM_System
                 if (!CheckActivation())
                     return;
             }
-          */
-
+           
 
             if (clsGlobal.CurrentUser.Password == txtPassword.Text.Trim())
             {
@@ -128,9 +127,7 @@ namespace BDMM_System
                                 MessageBox.Show($"{Error}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                     }
-                }
-
-
+                }  
             }
         }
 
@@ -171,4 +168,54 @@ namespace BDMM_System
             }
         }
     }
+
+
+    public static class DynamicConnection
+    {
+        private static string[] possibleServers = new string[]
+        {
+        @".",
+        @".\SQLEXPRESS",
+        @"(localdb)\MSSQLLocalDB"
+        };
+
+        private static string GetWorkingServerName()
+        {
+            foreach (string server in possibleServers)
+            {
+                try
+                {
+                    using (var conn = new SqlConnection($"Server={server};Database=master;Integrated Security=True;Connection Timeout=1"))
+                    {
+                        conn.Open();
+                        return server; // ✅ السيرفر يشتغل
+                    }
+                }
+                catch { }
+            }
+            return null; // ❌ لا يوجد أي سيرفر شغال
+        }
+
+        public static string GetConnectionString(string databaseName)
+        {
+            string server = GetWorkingServerName();
+
+            if (server == null)
+                throw new Exception("⚠️ لا يوجد SQL Server مثبت أو يعمل على الجهاز.");
+
+            return $"Server={server};Database={databaseName};Integrated Security=True;";
+        }
+
+        public static string GetMasterConnectionString()
+        {
+            string server = GetWorkingServerName();
+
+            if (server == null)
+                throw new Exception("⚠️ لا يوجد SQL Server مثبت أو يعمل على الجهاز.");
+
+            return $"Server={server};Database=master;User Id=sa;Password=sa123456;";
+        }
+    }
+
+
 }

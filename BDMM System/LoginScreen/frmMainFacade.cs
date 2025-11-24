@@ -23,7 +23,7 @@ namespace BDMM_System
 
         private void   _LoadData()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
             string  TotalEmployee = "";
             string  TotalSupplier = "";
@@ -73,7 +73,7 @@ namespace BDMM_System
 
         private void frmMainFacade_Load(object sender, EventArgs e)
         {
-             _LoadData(); clsFormat.FormStyler.ApplyStandardStyle(this);
+             _LoadData(); 
 
         }
 

@@ -15,7 +15,7 @@ using System.Xml.Linq;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditVacationsaForEmployees : Form
+    public partial class frmAddEditVacationsaForEmployees : BaseForm
     {
         public frmAddEditVacationsaForEmployees()
         {
@@ -77,7 +77,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             _FillSectionInComoboBox();
 
             lbName.Text = "تحديد موعد الاجازة";

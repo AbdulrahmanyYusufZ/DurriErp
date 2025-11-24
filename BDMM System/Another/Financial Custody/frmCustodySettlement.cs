@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmCustodySettlement : Form
+    public partial class frmCustodySettlement : BaseForm
     {
         public frmCustodySettlement(int CustodyID,decimal  TotalAmount)
         {
@@ -97,7 +97,7 @@ namespace BDMM_System
 
         private void frmCustodySettlement_Load(object sender, EventArgs e)
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             _FillTreasuryInComboBox();
             dgvExpensesList.Columns[0].Visible = false; dgvExpensesList.Columns[1].ReadOnly = true;
             _Custody = new clsFinancialCustody();

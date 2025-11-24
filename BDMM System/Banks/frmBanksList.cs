@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmBanksList : Form
+    public partial class frmBanksList : BaseForm
     {
         public frmBanksList()
         {
@@ -60,7 +60,7 @@ namespace BDMM_System
             dgvBanks.Columns[4].Width = 300;
             dgvBanks.Columns[4].Visible = false;
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void ToolcmCustomerAccountStatement_Click(object sender, EventArgs e)

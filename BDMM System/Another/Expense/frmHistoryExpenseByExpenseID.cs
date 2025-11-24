@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmHistoryExpenseByExpenseID : Form
+    public partial class frmHistoryExpenseByExpenseID : BaseForm
     {
         public frmHistoryExpenseByExpenseID(short ExpenseID)
         {
@@ -62,7 +62,7 @@ namespace BDMM_System
             dgvExpenses.Columns[5].Width = 260;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
 
         }
 

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmBanksAccountsList : Form
+    public partial class frmBanksAccountsList : BaseForm
     {
         public frmBanksAccountsList()
         {
@@ -275,7 +275,7 @@ namespace BDMM_System
                 HandleIfPersonSelected();
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.Visible = true;
             cbAccountType.Visible = true;
             lblRecordsCount.Visible = true;

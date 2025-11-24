@@ -14,7 +14,7 @@ using static BDMM_Buisness.clsSale;
 
 namespace BDMM_System
 {
-    public partial class frmAddDamagedGoods : Form
+    public partial class frmAddDamagedGoods : BaseForm
     {
         public frmAddDamagedGoods()
         {
@@ -41,13 +41,13 @@ namespace BDMM_System
                 cmWareHouse.SelectedIndex = 0;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void _ResetDefaultValue()
         {
             _FillWareHouseInComboBox(); 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void btnAddProduct_Click(object sender, EventArgs e)

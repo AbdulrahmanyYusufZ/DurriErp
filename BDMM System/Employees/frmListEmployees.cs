@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListEmployees : Form
+    public partial class frmListEmployees : BaseForm
     {
         public frmListEmployees()
         {
@@ -74,7 +74,7 @@ namespace BDMM_System
                 dgvEmployee.Columns[5].HeaderText = "القسم";
                 dgvEmployee.Columns[5].Width = 190;
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbPageOrAll.SelectedIndex = 0;
 
             cbFilterBy.Visible = true;

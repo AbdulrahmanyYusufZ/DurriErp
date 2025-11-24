@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAddEditSupplier : Form
+    public partial class frmAddEditSupplier : BaseForm
     {
         public frmAddEditSupplier()
         {
@@ -48,7 +48,7 @@ namespace BDMM_System
 
         private void _ResetDefualtValues()
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             txtName.Text = "";
             txtPhone.Text = "";
             lbName.Text = "اضافة مورد جديد";

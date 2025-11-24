@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmListProductStatistics : Form
+    public partial class frmListProductStatistics : BaseForm
     {
         public frmListProductStatistics()
         {
@@ -86,7 +86,7 @@ namespace BDMM_System
                 dgvProducts.Columns[14].Width = 85;
 
 
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true; 
 

@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmReportAsLength : Form
+    public partial class frmReportAsLength : BaseForm
     {
         public frmReportAsLength(string Path)
         {

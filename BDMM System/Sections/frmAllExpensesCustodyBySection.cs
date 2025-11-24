@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmAllExpensesCustodyBySection : Form
+    public partial class frmAllExpensesCustodyBySection : BaseForm
     {
         public frmAllExpensesCustodyBySection(byte SectionID)
         {
@@ -63,7 +63,7 @@ namespace BDMM_System
 
 
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             cbFilterBy.SelectedIndex = 0;
             cbFilterBy.Visible = true;
         }

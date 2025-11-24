@@ -23,7 +23,8 @@ namespace BDMM_DataAccess
             ref string TaxNumber,
             ref string LogoImagePath,
             ref string backupPath,
-            ref string LogoTextPath)
+            ref string LogoTextPath,
+            ref string language)
         {
             bool isFound = false;
 
@@ -84,6 +85,10 @@ namespace BDMM_DataAccess
                     {
                         Direction = ParameterDirection.Output
                     });
+                    Command.Parameters.Add(new SqlParameter("@language", SqlDbType.NVarChar, 150)
+                    {
+                        Direction = ParameterDirection.Output
+                    });
                     try
                     {
                         Connection.Open();
@@ -102,6 +107,7 @@ namespace BDMM_DataAccess
                         LogoImagePath = Command.Parameters["@LogoImagePath"].Value.ToString();
                         backupPath = Command.Parameters["@backupPath"].Value.ToString();
                         LogoTextPath = Command.Parameters["@LogoTextPath"].Value.ToString();
+                        language = Command.Parameters["@language"].Value.ToString();
                         isFound = true;
                     }
                     catch (Exception ex)
@@ -126,7 +132,8 @@ namespace BDMM_DataAccess
              string TaxNumber,
              string LogoImagePath,
              string backupPath,
-             string LogoTextPath)
+             string LogoTextPath,
+             string language)
         {
 
             using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
@@ -191,6 +198,8 @@ namespace BDMM_DataAccess
                         Command.Parameters.AddWithValue("@LogoTextPath", DBNull.Value);
                     else
                         Command.Parameters.AddWithValue("@LogoTextPath", LogoTextPath);
+
+                    Command.Parameters.AddWithValue("@language", language);
 
                     try
                     {

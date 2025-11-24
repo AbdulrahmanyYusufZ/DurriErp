@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmTreasurysList : Form
+    public partial class frmTreasurysList : BaseForm
     {
         public frmTreasurysList()
         {
@@ -40,7 +40,7 @@ namespace BDMM_System
 
             dgvTreasurys.Columns[2].HeaderText = "الرصيد";
             dgvTreasurys.Columns[2].Width = 380;
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private void txtFilterValue_TextChanged(object sender, EventArgs e)

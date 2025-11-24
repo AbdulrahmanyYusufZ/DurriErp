@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace BDMM_System
 {
-    public partial class frmBackup : Form
+    public partial class frmBackup : BaseForm
     {
         public frmBackup()
         {

@@ -2,6 +2,7 @@
 using BDMM_System.Properties;
 using BDMMSystem;
 using BDMMSystem.Global_Classes;
+using FastReport;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
@@ -18,7 +19,7 @@ using static BDMM_Buisness.clsSale;
 
 namespace BDMM_System
 {
-    public partial class frmComponySetting : Form
+    public partial class frmComponySetting : BaseForm
     {
         public frmComponySetting()
         {
@@ -35,8 +36,8 @@ namespace BDMM_System
         string TaxNumber = "";
         string backupPath = "";
         string LogoImagePath = "";
-        string LogoTextPath = "";
-
+        string LogoTextPath = ""; 
+        string language = "";
 
         private void _VisibleButtont()
         {
@@ -84,10 +85,10 @@ namespace BDMM_System
             btnGetBackupPath.Visible = true;
 
 
-            llEditLogoText.Visible = true;
-            llEditLogoImage.Visible = true;
-            pbLogoText.Visible = true;
-            lbLogoText.Visible = true;
+            //llEditLogoText.Visible = true;
+             llEditLogoImage.Visible = true;
+          //  pbLogoText.Visible = true;
+           // lbLogoText.Visible = true;
             pbLogoImage.Visible = true;
             lbLogoImage.Visible = true;
         }
@@ -95,7 +96,7 @@ namespace BDMM_System
 
         private async void frmComponySetting_Load(object sender, EventArgs e)
         {
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
             if ( clsMainSettings.FindAllSettings(
             ref DefaultSaleReturnDuration,
             ref Tax,
@@ -108,7 +109,8 @@ namespace BDMM_System
             ref TaxNumber,
             ref LogoImagePath,
             ref LogoTextPath,
-            ref backupPath))
+            ref backupPath,
+            ref language))
             {
                 txtCompanyName.Text = CompanyName;
                 txtPercentTax.Text = Tax.ToString();
@@ -120,6 +122,13 @@ namespace BDMM_System
                 txtCommercialRegistrationNumber.Text = CommercialRegistrationNumber;
                 txtTaxNumber.Text = TaxNumber;
 
+                if (language == "en-US") 
+                    cmlanguage.SelectedIndex = 0;                 
+                else 
+                    cmlanguage.SelectedIndex = 1;
+
+                 
+
                 if (clsValidatoin.IsValidPath(LogoImagePath) && clsValidatoin.CheckPathExists(LogoImagePath))
                 {
                     pbLogoImage.Load(LogoImagePath);
@@ -128,9 +137,12 @@ namespace BDMM_System
                 {
                     pbLogoText.Load(LogoTextPath);
                 }
+
                 txtBackupPath.Text = backupPath;
+
+
             }
-            await Task.Delay(100);
+            await Task.Delay(40);
             _VisibleButtont();
 
         } 
@@ -170,8 +182,9 @@ namespace BDMM_System
             else
                 LogoTextPath = "";
 
+            language = cmlanguage.SelectedIndex == 0 ? "en-US" : "ar-eg";
 
-            if (clsMainSettings.UpdateMainSettings(DefaultSaleReturnDuration, Tax, CompanyName, CompanyPhoneNumber, Email, MainTitle, Fax, CommercialRegistrationNumber, TaxNumber, LogoImagePath, backupPath, LogoTextPath))
+            if (clsMainSettings.UpdateMainSettings(DefaultSaleReturnDuration, Tax, CompanyName, CompanyPhoneNumber, Email, MainTitle, Fax, CommercialRegistrationNumber, TaxNumber, LogoImagePath, backupPath, LogoTextPath, language))
             { 
                 MessageBox.Show("تمت العملية بنجاح", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }

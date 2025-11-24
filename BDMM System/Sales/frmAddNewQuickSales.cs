@@ -18,7 +18,7 @@ using static BDMM_Buisness.clsSale;
 
 namespace BDMM_System
 {
-    public partial class frmAddNewQuickSales : Form
+    public partial class frmAddNewQuickSales : BaseForm
     {
         public frmAddNewQuickSales()
         {
@@ -556,7 +556,7 @@ namespace BDMM_System
             {
                 Task task2= _LoadData();
             }
-            clsFormat.FormStyler.ApplyStandardStyle(this);
+            
         }
 
         private bool _ValaditonBaseInformationForTab1()
